@@ -33,6 +33,10 @@
     "starlight": {
       "name": "Noche de estrellas",
       "body": "Una estrella central con marco clásico"
+    },
+    "golden_pine": {
+      "name": "Pinos dorados",
+      "body": "Ramas de pino, esferas y estrellas doradas"
     }
   },
   "fields": {

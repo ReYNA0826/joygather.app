@@ -22,7 +22,7 @@ const surface: Record<Scheme, string> = {
 const accentText: Record<Accent, string> = { champagne: "text-champagne", snow: "text-snow", burgundy: "text-burgundy" };
 const accentBorder: Record<Accent, string> = { champagne: "border-champagne/60", snow: "border-snow/50", burgundy: "border-burgundy/50" };
 const muted: Record<Scheme, string> = { emerald: "text-ivory/80", burgundy: "text-ivory/85", midnight: "text-ivory/80", ivory: "text-midnight/75" };
-const icons = { magic_envelope: Sparkles, gift_box: Gift, golden_ticket: Ticket, luxury: Sparkles, winter_wreath: Leaf, candlelight: Flame, snowflakes: Snowflake, starlight: Star } satisfies Record<TemplateId, typeof Sparkles>;
+const icons = { magic_envelope: Sparkles, gift_box: Gift, golden_ticket: Ticket, luxury: Sparkles, winter_wreath: Leaf, candlelight: Flame, snowflakes: Snowflake, starlight: Star, golden_pine: Star } satisfies Record<TemplateId, typeof Sparkles>;
 
 /** The invitation itself, rendered from the celebration's real data plus the host's design. */
 export function InvitationCard({ design, data, guestName, className }: { design: InvitationDesign; data: CardData; guestName?: string | undefined; className?: string }) {
@@ -135,6 +135,20 @@ export function InvitationCard({ design, data, guestName, className }: { design:
           {body}
         </div>
       </article>
+    );
+  }
+
+  if (design.template === "golden_pine") {
+    return (
+      <div className={cn("mx-auto w-full max-w-lg overflow-hidden rounded-2xl shadow-xl", className)}>
+        <article
+          className="relative bg-[#1d5a3c] px-14 py-20 text-center text-ivory [border-image-width:80px_104px] [border-style:solid] [border-width:0] sm:px-14 sm:py-32 sm:[border-image-width:140px_182px] [&_h2]:drop-shadow-[0_2px_6px_rgba(0,0,0,0.6)] [&_p]:drop-shadow-[0_1px_3px_rgba(0,0,0,0.75)]"
+          style={{ borderImageSource: "url(/images/invitation-golden-pine.webp)", borderImageSlice: "330 430 330 430 fill", borderImageRepeat: "round" }}
+        >
+          <span className="pointer-events-none absolute inset-x-[10%] inset-y-[16%] bg-[radial-gradient(ellipse_at_center,rgba(14,58,38,0.85)_0%,rgba(14,58,38,0)_72%)]" aria-hidden />
+          <div className="relative">{body}</div>
+        </article>
+      </div>
     );
   }
 

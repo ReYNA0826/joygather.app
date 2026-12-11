@@ -91,6 +91,7 @@ function Studio({ c, initial, published, publishedAt }: { c: Celebration; initia
           <TextInput id="closing" label={t("fields.closing")} value={d.closing} max={LIMITS.closing} onChange={(v) => set({ closing: v })} />
         </div>
 
+        {d.template !== "golden_pine" && (
         <fieldset>
           <legend className="text-sm font-semibold text-ivory">{t("fields.background")}</legend>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -102,6 +103,7 @@ function Studio({ c, initial, published, publishedAt }: { c: Celebration; initia
             ))}
           </div>
         </fieldset>
+        )}
         <fieldset>
           <legend className="text-sm font-semibold text-ivory">{t("fields.accent")}</legend>
           <div className="mt-2 flex flex-wrap gap-2">

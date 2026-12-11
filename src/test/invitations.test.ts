@@ -18,13 +18,16 @@ describe("invitation design rules", () => {
     const d = withTemplate(normalizeDesign({ headline: "Hola", scheme: "burgundy" }), "golden_ticket");
     expect(d).toMatchObject({ template: "golden_ticket", scheme: "midnight", headline: "Hola" });
   });
-  it("offers all eight designs and normalizes each one", () => {
-    expect(TEMPLATES).toHaveLength(8);
+  it("offers all nine designs and normalizes each one", () => {
+    expect(TEMPLATES).toHaveLength(9);
     for (const template of TEMPLATES) expect(normalizeDesign({ template }).template).toBe(template);
   });
-  it.each(["winter_wreath", "candlelight", "snowflakes", "starlight"] as const)("%s shows event details without an extra opening step", (template) => {
+  it.each(["winter_wreath", "candlelight", "snowflakes", "starlight", "golden_pine"] as const)("%s shows event details without an extra opening step", (template) => {
     expect(templateNeedsOpening(template)).toBe(false);
     expect(templateNeedsOpening(normalizeDesign({ template }).template)).toBe(false);
+  });
+  it("golden pine always keeps its own green frame", () => {
+    expect(normalizeDesign({ template: "golden_pine", scheme: "ivory", accent: "burgundy" })).toMatchObject({ scheme: "emerald", accent: "champagne" });
   });
   it("only the envelope and gift box require opening", () => {
     expect(TEMPLATES.filter(templateNeedsOpening)).toEqual(["magic_envelope", "gift_box"]);

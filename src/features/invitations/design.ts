@@ -1,4 +1,4 @@
-export const TEMPLATES = ["magic_envelope", "gift_box", "golden_ticket", "luxury", "winter_wreath", "candlelight", "snowflakes", "starlight"] as const;
+export const TEMPLATES = ["magic_envelope", "gift_box", "golden_ticket", "luxury", "winter_wreath", "candlelight", "snowflakes", "starlight", "golden_pine"] as const;
 export type TemplateId = (typeof TEMPLATES)[number];
 export const SCHEMES = ["emerald", "burgundy", "midnight", "ivory"] as const;
 export type Scheme = (typeof SCHEMES)[number];
@@ -25,6 +25,7 @@ export const DEFAULT_SCHEME: Record<TemplateId, Scheme> = {
   candlelight: "burgundy",
   snowflakes: "midnight",
   starlight: "ivory",
+  golden_pine: "emerald",
 };
 
 /** Only these two designs have an opening step; every other card shows its details immediately. */
@@ -47,7 +48,8 @@ const text = (v: unknown, max: number) => (typeof v === "string" ? v.slice(0, ma
 export function normalizeDesign(raw: unknown): InvitationDesign {
   const r = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
   const template = pick(TEMPLATES, r["template"], "magic_envelope");
-  const scheme = pick(SCHEMES, r["scheme"], DEFAULT_SCHEME[template]);
+  // Golden pine is drawn on its own green photo frame, so its background colour is fixed.
+  const scheme = template === "golden_pine" ? "emerald" : pick(SCHEMES, r["scheme"], DEFAULT_SCHEME[template]);
   const allowed = ALLOWED_ACCENTS[scheme];
   const accent = pick(allowed, r["accent"], allowed[0]!);
   return {

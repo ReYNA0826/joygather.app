@@ -33,6 +33,10 @@
     "starlight": {
       "name": "Starlight Night",
       "body": "A central star with a classic frame"
+    },
+    "golden_pine": {
+      "name": "Golden pines",
+      "body": "Pine branches, gold baubles and stars"
     }
   },
   "fields": {
