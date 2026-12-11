@@ -53,5 +53,11 @@
   "restoreFree": "RevenueCat confirmed there is no active production Premium subscription.",
   "environmentMismatch": "RevenueCat returned a test subscription but did not confirm production Premium. No Premium access was granted and your subscription was not changed.",
   "managementUnavailable": "If you already have a subscription, use the management link in your original RevenueCat email. We only show a link here when RevenueCat supplies one. Refreshing status does not cancel your subscription.",
-  "checkoutPaused": "Purchases are paused: Sandbox requires a separate, authorized test environment. No charges will be made from this screen."
+  "checkoutPaused": "Purchases are paused: Sandbox requires a separate, authorized test environment. No charges will be made from this screen.",
+  "storePaused": "In-app purchases are not turned on yet. You will not be charged.",
+  "restorePurchases": "Restore purchases",
+  "storeManage": "If you already have a subscription, manage or cancel it in your store’s subscription settings (App Store or Google Play).",
+  "storeFineprint": "Payment is charged to your store account when you confirm the purchase. The subscription renews automatically for the same period unless you cancel at least 24 hours before it ends. You can manage or cancel it in your store account settings.",
+  "termsLink": "Terms of service",
+  "privacyLink": "Privacy policy"
 }

@@ -7,7 +7,16 @@ import { z } from "zod";
 export const getBillingConfig = createServerFn({ method: "GET" }).handler(async () => {
   setResponseHeader("Cache-Control", "no-store");
   const apiKey = process.env["REVENUECAT_WEB_API_KEY"] ?? "";
-  return { apiKey: apiKey.length > 0 ? apiKey : null, sandboxAllowed: false };
+  // Public SDK keys of the store apps (appl_… / goog_…). Store purchases stay off until the owner
+  // sets NATIVE_PURCHASES_ENABLED=true: real charges need her go-ahead.
+  const ios = process.env["REVENUECAT_IOS_API_KEY"] ?? "";
+  const android = process.env["REVENUECAT_ANDROID_API_KEY"] ?? "";
+  return {
+    apiKey: apiKey.length > 0 ? apiKey : null,
+    sandboxAllowed: false,
+    nativeKeys: { ios: ios.length > 0 ? ios : null, android: android.length > 0 ? android : null },
+    nativePurchases: process.env["NATIVE_PURCHASES_ENABLED"] === "true",
+  };
 });
 
 

@@ -7,7 +7,10 @@ import type { Package } from "@revenuecat/purchases-js";
 import { Button } from "@/components/ui/button";
 import { Garland, GoldDivider, Sparkles } from "@/design-system/components/Festive";
 import { useLocalizedMeta } from "@/app/language";
+import { Link } from "@tanstack/react-router";
 import { useAppUser } from "@/features/app/use-app-user";
+import { nativePlatform } from "@/lib/native";
+import type { NativePackage } from "./native-purchases";
 import { getBillingConfig, refreshBilling } from "@/lib/billing.functions";
 import { canPurchaseSandbox, sortPackages } from "./constants";
 import { safeManagementUrl } from "./verification";
@@ -16,7 +19,10 @@ type State =
   | { kind: "loading" }
   | { kind: "notConfigured" }
   | { kind: "error" }
-  | { kind: "ready"; packages: Package[]; premium: boolean; expires: string | null; sandbox: boolean };
+  | { kind: "ready"; packages: Plan[]; premium: boolean; expires: string | null; sandbox: boolean };
+
+/** One purchasable plan, from the web checkout or from the phone's store. */
+type Plan = { identifier: string; title: string; price: string; web?: Package; native?: NativePackage };
 
 type Notice = "restoring" | "restorePremium" | "restoreFree" | "environmentMismatch" | "verificationError" | "success" | "pendingVerification" | "purchaseError" | "sandboxOnly";
 const errorNotices: readonly Notice[] = ["environmentMismatch", "verificationError", "purchaseError"];
@@ -37,8 +43,29 @@ export function PlansPage() {
   const [notice, setNotice] = useState<Notice | null>(null);
   const restoreInFlight = useRef(false);
 
+  // Inside the store app purchases go through App Store / Google Play, never the web checkout.
+  const platform = nativePlatform();
+  const activeKey = platform ? (config.data?.nativeKeys?.[platform] ?? null) : (config.data?.apiKey ?? null);
+  const nativeBuyable = platform !== null && config.data?.nativePurchases === true;
+
   const load = useCallback(async (apiKey: string) => {
     try {
+      if (nativePlatform()) {
+        const store = await import("./native-purchases");
+        await store.configureNative(apiKey, user.id);
+        const [packages, info] = await Promise.all([store.nativeOfferings(), verify({ data: { force: true } })]);
+        setVerified(info.verified);
+        if (!info.verified) setNotice("reason" in info && info.reason === "environmentMismatch" ? "environmentMismatch" : "verificationError");
+        setManagementUrl(safeManagementUrl(info.managementUrl));
+        setState({
+          kind: "ready",
+          packages: sortPackages(packages).map((pkg) => ({ identifier: pkg.identifier, title: pkg.product.title, price: pkg.product.priceString, native: pkg })),
+          premium: info.verified && info.premium,
+          expires: info.expiresAt,
+          sandbox: false,
+        });
+        return;
+      }
       const { getPurchases } = await import("./revenuecat");
       const p = await getPurchases(apiKey, user.id);
       // Registers this account with RevenueCat so the server check can find it (a never-seen customer answers 404).
@@ -49,7 +76,7 @@ export function PlansPage() {
       setManagementUrl(safeManagementUrl(info.managementUrl));
       setState({
         kind: "ready",
-        packages: sortPackages(offerings.all["default"]?.availablePackages ?? []),
+        packages: sortPackages(offerings.all["default"]?.availablePackages ?? []).map((pkg) => ({ identifier: pkg.identifier, title: pkg.webBillingProduct.title, price: pkg.webBillingProduct.currentPrice.formattedPrice, web: pkg })),
         premium: info.verified && info.premium,
         expires: info.expiresAt,
         sandbox: p.isSandbox(),
@@ -63,28 +90,44 @@ export function PlansPage() {
   useEffect(() => {
     if (config.isError) { setState({ kind: "error" }); return; }
     if (!config.data) return;
-    if (!config.data.apiKey) { setState({ kind: "notConfigured" }); return; }
-    void load(config.data.apiKey);
-  }, [config.data, config.isError, load]);
+    if (!activeKey) { setState({ kind: "notConfigured" }); return; }
+    void load(activeKey);
+  }, [config.data, config.isError, load, activeKey]);
 
-  async function buy(pkg: Package) {
-    const apiKey = config.data?.apiKey;
-    if (!apiKey || state.kind !== "ready" || !canPurchaseSandbox(verified, state.sandbox, state.premium, buying !== null || refreshing, config.data?.sandboxAllowed ?? false)) return;
+  const busy = buying !== null || refreshing;
+  const canBuy = state.kind === "ready" && (platform
+    ? nativeBuyable && verified === true && !state.premium && !busy
+    : canPurchaseSandbox(verified, state.sandbox, state.premium, busy, config.data?.sandboxAllowed ?? false));
+
+  async function buy(pkg: Plan) {
+    const apiKey = activeKey;
+    if (!apiKey || state.kind !== "ready" || !canBuy) return;
     setBuying(pkg.identifier); setNotice(null);
     try {
+      if (pkg.native) {
+        const store = await import("./native-purchases");
+        await store.configureNative(apiKey, user.id);
+        await store.nativePurchase(pkg.native);
+        const result = await verify({ data: { force: true } });
+        setNotice(result.verified && result.premium ? "success" : "pendingVerification");
+        await qc.invalidateQueries({ queryKey: ["billing-access", user.id] });
+        await load(apiKey);
+        return;
+      }
+      if (!pkg.web) return;
       const { getPurchases } = await import("./revenuecat");
       const p = await getPurchases(apiKey, user.id);
       // Registers this account with RevenueCat so the server check can find it (a never-seen customer answers 404).
       await p.getCustomerInfo().catch(() => undefined);
       if (!p.isSandbox()) { setNotice("sandboxOnly"); return; }
-      await p.purchase({ rcPackage: pkg, selectedLocale: i18n.language.startsWith("en") ? "en" : "es", ...(user.email ? { customerEmail: user.email } : {}) });
+      await p.purchase({ rcPackage: pkg.web, selectedLocale: i18n.language.startsWith("en") ? "en" : "es", ...(user.email ? { customerEmail: user.email } : {}) });
       const result = await verify({ data: { force: true } });
       setNotice(result.verified && result.premium ? "success" : "pendingVerification");
       await qc.invalidateQueries({ queryKey: ["billing-access", user.id] });
       await load(apiKey);
     } catch (e) {
-      const code = (e as { errorCode?: number }).errorCode;
-      if (code !== 1) { setNotice("purchaseError"); }
+      const code = (e as { errorCode?: number; code?: string }).errorCode ?? (e as { code?: string }).code;
+      if (code !== 1 && code !== "1") { setNotice("purchaseError"); }
     } finally { setBuying(null); }
   }
 
@@ -93,6 +136,11 @@ export function PlansPage() {
     restoreInFlight.current = true;
     setRefreshing(true); setNotice("restoring");
     try {
+      // In the store app, first hand the phone's receipts to RevenueCat ("Restore purchases").
+      if (platform && activeKey) {
+        const store = await import("./native-purchases");
+        await store.configureNative(activeKey, user.id).then(() => store.nativeRestore()).catch(() => undefined);
+      }
       const result = await verify({ data: { force: true } });
       setVerified(result.verified);
       setManagementUrl(safeManagementUrl(result.managementUrl));
@@ -122,7 +170,8 @@ export function PlansPage() {
       </header>
       <p className="max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
 
-      {state.kind === "ready" && <p className="text-sm text-muted-foreground">{t(state.sandbox ? "sandboxNotice" : "sandboxOnly")}</p>}
+      {state.kind === "ready" && !platform && <p className="text-sm text-muted-foreground">{t(state.sandbox ? "sandboxNotice" : "sandboxOnly")}</p>}
+      {state.kind === "ready" && platform && !nativeBuyable && <p className="text-sm text-muted-foreground">{t("storePaused")}</p>}
       {notice && <p role={errorNotices.includes(notice) ? "alert" : "status"} className="rounded-lg border border-border bg-card/60 p-4 text-ivory">{t(notice)}</p>}
 
       {state.kind === "loading" && !notice && <p role="status" className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" aria-hidden /> {t("loading")}</p>}
@@ -130,7 +179,7 @@ export function PlansPage() {
       {state.kind === "error" && (
         <div role={notice ? undefined : "alert"} className="rounded-lg border border-border bg-card/50 p-4">
           <p className="text-ivory">{t("loadError")}</p>
-          <Button variant="outline" className="mt-3 bg-transparent" onClick={() => { const k = config.data?.apiKey; if (k) { setState({ kind: "loading" }); void load(k); } }}>{t("retry")}</Button>
+          <Button variant="outline" className="mt-3 bg-transparent" onClick={() => { const k = activeKey; if (k) { setState({ kind: "loading" }); void load(k); } }}>{t("retry")}</Button>
         </div>
       )}
 
@@ -142,11 +191,11 @@ export function PlansPage() {
       )}
 
       <div className="flex flex-wrap gap-3">
-        <Button variant="outline" disabled={buying !== null || refreshing} onClick={() => void restore()}>{refreshing && <Loader2 className="animate-spin" aria-hidden />}{t("refreshStatus")}</Button>
+        <Button variant="outline" disabled={buying !== null || refreshing} onClick={() => void restore()}>{refreshing && <Loader2 className="animate-spin" aria-hidden />}{t(platform ? "restorePurchases" : "refreshStatus")}</Button>
         {managementUrl && <Button asChild variant="outline"><a href={managementUrl} target="_blank" rel="noopener noreferrer">{t("manage")}</a></Button>}
       </div>
-      {!managementUrl && <p className="text-sm text-muted-foreground">{t("managementUnavailable")}</p>}
-      <p className="text-sm text-muted-foreground">{t("checkoutPaused")}</p>
+      {!managementUrl && <p className="text-sm text-muted-foreground">{t(platform ? "storeManage" : "managementUnavailable")}</p>}
+      {!platform && <p className="text-sm text-muted-foreground">{t("checkoutPaused")}</p>}
       <h2 className="flex items-center gap-2 text-2xl text-ivory"><span aria-hidden className="text-gold">✦</span>{t("choose")}</h2>
       <div className="grid items-start gap-5 md:grid-cols-3">
         <section className="plan-card">
@@ -160,10 +209,10 @@ export function PlansPage() {
           return (
             <section key={pkg.identifier} className={annual ? "plan-card plan-featured" : "plan-card plan-premium"}>
               {annual && <p className="plan-ribbon"><SparklesIcon className="size-3.5" aria-hidden />{t("bestValue")}</p>}
-              <h3 className="flex items-center gap-2 font-heading text-xl text-ivory"><Crown className="size-5 text-gold" aria-hidden />{annual ? t("annual") : pkg.identifier === "$rc_monthly" ? t("monthly") : pkg.webBillingProduct.title}</h3>
-              <p className="text-gold-shine mt-1 text-3xl font-semibold">{pkg.webBillingProduct.currentPrice.formattedPrice}<span className="text-base font-normal text-ivory/70" style={{ WebkitTextFillColor: "currentcolor" }}> {annual ? t("perYear") : pkg.identifier === "$rc_monthly" ? t("perMonth") : ""}</span></p>
+              <h3 className="flex items-center gap-2 font-heading text-xl text-ivory"><Crown className="size-5 text-gold" aria-hidden />{annual ? t("annual") : pkg.identifier === "$rc_monthly" ? t("monthly") : pkg.title}</h3>
+              <p className="text-gold-shine mt-1 text-3xl font-semibold">{pkg.price}<span className="text-base font-normal text-ivory/70" style={{ WebkitTextFillColor: "currentcolor" }}> {annual ? t("perYear") : pkg.identifier === "$rc_monthly" ? t("perMonth") : ""}</span></p>
               <Features gold list={t("premiumFeatures", { returnObjects: true }) as string[]} />
-              <Button className={`${annual ? "btn-gold" : "btn-ruby"} mt-5 w-full rounded-full`} disabled={!canPurchaseSandbox(verified, state.sandbox, state.premium, buying !== null || refreshing, config.data?.sandboxAllowed ?? false)} onClick={() => void buy(pkg)}>
+              <Button className={`${annual ? "btn-gold" : "btn-ruby"} mt-5 w-full rounded-full`} disabled={!canBuy} onClick={() => void buy(pkg)}>
                 {buying === pkg.identifier ? <Loader2 className="animate-spin" aria-hidden /> : <Crown aria-hidden />}
                 {state.premium ? t("alreadyPremium") : t("subscribe")}
               </Button>
@@ -172,7 +221,8 @@ export function PlansPage() {
         })}
       </div>
       {state.kind === "ready" && state.packages.length === 0 && <p className="text-muted-foreground">{t("noPackages")}</p>}
-      <p className="text-xs text-muted-foreground">{t("fineprint")}</p>
+      <p className="text-xs text-muted-foreground">{t(platform ? "storeFineprint" : "fineprint")}</p>
+      <p className="flex flex-wrap gap-x-5 gap-y-1 text-xs"><Link to="/legal/terms" className="underline underline-offset-4">{t("termsLink")}</Link><Link to="/legal/privacy" className="underline underline-offset-4">{t("privacyLink")}</Link></p>
     </div>
   );
 }

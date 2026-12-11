@@ -53,5 +53,11 @@
   "restoreFree": "RevenueCat confirmó que no hay una suscripción Premium activa de producción.",
   "environmentMismatch": "RevenueCat devuelve una suscripción de prueba, pero no confirma Premium de producción. No se ha concedido acceso Premium ni cambiado tu suscripción.",
   "managementUnavailable": "Si ya tienes una suscripción, abre el enlace de gestión del correo original de RevenueCat. Aquí solo mostraremos un enlace cuando RevenueCat lo proporcione. Actualizar el estado no cancela la suscripción.",
-  "checkoutPaused": "Las compras están pausadas: Sandbox necesita un entorno de prueba separado y autorizado. No se harán cobros desde esta pantalla."
+  "checkoutPaused": "Las compras están pausadas: Sandbox necesita un entorno de prueba separado y autorizado. No se harán cobros desde esta pantalla.",
+  "storePaused": "Las compras dentro de la app aún no están activadas. No se hará ningún cobro.",
+  "restorePurchases": "Restaurar compras",
+  "storeManage": "Si ya tienes una suscripción, adminístrala o cancélala desde los ajustes de suscripciones de tu tienda (App Store o Google Play).",
+  "storeFineprint": "El pago se carga a tu cuenta de la tienda al confirmar la compra. La suscripción se renueva automáticamente por el mismo periodo salvo que la canceles al menos 24 horas antes de que termine. Puedes administrarla o cancelarla en los ajustes de tu cuenta de la tienda.",
+  "termsLink": "Términos del servicio",
+  "privacyLink": "Política de privacidad"
 }

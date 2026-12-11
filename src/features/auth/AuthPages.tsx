@@ -1,4 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
+import { nativePlatform } from "@/lib/native";
 import { Link, useNavigate, useSearch } from "@tanstack/react-router";
 import { useForm, type FieldValues, type Path, type UseFormReturn } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -86,7 +87,8 @@ function GoogleButton() {
   const { t } = useTranslation("app");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState(false);
-  if (!GOOGLE_SIGN_IN_ENABLED) return null;
+  // Google refuses sign-in inside an app's web view, and offering it would oblige Sign in with Apple.
+  if (!GOOGLE_SIGN_IN_ENABLED || nativePlatform()) return null;
   return (
     <div className="mt-4 space-y-3">
       <div className="flex items-center gap-3 text-xs uppercase tracking-widest text-muted-foreground">

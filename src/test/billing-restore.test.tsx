@@ -9,6 +9,7 @@ import { PlansPage } from "@/features/billing/PlansPage";
 const mocks = vi.hoisted(() => ({ verify: vi.fn() }));
 vi.mock("@/lib/billing.functions", () => ({ getBillingConfig: async () => ({ apiKey: null, sandboxAllowed: false }), refreshBilling: mocks.verify }));
 vi.mock("@tanstack/react-start", () => ({ useServerFn: (fn: unknown) => fn }));
+vi.mock("@tanstack/react-router", () => ({ Link: ({ to, children }: { to: string; children?: unknown }) => <a href={to}>{children as never}</a> }));
 vi.mock("@/features/app/use-app-user", () => ({ useAppUser: () => ({ user: { id: "fixture-user" } }) }));
 vi.mock("@/app/language", () => ({ useLocalizedMeta: () => {} }));
 afterEach(() => { cleanup(); vi.clearAllMocks(); });
