@@ -29,9 +29,6 @@ export function LegalPage({ page }: { page: "privacy" | "terms" }) {
             <h2 id={`legal-${section.id}`} className="text-xl text-foreground sm:text-2xl">{section.title}</h2>
             <div className="mt-4 space-y-4 break-words leading-7 text-muted-foreground">
               {section.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-              {page === "privacy" && section.id === "analytics" && (
-                <p><a href="https://lovable.dev/privacy" className="rounded-sm font-medium text-foreground underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-ring">{t("lovablePrivacyLink")}</a></p>
-              )}
             </div>
           </section>
         ))}

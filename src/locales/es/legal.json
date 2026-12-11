@@ -3,7 +3,6 @@
   "updated": "Última actualización: {{date}}",
   "privacyLink": "Política de privacidad",
   "termsLink": "Términos del servicio",
-  "lovablePrivacyLink": "Política de privacidad de Lovable",
   "privacy": {
     "title": "Política de privacidad",
     "description": "Borrador de privacidad de JoyGather para cuentas, celebraciones, juegos y contenido compartido.",
@@ -22,15 +21,16 @@
         "id": "purposes",
         "title": "2. Para qué usamos la información",
         "paragraphs": [
-          "Usamos la información para crear y proteger cuentas, organizar celebraciones, facilitar invitaciones y RSVP, guardar contenido y partidas, realizar sorteos privados, moderar mensajes, mostrar notificaciones en la app, verificar suscripciones y responder solicitudes. Los enlaces, códigos QR y pantallas públicas de juegos muestran el contenido previsto para su audiencia; quien tenga un enlace válido puede verlo. No reenvíes enlaces privados por accidente."
+          "Usamos la información para crear y proteger cuentas, organizar celebraciones, facilitar invitaciones y RSVP, guardar contenido y partidas, realizar sorteos privados, moderar mensajes, mostrar notificaciones en la app, verificar suscripciones, ofrecer el asistente de voz Jolly cuando lo actives y responder solicitudes. Los enlaces, códigos QR y pantallas públicas de juegos muestran el contenido previsto para su audiencia; quien tenga un enlace válido puede verlo. No reenvíes enlaces privados por accidente."
         ]
       },
       {
         "id": "providers",
         "title": "3. Alojamiento y proveedores",
         "paragraphs": [
-          "Los datos y fotos privadas se alojan con Supabase mediante Lovable Cloud. El acceso se restringe según la función y tu participación. Las fotos destinadas a un destinatario o participante pueden mostrarse mediante enlaces temporales de acceso. Los proveedores autorizados procesan información para operar estos servicios.",
-          "Joy AI envía la descripción de la celebración y datos relevantes, como duración, tipo, número de invitados y lugar, mediante Lovable AI Gateway a un proveedor de modelos de IA para generar un itinerario. Evita incluir información sensible o datos personales innecesarios. Actualmente el modelo usa OpenAI; no hemos verificado un plazo independiente de conservación del proveedor para estas solicitudes.",
+          "El sitio se sirve desde Vercel, y los datos y fotos privadas se alojan en Supabase. El acceso se restringe según la función y tu participación. Las fotos destinadas a un destinatario o participante pueden mostrarse mediante enlaces temporales de acceso. Los proveedores autorizados procesan información para operar estos servicios.",
+          "Joy AI, el generador de itinerarios, está desactivado por ahora: no se envía ninguna descripción de celebración a un proveedor de modelos de IA. Si se vuelve a activar, esta política indicará antes qué proveedor recibe esos datos.",
+          "Jolly es un asistente de voz opcional. Si pulsas «Hablar con Jolly» y permites el micrófono, tu voz y lo que digas durante la conversación se envían a ElevenLabs, que genera las respuestas habladas con un modelo de IA. JoyGather solo comparte con ElevenLabs tu primer nombre; no envía tu correo, tus celebraciones ni tus invitados. JoyGather no guarda el audio y registra únicamente cuántas conversaciones usas al día. ElevenLabs puede conservar grabaciones o transcripciones según sus propias condiciones; no hemos verificado un plazo independiente de conservación. Evita decir información sensible o datos de otras personas.",
           "RevenueCat y Stripe gestionan las suscripciones y los datos de pago. JoyGather no guarda números de tarjetas bancarias; utiliza identificadores de cuenta, estado de suscripción y registros de avisos de facturación para verificar el acceso. Las compras están pausadas, también en Sandbox. Si ya tienes una suscripción, usa el enlace de gestión del proveedor para administrarla o cancelarla.",
           "El sitio carga fuentes de Google Fonts y puede cargar recursos de escenas 3D de Spline y su CDN. Tu navegador se conecta a esos proveedores y envía la información de red necesaria para descargar recursos, incluida su dirección IP. Nuestros controles de escenas no envían nombres de invitados ni textos de la celebración a las escenas 3D. Compartir por WhatsApp, correo, SMS o el menú de tu dispositivo envía el contenido que elijas mediante ese servicio; se aplican sus propias condiciones de privacidad."
         ]
@@ -39,16 +39,15 @@
         "id": "analytics",
         "title": "4. Estadísticas de visitas",
         "paragraphs": [
-          "Las estadísticas de Lovable no usan cookies, no guardan nada en tu dispositivo, no conservan direcciones IP y no identifican visitantes. Registran páginas visitadas, procedencia, país, navegador, sistema operativo y tipo de dispositivo, tiempo de visita, velocidad de carga, errores y clics en botones y enlaces. Los datos detallados se conservan 90 días y los resúmenes diarios durante un año.",
-          "Registramos clics y otras acciones de todos los visitantes, salvo que su navegador envíe una señal de Control Global de Privacidad. Contamos las estadísticas básicas de todos los visitantes: páginas visitadas, tiempo en la página, velocidad y errores. Esto no usa cookies ni te identifica.",
-          "Lovable recopila estos datos para nosotros. La política de privacidad de Lovable explica cómo los gestiona."
+          "JoyGather no usa actualmente herramientas de estadísticas de visitas ni de publicidad, y no crea perfiles de visitantes.",
+          "Nuestros proveedores de alojamiento generan registros técnicos necesarios para operar y proteger el servicio, como dirección IP, fecha y hora, página solicitada y errores. Se usan para seguridad y diagnóstico, no para identificarte con fines comerciales."
         ]
       },
       {
         "id": "storage",
         "title": "5. Cookies y almacenamiento del navegador",
         "paragraphs": [
-          "Nuestro proveedor de alojamiento establece una cookie estrictamente necesaria. Garantiza que cada página que cargues proceda de la misma versión del sitio. No contiene información sobre ti y caduca en un máximo de 7 días.",
+          "JoyGather no usa cookies de publicidad ni de seguimiento.",
           "JoyGather también usa almacenamiento del navegador para sesiones de inicio de sesión, preferencias de idioma y efectos, claves de plaza de juegos y recuperación local de borradores de invitaciones y tarjetas. Parte del estado temporal de navegación y animaciones se guarda para la pestaña actual. Cerrar sesión o borrar el almacenamiento no elimina el contenido compartido del servicio; borrar claves de plaza puede impedir el reingreso desde ese dispositivo."
         ]
       },
@@ -114,15 +113,15 @@
         "id": "subscriptions",
         "title": "5. Planes y suscripciones",
         "paragraphs": [
-          "El plan Gratis permite actualmente 1 celebración próxima a la vez, 4 diseños de invitación gratuitos y 3 usos de Joy AI al mes. Premium incluye celebraciones ilimitadas, todos los diseños, modalidades adicionales de Elefante Blanco, el selector completo de Party TV y 30 usos de Joy AI al mes. El acceso Premium requiere verificación del servidor.",
+          "El plan Gratis permite actualmente 1 celebración próxima a la vez, 4 diseños de invitación gratuitos y 1 conversación de voz con Jolly al día. Premium incluye celebraciones ilimitadas, todos los diseños, modalidades adicionales de Elefante Blanco, el selector completo de Party TV y 5 conversaciones con Jolly al día. Joy AI está desactivado por ahora en ambos planes. El acceso Premium requiere verificación del servidor.",
           "Los precios y monedas, cuando se muestran, proceden de la oferta de RevenueCat, no de un precio fijo en estos términos. Las compras están pausadas, también en Sandbox; esta página no es una oferta de cobro. Si se habilitan después, RevenueCat Web Billing y Stripe las procesarán según las condiciones del pago. Las suscripciones pueden renovarse automáticamente hasta cancelarse. Administra o cancela una suscripción existente con el enlace de gestión disponible del proveedor o el correo original de suscripción. Actualizar el estado o eliminar la cuenta de JoyGather no cancela la suscripción. Los derechos de reembolso dependen de la ley aplicable y de la política del proveedor."
         ]
       },
       {
         "id": "ai",
-        "title": "6. Itinerarios generados con IA",
+        "title": "6. Funciones de IA: Joy AI y Jolly",
         "paragraphs": [
-          "Joy AI genera sugerencias a partir de la información que proporcionas mediante Lovable AI Gateway y un proveedor de IA. El resultado puede ser incorrecto, incompleto o inadecuado. Revisa las actividades, horarios, necesidades alimentarias, accesibilidad y seguridad antes de usarlo. No es asesoramiento profesional ni crea salas de juego o reservas por ti. Se aplican límites mensuales de uso; Jolly es actualmente una mascota, no un asistente conversacional."
+          "Joy AI genera sugerencias de itinerario a partir de la información que proporcionas; está desactivado por ahora y los límites mensuales se aplicarán cuando vuelva a estar disponible. Jolly es un asistente de voz con IA: conversa contigo mediante ElevenLabs cuando permites el micrófono, con un límite diario de conversaciones de hasta 3 minutos (actualmente 1 al día en Gratis y 5 en Premium). Lo que diga cualquiera de las dos funciones puede ser incorrecto, incompleto o inadecuado. Revisa actividades, horarios, necesidades alimentarias, accesibilidad y seguridad antes de usarlo. No es asesoramiento profesional y ninguna de las dos crea salas de juego, reservas ni compras por ti."
         ]
       },
       {

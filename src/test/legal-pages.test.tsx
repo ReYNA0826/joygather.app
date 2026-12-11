@@ -40,7 +40,7 @@ describe.each(["es", "en"] as const)("legal templates (%s)", (language) => {
     expect(document.body.textContent).toContain("[EMAIL DE CONTACTO]");
     expect(document.body.textContent).toContain("[NOMBRE LEGAL DE LA EMPRESA]");
     expect(document.body.textContent).toContain("[ESTADO/PAÍS]");
-    if (page === "privacy") expect(screen.getByRole("link", { name: copy.lovablePrivacyLink })).toHaveAttribute("href", "https://lovable.dev/privacy");
+    expect(document.body.textContent).not.toMatch(/Lovable/i);
   });
   it.each([SiteFooter, GuestFooter])("existing footer links target the real legal routes", async (Component) => {
     await mount(Component);
