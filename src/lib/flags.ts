@@ -10,6 +10,8 @@ export const flags = {
   spline_jolly_ai: true,
   /** Jolly's welcome page right after sign-in (src/features/welcome). Off = users land on the home page as before. */
   jolly_welcome: true,
+  /** "Talk to Jolly" voice button on the welcome page (ElevenLabs agent; needs ELEVENLABS_API_KEY on the server). */
+  jolly_voice: true,
 } as const;
 
 export type FlagName = keyof typeof flags;

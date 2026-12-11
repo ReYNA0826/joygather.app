@@ -21,6 +21,9 @@ vi.mock("@/design-system/3d/JollyAiScene", () => ({
   JollyAiScene: ({ state }: { state: string }) => <div data-testid="jolly" data-state={state} />,
 }));
 
+const voice = { status: "idle", start: vi.fn(), stop: vi.fn() };
+vi.mock("@/features/welcome/use-jolly-voice", () => ({ useJollyVoice: () => voice }));
+
 import { JollyWelcomePage, WELCOME_FEATURES } from "@/features/welcome/JollyWelcomePage";
 import { shouldWelcome } from "@/features/welcome/welcome-gate";
 
@@ -28,6 +31,9 @@ describe("Jolly welcome page", () => {
   beforeEach(() => {
     localStorage.clear();
     navigate.mockClear();
+    voice.status = "idle";
+    voice.start.mockClear();
+    voice.stop.mockClear();
     vi.useFakeTimers();
   });
   afterEach(() => vi.useRealTimers());
@@ -35,7 +41,8 @@ describe("Jolly welcome page", () => {
   it("greets by name, lists every feature and marks the welcome as seen", () => {
     render(<JollyWelcomePage />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Ana");
-    expect(screen.getAllByRole("button")).toHaveLength(WELCOME_FEATURES.length);
+    // every feature plus the "Talk to Jolly" button
+    expect(screen.getAllByRole("button")).toHaveLength(WELCOME_FEATURES.length + 1);
     expect(shouldWelcome("u1")).toBe(false);
     expect(screen.getByTestId("jolly").getAttribute("data-state")).toBe("idle");
   });
@@ -57,5 +64,34 @@ describe("Jolly welcome page", () => {
     fireEvent.click(screen.getByRole("button", { name: /Recuerdos/ }));
     act(() => void vi.advanceTimersByTime(3000));
     expect(navigate).toHaveBeenCalledTimes(1);
+  });
+
+  it("starts a voice chat and lets Jolly listen and speak", () => {
+    const { rerender } = render(<JollyWelcomePage />);
+    fireEvent.click(screen.getByRole("button", { name: "Hablar con Jolly" }));
+    expect(voice.start).toHaveBeenCalledTimes(1);
+    voice.status = "listening";
+    rerender(<JollyWelcomePage />);
+    expect(screen.getByTestId("jolly").getAttribute("data-state")).toBe("listening");
+    expect(screen.getByRole("status").textContent).toContain("Te escucho");
+    voice.status = "speaking";
+    rerender(<JollyWelcomePage />);
+    expect(screen.getByTestId("jolly").getAttribute("data-state")).toBe("speaking");
+    fireEvent.click(screen.getByRole("button", { name: "Terminar" }));
+    expect(voice.stop).toHaveBeenCalledTimes(1);
+  });
+
+  it("explains when today's voice time is used up", () => {
+    voice.status = "no_minutes";
+    render(<JollyWelcomePage />);
+    expect(screen.getByRole("status").textContent).toContain("mañana");
+  });
+
+  it("stops the voice chat when the user picks a feature", () => {
+    voice.status = "listening";
+    render(<JollyWelcomePage />);
+    fireEvent.click(screen.getByRole("button", { name: /Juegos en vivo/ }));
+    expect(voice.stop).toHaveBeenCalledTimes(1);
+    expect(screen.queryByRole("button", { name: "Terminar" })).toBeNull();
   });
 });

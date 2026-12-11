@@ -758,6 +758,25 @@ export type Database = {
           },
         ]
       }
+      jolly_voice_sessions: {
+        Row: {
+          id: string
+          started_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          started_at?: string
+          user_id: string
+        }
+        Update: {
+          id?: string
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       magic_card_links: {
         Row: {
           card_id: string
@@ -2003,6 +2022,11 @@ export type Database = {
       jg_capsule_state: { Args: { _cid: string }; Returns: Json }
       jg_spaces: { Args: Record<PropertyKey, never>; Returns: Json }
       jg_tree: { Args: { _cid: string }; Returns: Json }
+      jolly_voice_refund: {
+        Args: { _id: string; _user: string }
+        Returns: undefined
+      }
+      jolly_voice_take: { Args: Record<PropertyKey, never>; Returns: Json }
       list_cohosts: {
         Args: { _celebration_id: string }
         Returns: {

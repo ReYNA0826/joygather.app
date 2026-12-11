@@ -232,6 +232,13 @@
       "when": 1796942961302,
       "tag": "0032_tv_screen_capability_guard",
       "breakpoints": true
+    },
+    {
+      "idx": 33,
+      "version": "7",
+      "when": 1796997600000,
+      "tag": "0033_jolly_voice_sessions",
+      "breakpoints": true
     }
   ]
 }

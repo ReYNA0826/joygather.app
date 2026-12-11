@@ -9,6 +9,8 @@ import {
   Heart,
   Hourglass,
   Mail,
+  Mic,
+  MicOff,
   PartyPopper,
   TreePine,
   Trophy,
@@ -21,6 +23,8 @@ import { JollyAiScene, type JollyAiHandle } from "@/design-system/3d/JollyAiScen
 import type { JollyAiIncoming, JollyAiState } from "@/design-system/3d/jolly-ai-protocol";
 import { useAppUser } from "@/features/app/use-app-user";
 import { markWelcomed } from "./welcome-gate";
+import { useJollyVoice, type JollyVoiceStatus } from "./use-jolly-voice";
+import { isEnabled } from "@/lib/flags";
 
 /** Everything Jolly can take the user to. Keys match app.json → welcome.features. */
 export const WELCOME_FEATURES = [
@@ -42,7 +46,7 @@ type Feature = (typeof WELCOME_FEATURES)[number];
 const GUIDE_MS = 1600;
 
 export function JollyWelcomePage() {
-  const { t } = useTranslation("app");
+  const { t, i18n } = useTranslation("app");
   const { user, profile } = useAppUser();
   const { level } = useEffects();
   const navigate = useNavigate();
@@ -50,6 +54,10 @@ export function JollyWelcomePage() {
   const [hovered, setHovered] = useState<Feature | null>(null);
   const [chosen, setChosen] = useState<Feature | null>(null);
   const timer = useRef<number | null>(null);
+  const voice = useJollyVoice(i18n.language.startsWith("en") ? "en" : "es", (v) =>
+    jolly.current?.setLevel(v),
+  );
+  const talking = LIVE.includes(voice.status);
 
   useEffect(() => {
     markWelcomed(user.id);
@@ -67,6 +75,7 @@ export function JollyWelcomePage() {
 
   const choose = (f: Feature) => {
     if (chosen) return;
+    void voice.stop();
     setChosen(f);
     jolly.current?.play("excited");
     timer.current = window.setTimeout(
@@ -76,12 +85,26 @@ export function JollyWelcomePage() {
   };
 
   const name = profile.data?.display_name?.trim();
-  const mood: JollyAiState = chosen ? "helping" : hovered ? "speaking" : "idle";
-  const bubble = chosen
-    ? t("welcome.going", { feature: t(`welcome.features.${chosen.key}.title`) })
-    : hovered
-      ? t(`welcome.features.${hovered.key}.body`)
-      : t("welcome.intro");
+  const mood: JollyAiState = chosen
+    ? "helping"
+    : voice.status === "speaking"
+      ? "speaking"
+      : voice.status === "listening"
+        ? "listening"
+        : voice.status === "connecting"
+          ? "thinking"
+          : hovered
+            ? "speaking"
+            : "idle";
+  const voiceNote = VOICE_NOTES[voice.status];
+  const bubble =
+    voiceNote && !chosen
+      ? t(`welcome.voice.${voiceNote}`)
+      : chosen
+        ? t("welcome.going", { feature: t(`welcome.features.${chosen.key}.title`) })
+        : hovered
+          ? t(`welcome.features.${hovered.key}.body`)
+          : t("welcome.intro");
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
@@ -102,6 +125,28 @@ export function JollyWelcomePage() {
         >
           {bubble}
         </p>
+        {isEnabled("jolly_voice") && !chosen && (
+          <p className="mt-4 text-center">
+            <button
+              type="button"
+              onClick={() => void (talking ? voice.stop() : voice.start())}
+              disabled={voice.status === "connecting"}
+              aria-pressed={talking}
+              className={cn(
+                "inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold",
+                talking ? "btn-ruby" : "btn-gold",
+                "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-60",
+              )}
+            >
+              {talking ? (
+                <MicOff aria-hidden className="size-4" />
+              ) : (
+                <Mic aria-hidden className="size-4" />
+              )}
+              {t(talking ? "welcome.voice.stop" : "welcome.voice.start")}
+            </button>
+          </p>
+        )}
         <p className="mt-4 text-center">
           <Link to="/app" className="text-sm text-champagne underline-offset-4 hover:underline">
             {t("welcome.skip")}
@@ -148,3 +193,15 @@ export function JollyWelcomePage() {
     </div>
   );
 }
+
+const LIVE: JollyVoiceStatus[] = ["connecting", "listening", "speaking"];
+/** Statuses that replace the speech bubble with a short note (keys under welcome.voice). */
+const VOICE_NOTES: Partial<Record<JollyVoiceStatus, string>> = {
+  connecting: "connecting",
+  listening: "listening",
+  ended: "ended",
+  no_minutes: "noMinutes",
+  not_configured: "notReady",
+  mic_denied: "micDenied",
+  error: "error",
+};

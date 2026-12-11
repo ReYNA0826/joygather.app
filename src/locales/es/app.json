@@ -232,6 +232,17 @@
         "title": "Calendario de Adviento",
         "body": "Una sorpresa nueva cada día hasta la gran fecha."
       }
+    },
+    "voice": {
+      "start": "Hablar con Jolly",
+      "stop": "Terminar",
+      "connecting": "Un momento… Jolly se está preparando.",
+      "listening": "Te escucho. ¡Cuéntame qué quieres celebrar!",
+      "ended": "¡Gracias por platicar conmigo! Elige abajo a dónde quieres ir.",
+      "noMinutes": "Por hoy ya platicamos todo lo que se podía. ¡Vuelve mañana y seguimos!",
+      "notReady": "Mi voz todavía se está preparando. Mientras, elige abajo qué quieres hacer.",
+      "micDenied": "Para hablar conmigo necesito permiso para usar tu micrófono.",
+      "error": "Ups, no pude conectarme. Inténtalo de nuevo en un momento."
     }
   }
 }

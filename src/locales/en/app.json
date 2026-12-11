@@ -232,6 +232,17 @@
         "title": "Advent calendar",
         "body": "A new surprise every day until the big date."
       }
+    },
+    "voice": {
+      "start": "Talk to Jolly",
+      "stop": "End",
+      "connecting": "One moment… Jolly is getting ready.",
+      "listening": "I'm listening. Tell me what you'd like to celebrate!",
+      "ended": "Thanks for chatting with me! Pick where you want to go below.",
+      "noMinutes": "We've chatted all we can for today. Come back tomorrow and we'll keep going!",
+      "notReady": "My voice is still getting ready. Meanwhile, pick what you'd like to do below.",
+      "micDenied": "To talk with me I need permission to use your microphone.",
+      "error": "Oops, I couldn't connect. Please try again in a moment."
     }
   }
 }
