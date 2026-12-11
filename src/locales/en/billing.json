@@ -1,6 +1,10 @@
 {
   "eyebrow": "JoyGather Premium",
   "title": "Plans",
+  "heroTitle": "Unlock the Magic",
+  "heroTagline": "More celebrations, more designs and the big screen for the whole party.",
+  "bestValue": "Best value",
+  "choose": "Choose your plan",
   "intro": "View plans and restore your confirmed subscription status. Live purchases remain disabled.",
   "loading": "Loading plans…",
   "notConfigured": "Payments are not configured yet. Coming soon.",

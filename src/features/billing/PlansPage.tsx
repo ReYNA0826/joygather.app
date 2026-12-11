@@ -2,9 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useTranslation } from "react-i18next";
-import { Check, Crown, Loader2 } from "lucide-react";
+import { Check, Crown, Loader2, Sparkles as SparklesIcon } from "lucide-react";
 import type { Package } from "@revenuecat/purchases-js";
 import { Button } from "@/components/ui/button";
+import { Garland, GoldDivider, Sparkles } from "@/design-system/components/Festive";
 import { useLocalizedMeta } from "@/app/language";
 import { useAppUser } from "@/features/app/use-app-user";
 import { getBillingConfig, refreshBilling } from "@/lib/billing.functions";
@@ -110,11 +111,16 @@ export function PlansPage() {
 
   return (
     <div className="space-y-8">
-      <header className="min-w-0">
-        <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-champagne"><Crown className="size-4" aria-hidden /> {t("eyebrow")}</p>
-        <h1 className="mt-2 text-3xl text-ivory sm:text-4xl">{t("title")}</h1>
-        <p className="mt-2 max-w-2xl text-muted-foreground">{t("intro")}</p>
+      <header className="tv-hero">
+        <Garland /><Sparkles />
+        <div className="relative z-10 text-center">
+          <p className="inline-flex items-center gap-2 rounded-full border border-gold/50 bg-ruby-deep/70 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-light"><Crown className="size-3.5" aria-hidden /> {t("eyebrow")}</p>
+          <h1 className="text-gold-shine mt-4 pb-1 text-4xl font-semibold sm:text-5xl">{t("heroTitle")}</h1>
+          <GoldDivider className="mt-2" />
+          <p className="mx-auto mt-3 max-w-md text-ivory/90">{t("heroTagline")}</p>
+        </div>
       </header>
+      <p className="max-w-2xl text-sm text-muted-foreground">{t("intro")}</p>
 
       {state.kind === "ready" && <p className="text-sm text-muted-foreground">{t(state.sandbox ? "sandboxNotice" : "sandboxOnly")}</p>}
       {notice && <p role={errorNotices.includes(notice) ? "alert" : "status"} className="rounded-lg border border-border bg-card/60 p-4 text-ivory">{t(notice)}</p>}
@@ -129,9 +135,9 @@ export function PlansPage() {
       )}
 
       {state.kind === "ready" && state.premium && (
-        <section className="rounded-lg border border-champagne/50 bg-card/60 p-5">
-          <h2 className="flex items-center gap-2 text-xl text-ivory"><Crown className="size-5 text-champagne" aria-hidden /> {t("activeTitle")}</h2>
-          <p className="mt-2 text-muted-foreground">{state.expires ? t("activeUntil", { date: fmtDate(state.expires) }) : t("activeBody")}</p>
+        <section className="plan-card plan-featured">
+          <h2 className="flex items-center gap-2 text-xl text-ivory"><Crown className="size-5 text-gold" aria-hidden /> {t("activeTitle")}</h2>
+          <p className="mt-2 text-ivory/85">{state.expires ? t("activeUntil", { date: fmtDate(state.expires) }) : t("activeBody")}</p>
         </section>
       )}
 
@@ -141,21 +147,23 @@ export function PlansPage() {
       </div>
       {!managementUrl && <p className="text-sm text-muted-foreground">{t("managementUnavailable")}</p>}
       <p className="text-sm text-muted-foreground">{t("checkoutPaused")}</p>
-      <div className="grid gap-4 md:grid-cols-3">
-        <section className="rounded-lg border border-border bg-card/50 p-5">
-          <h2 className="text-xl text-ivory">{t("free.name")}</h2>
-          <p className="mt-1 text-2xl text-ivory">{t("free.price")}</p>
+      <h2 className="flex items-center gap-2 text-2xl text-ivory"><span aria-hidden className="text-gold">✦</span>{t("choose")}</h2>
+      <div className="grid items-start gap-5 md:grid-cols-3">
+        <section className="plan-card">
+          <h3 className="font-heading text-xl text-ivory">{t("free.name")}</h3>
+          <p className="mt-1 text-3xl font-semibold text-ivory">{t("free.price")}</p>
           <Features list={t("free.features", { returnObjects: true }) as string[]} />
-          {state.kind === "ready" && verified === true && !state.premium && <p className="mt-4 text-sm text-champagne">{t("currentPlan")}</p>}
+          {state.kind === "ready" && verified === true && !state.premium && <p className="mt-4 text-sm font-semibold text-gold-light">{t("currentPlan")}</p>}
         </section>
         {state.kind === "ready" && state.packages.map((pkg) => {
           const annual = pkg.identifier === "$rc_annual";
           return (
-            <section key={pkg.identifier} className="rounded-lg border border-border bg-card/50 p-5">
-              <h2 className="text-xl text-ivory">{annual ? t("annual") : pkg.identifier === "$rc_monthly" ? t("monthly") : pkg.webBillingProduct.title}</h2>
-              <p className="mt-1 text-2xl text-ivory">{pkg.webBillingProduct.currentPrice.formattedPrice}<span className="text-base text-muted-foreground"> {annual ? t("perYear") : pkg.identifier === "$rc_monthly" ? t("perMonth") : ""}</span></p>
-              <Features list={t("premiumFeatures", { returnObjects: true }) as string[]} />
-              <Button className="mt-5 w-full" disabled={!canPurchaseSandbox(verified, state.sandbox, state.premium, buying !== null || refreshing, config.data?.sandboxAllowed ?? false)} onClick={() => void buy(pkg)}>
+            <section key={pkg.identifier} className={annual ? "plan-card plan-featured" : "plan-card plan-premium"}>
+              {annual && <p className="plan-ribbon"><SparklesIcon className="size-3.5" aria-hidden />{t("bestValue")}</p>}
+              <h3 className="flex items-center gap-2 font-heading text-xl text-ivory"><Crown className="size-5 text-gold" aria-hidden />{annual ? t("annual") : pkg.identifier === "$rc_monthly" ? t("monthly") : pkg.webBillingProduct.title}</h3>
+              <p className="text-gold-shine mt-1 text-3xl font-semibold">{pkg.webBillingProduct.currentPrice.formattedPrice}<span className="text-base font-normal text-ivory/70" style={{ WebkitTextFillColor: "currentcolor" }}> {annual ? t("perYear") : pkg.identifier === "$rc_monthly" ? t("perMonth") : ""}</span></p>
+              <Features gold list={t("premiumFeatures", { returnObjects: true }) as string[]} />
+              <Button className={`${annual ? "btn-gold" : "btn-ruby"} mt-5 w-full rounded-full`} disabled={!canPurchaseSandbox(verified, state.sandbox, state.premium, buying !== null || refreshing, config.data?.sandboxAllowed ?? false)} onClick={() => void buy(pkg)}>
                 {buying === pkg.identifier ? <Loader2 className="animate-spin" aria-hidden /> : <Crown aria-hidden />}
                 {state.premium ? t("alreadyPremium") : t("subscribe")}
               </Button>
@@ -169,10 +177,10 @@ export function PlansPage() {
   );
 }
 
-function Features({ list }: { list: string[] }) {
+function Features({ list, gold }: { list: string[]; gold?: boolean }) {
   return (
-    <ul className="mt-4 space-y-2 text-sm text-muted-foreground">
-      {list.map((f) => <li key={f} className="grid grid-cols-[auto_minmax(0,1fr)] gap-2"><Check className="mt-0.5 size-4 text-champagne" aria-hidden /><span>{f}</span></li>)}
+    <ul className={`mt-4 space-y-2 text-sm ${gold ? "text-ivory/90" : "text-muted-foreground"}`}>
+      {list.map((f) => <li key={f} className="grid grid-cols-[auto_minmax(0,1fr)] gap-2"><Check className={`mt-0.5 size-4 ${gold ? "text-gold" : "text-champagne"}`} aria-hidden /><span>{f}</span></li>)}
     </ul>
   );
 }
