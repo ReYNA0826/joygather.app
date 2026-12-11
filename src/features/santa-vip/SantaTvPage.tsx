@@ -6,6 +6,16 @@ import type { Scene } from "./program";
 
 // The big screen of the Santa VIP night. It follows the control room every second.
 // Browsers only play sound after a tap, so the first screen asks for one tap ("Activar pantalla").
+// Santa's videos are big (100–300 MB), so the TV computer plays them from its own disk:
+// the host picks the folder once (files named <slot>.mp4, e.g. welcome.mp4, exc26-01.mp4).
+// A video that was not picked falls back to the private copy in storage, if there is one.
+// HeyGen burns a small label into the bottom edge of every frame, so the video is zoomed 8% from the top to keep it off the TV.
+
+const localVideos = new Map<string, string>();
+
+function slotOf(fileName: string) {
+  return fileName.toLowerCase().replace(/\.(mp4|webm|mov)$/, "");
+}
 
 export const DEFAULT_EVENT = {
   name_es: "The North Pole Private Christmas Experience",
@@ -15,6 +25,7 @@ export const DEFAULT_EVENT = {
 
 export function SantaTvPage({ ownerId }: { ownerId: string }) {
   const [armed, setArmed] = useState(false);
+  const [loaded, setLoaded] = useState<string[]>([]);
   const show = useQuery(showQuery(ownerId, 1000));
   const program = useQuery(programQuery(ownerId));
   const event = program.data?.event ?? DEFAULT_EVENT;
@@ -36,6 +47,37 @@ export function SantaTvPage({ ownerId }: { ownerId: string }) {
         <p className="mt-6 text-lg text-ivory/70">
           Toca una vez para permitir el sonido de los videos de Santa.
         </p>
+        <label className="mt-10 cursor-pointer rounded-full border border-champagne/60 px-6 py-3 text-lg text-champagne hover:bg-champagne/10">
+          Elegir los videos de Santa en esta computadora
+          <input
+            type="file"
+            multiple
+            accept="video/mp4,video/webm,video/quicktime"
+            className="sr-only"
+            onChange={(e) => {
+              for (const file of Array.from(e.target.files ?? [])) {
+                const slot = slotOf(file.name);
+                const old = localVideos.get(slot);
+                if (old) URL.revokeObjectURL(old);
+                localVideos.set(slot, URL.createObjectURL(file));
+              }
+              setLoaded([...localVideos.keys()].sort());
+            }}
+          />
+        </label>
+        {program.data && (
+          <ul className="mt-6 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-1 text-left text-base">
+            {program.data.videos.map((v) => (
+              <li
+                key={v.slot}
+                className={loaded.includes(v.slot) ? "text-champagne" : "text-ivory/50"}
+              >
+                {loaded.includes(v.slot) ? "✓" : "·"} {v.label}{" "}
+                <span className="text-ivory/40">({v.slot}.mp4)</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </Stage>
     );
   }
@@ -187,6 +229,11 @@ function VideoScene({
   const ref = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     let alive = true;
+    const local = localVideos.get(slot);
+    if (local) {
+      setUrl(local);
+      return;
+    }
     signedVideoUrl(ownerId, slot)
       .then((u) => {
         if (alive) setUrl(u);
@@ -217,7 +264,7 @@ function VideoScene({
           preload="auto"
           onEnded={() => setEnded(true)}
           onError={() => setFailed(true)}
-          className={`h-full w-full object-contain transition-opacity duration-1000 ${ended ? "opacity-0" : "opacity-100"}`}
+          className={`h-full w-full origin-top scale-[1.08] object-cover transition-opacity duration-1000 ${ended ? "opacity-0" : "opacity-100"}`}
         />
       )}
       {ended && (
