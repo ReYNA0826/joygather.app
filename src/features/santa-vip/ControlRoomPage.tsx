@@ -7,6 +7,7 @@ import {
   Gift,
   Loader2,
   Lock,
+  Mic,
   MonitorPlay,
   MoonStar,
   Play,
@@ -110,6 +111,36 @@ function Room({ ownerId }: { ownerId: string }) {
           No se pudo cambiar la pantalla. Revisa la conexión e inténtalo otra vez.
         </p>
       )}
+
+      <section
+        className={cn(
+          panel,
+          "flex flex-wrap items-center justify-between gap-3 border-champagne/40",
+        )}
+      >
+        <div className="min-w-0">
+          <h2 className="flex items-center gap-2 text-xl text-ivory">
+            <Mic className="size-5 text-champagne" aria-hidden /> Santa en vivo
+          </h2>
+          <p className="mt-1 max-w-xl text-sm text-muted-foreground">
+            Santa conversa en la tele con quien se acerque (usa el micrófono de la computadora de la
+            tele). Gasta unos 2 créditos de LiveAvatar por minuto: termínalo cuando acabe la
+            plática.
+          </p>
+        </div>
+        <div className="flex gap-2">
+          <Button onClick={() => put({ kind: "live", nonce: Date.now() })}>
+            <Mic aria-hidden /> Iniciar
+          </Button>
+          <Button
+            variant="outline"
+            disabled={scene.kind !== "live"}
+            onClick={() => put({ kind: "idle" })}
+          >
+            Terminar
+          </Button>
+        </div>
+      </section>
 
       {program.isPending && (
         <p role="status" className="text-muted-foreground">

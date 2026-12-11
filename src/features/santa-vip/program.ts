@@ -80,6 +80,7 @@ export const sceneSchema = z.discriminatedUnion("kind", [
     label: z.string().max(160),
     nonce: z.number(),
   }),
+  z.object({ kind: z.literal("live"), nonce: z.number() }),
   z.object({
     kind: z.literal("gift"),
     number: z.number().int(),
@@ -112,6 +113,8 @@ export function sceneLabel(scene: Scene): string {
       return `Video: ${scene.label}`;
     case "gift":
       return `Regalo n.º ${scene.number}`;
+    case "live":
+      return "Santa en vivo";
   }
 }
 

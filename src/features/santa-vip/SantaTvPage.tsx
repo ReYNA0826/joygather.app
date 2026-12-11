@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Gift, Sparkles, Star, Tv } from "lucide-react";
 import { programQuery, showQuery, signedVideoUrl } from "./api";
+import { startSantaLive, stopSantaLive } from "./live.functions";
 import type { Scene } from "./program";
 
 // The big screen of the Santa VIP night. It follows the control room every second.
@@ -85,13 +86,15 @@ export function SantaTvPage({ ownerId }: { ownerId: string }) {
 }
 
 function sceneKey(s: Scene) {
-  return s.kind === "video"
-    ? `video-${s.slot}-${s.nonce}`
-    : s.kind === "gift"
-      ? `gift-${s.number}`
-      : s.kind === "title"
-        ? `title-${s.title}`
-        : s.kind;
+  return s.kind === "live"
+    ? `live-${s.nonce}`
+    : s.kind === "video"
+      ? `video-${s.slot}-${s.nonce}`
+      : s.kind === "gift"
+        ? `gift-${s.number}`
+        : s.kind === "title"
+          ? `title-${s.title}`
+          : s.kind;
 }
 
 function Stage({ children, dark }: { children: React.ReactNode; dark?: boolean }) {
@@ -153,6 +156,7 @@ export function SceneView({
   ownerId: string;
 }) {
   if (scene.kind === "black") return <Stage dark>{null}</Stage>;
+  if (scene.kind === "live") return <LiveScene event={event} ownerId={ownerId} />;
   if (scene.kind === "video")
     return <VideoScene ownerId={ownerId} slot={scene.slot} event={event} />;
   if (scene.kind === "gift") {
@@ -270,6 +274,105 @@ function VideoScene({
       {ended && (
         <div className="absolute inset-0">
           <SceneView scene={{ kind: "idle" }} event={event} ownerId={ownerId} />
+        </div>
+      )}
+    </main>
+  );
+}
+
+// Santa en vivo: LiveAvatar web SDK, loaded only when this scene opens (pinned, like the other CDN runtimes).
+const LIVE_SDK_URL = "https://cdn.jsdelivr.net/npm/@heygen/liveavatar-web-sdk@0.0.23/+esm";
+type LiveSession = {
+  start(): Promise<void>;
+  stop(): Promise<void>;
+  attach(el: HTMLMediaElement): void;
+  on(event: string, cb: (...args: unknown[]) => void): void;
+};
+type LiveSdk = {
+  LiveAvatarSession: new (token: string, opts: Record<string, unknown>) => LiveSession;
+};
+let liveSdk: Promise<LiveSdk> | null = null;
+
+const LIVE_ERRORS: Record<string, string> = {
+  not_configured: "Falta la clave de LiveAvatar en el servidor.",
+  avatar_not_ready: "El Santa en vivo todavía se está creando en LiveAvatar.",
+  forbidden: "Esta cuenta no puede iniciar a Santa en vivo.",
+  unavailable: "Santa no pudo conectarse. Prueba otra vez en un momento.",
+};
+
+function LiveScene({ event }: { event: typeof DEFAULT_EVENT; ownerId: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  const [status, setStatus] = useState<"connecting" | "live" | "error">("connecting");
+  const [error, setError] = useState<string | null>(null);
+  useEffect(() => {
+    let alive = true;
+    let session: LiveSession | null = null;
+    let sessionId: string | null = null;
+    void (async () => {
+      const res = await startSantaLive().catch(() => null);
+      if (!alive) return;
+      if (!res || !res.ok) {
+        setError(
+          LIVE_ERRORS[res && !res.ok ? res.error : "unavailable"] ?? LIVE_ERRORS["unavailable"]!,
+        );
+        setStatus("error");
+        return;
+      }
+      sessionId = res.sessionId;
+      try {
+        const { LiveAvatarSession } = await (liveSdk ??= import(
+          /* @vite-ignore */ LIVE_SDK_URL
+        ) as Promise<LiveSdk>);
+        session = new LiveAvatarSession(res.token, { voiceChat: {}, autoKeepAlive: true });
+        session.on("session.stream_ready", () => {
+          if (ref.current && session) session.attach(ref.current);
+          if (alive) setStatus("live");
+        });
+        session.on("session.disconnected", () => {
+          if (alive) {
+            setError("La conversación con Santa terminó.");
+            setStatus("error");
+          }
+        });
+        await session.start();
+        if (!alive) void session.stop();
+      } catch {
+        if (alive) {
+          setError(LIVE_ERRORS["unavailable"]!);
+          setStatus("error");
+        }
+        if (sessionId) void stopSantaLive({ data: { sessionId } }).catch(() => undefined);
+      }
+    })();
+    return () => {
+      alive = false;
+      if (session) void session.stop().catch(() => undefined);
+      else if (sessionId) void stopSantaLive({ data: { sessionId } }).catch(() => undefined);
+    };
+  }, []);
+  if (status === "error") {
+    return (
+      <Stage>
+        <p className="text-2xl uppercase tracking-[0.35em] text-champagne">Santa en vivo</p>
+        <p className="mt-6 max-w-3xl text-3xl text-ivory/85">{error}</p>
+        <p className="mt-10 text-lg text-ivory/50">{event.team_es}</p>
+      </Stage>
+    );
+  }
+  return (
+    <main className="fixed inset-0 z-[1000] bg-black">
+      <video ref={ref} autoPlay playsInline className="h-full w-full object-cover" />
+      {status === "connecting" && (
+        <div className="absolute inset-0">
+          <Stage>
+            <p className="santa-rise text-2xl uppercase tracking-[0.35em] text-champagne">
+              Conectando con el Polo Norte…
+            </p>
+            <Sparkles
+              className="santa-rise mt-8 size-12 text-champagne [animation-delay:.4s]"
+              aria-hidden
+            />
+          </Stage>
         </div>
       )}
     </main>
