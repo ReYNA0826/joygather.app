@@ -6,7 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Countdown } from "@/design-system/components/Countdown";
 import { formatInZone } from "@/lib/datetime";
 import { celebrationQuery, guestsQuery, type Celebration } from "./api";
-import { rsvpStats } from "./schema";
+import { celebrationTypeLabel, rsvpStats } from "./schema";
 import { GuestsTab } from "./GuestsTab";
 import { AgendaTab, TasksTab } from "./PlanTabs";
 import { SettingsTab } from "./SettingsTab";
@@ -34,7 +34,7 @@ export function CelebrationDetailPage({ id, tab, onTab }: { id: string; tab: Det
       <Link to="/app/celebrations" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-ivory"><ArrowLeft className="size-4" aria-hidden /> {t("list.title")}</Link>
       <CoverImage c={c} />
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">{t(`types.${c.celebration_type}`)}</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">{celebrationTypeLabel(c, t)}</p>
         <h1 className="mt-1 break-words text-3xl text-ivory sm:text-4xl">{c.title}</h1>
         <p className="mt-2 text-muted-foreground">{formatInZone(c.starts_at, c.timezone, i18n.language)} · {c.timezone.replace(/_/g, " ")}</p>
       </header>

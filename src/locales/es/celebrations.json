@@ -57,6 +57,8 @@
     "title": "Nombre de la celebración",
     "titlePlaceholder": "Nochebuena en casa de los Vázquez",
     "type": "Tipo de celebración",
+    "typeOther": "Escribe el tipo de celebración",
+    "typeOtherPlaceholder": "Fiesta de Navidad de la firma",
     "description": "Descripción",
     "optional": "Opcional",
     "date": "Fecha",

@@ -21,7 +21,7 @@ import { CoverEditor } from "./Cover";
 function toForm(c: Celebration): CelebrationForm {
   const { date, time } = utcToZoned(c.starts_at, c.timezone);
   return {
-    title: c.title, celebration_type: c.celebration_type as CelebrationForm["celebration_type"], date, time, timezone: c.timezone,
+    title: c.title, celebration_type: c.celebration_type as CelebrationForm["celebration_type"], celebration_type_label: c.celebration_type_label ?? "", date, time, timezone: c.timezone,
     location_kind: c.location_kind as CelebrationForm["location_kind"], location_text: c.location_text ?? "", location_url: c.location_url ?? "",
     description: c.description ?? "", dress_code: c.dress_code ?? "", budget_amount: c.budget_amount != null ? String(c.budget_amount) : "",
     budget_currency: c.budget_currency, expected_guests: c.expected_guests != null ? String(c.expected_guests) : "", privacy: c.privacy as CelebrationForm["privacy"],

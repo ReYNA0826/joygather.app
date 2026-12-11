@@ -57,6 +57,8 @@
     "title": "Celebration name",
     "titlePlaceholder": "Christmas Eve at the Vázquez home",
     "type": "Type of celebration",
+    "typeOther": "Type your own kind of celebration",
+    "typeOtherPlaceholder": "Office holiday party",
     "description": "Description",
     "optional": "Optional",
     "date": "Date",

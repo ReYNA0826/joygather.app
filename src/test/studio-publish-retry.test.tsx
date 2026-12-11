@@ -11,7 +11,7 @@ const celebration: Celebration = {
   id: 'studio-test', owner_id: 'owner-test', title: 'Test celebration', slug: 'test',
   timezone: 'America/New_York', starts_at: '2026-12-25T18:00:00Z',
   created_at: '2026-12-01T00:00:00Z', updated_at: '2026-12-01T00:00:00Z',
-  budget_amount: null, budget_currency: 'USD', celebration_type: 'christmas',
+  budget_amount: null, budget_currency: 'USD', celebration_type: 'christmas', celebration_type_label: null,
   cover_path: null, description: null, dress_code: null, expected_guests: null,
   location_kind: 'physical', location_text: null, location_url: null,
   privacy: 'private', theme_slug: 'christmas',

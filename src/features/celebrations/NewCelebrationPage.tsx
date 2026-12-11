@@ -14,7 +14,7 @@ import { celebrationSchema, STEP_FIELDS, type CelebrationForm } from "./schema";
 
 export function defaultCelebrationValues(): CelebrationForm {
   return {
-    title: "", celebration_type: "christmas_party", date: "", time: "19:00", timezone: browserTimeZone(),
+    title: "", celebration_type: "christmas_party", celebration_type_label: "", date: "", time: "19:00", timezone: browserTimeZone(),
     location_kind: "physical", location_text: "", location_url: "", description: "", dress_code: "",
     budget_amount: "", budget_currency: "USD", expected_guests: "", privacy: "private",
   };

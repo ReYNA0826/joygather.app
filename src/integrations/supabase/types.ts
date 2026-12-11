@@ -414,6 +414,7 @@ export type Database = {
           budget_amount: number | null
           budget_currency: string
           celebration_type: string
+          celebration_type_label: string | null
           cover_path: string | null
           created_at: string
           description: string | null
@@ -437,6 +438,7 @@ export type Database = {
           budget_amount?: number | null
           budget_currency?: string
           celebration_type?: string
+          celebration_type_label?: string | null
           cover_path?: string | null
           created_at?: string
           description?: string | null
@@ -459,6 +461,7 @@ export type Database = {
           budget_amount?: number | null
           budget_currency?: string
           celebration_type?: string
+          celebration_type_label?: string | null
           cover_path?: string | null
           created_at?: string
           description?: string | null

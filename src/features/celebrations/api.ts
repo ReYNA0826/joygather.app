@@ -75,6 +75,7 @@ export function formToRow(v: CelebrationForm) {
   return {
     title: v.title,
     celebration_type: v.celebration_type,
+    celebration_type_label: v.celebration_type === "other" ? v.celebration_type_label || null : null,
     starts_at: zonedToUtc(v.date, v.time, v.timezone).toISOString(),
     timezone: v.timezone,
     location_kind: v.location_kind,

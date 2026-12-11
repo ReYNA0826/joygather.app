@@ -239,6 +239,13 @@
       "when": 1796997600000,
       "tag": "0033_jolly_voice_sessions",
       "breakpoints": true
+    },
+    {
+      "idx": 34,
+      "version": "7",
+      "when": 1797084000000,
+      "tag": "0034_celebration_type_label",
+      "breakpoints": true
     }
   ]
 }

@@ -11,6 +11,7 @@ export const celebrationSchema = z
   .object({
     title: z.string().trim().min(1, "required").max(120, "tooLong"),
     celebration_type: z.enum(CELEBRATION_TYPES),
+    celebration_type_label: optionalText(60),
     date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "required"),
     time: z.string().regex(/^\d{2}:\d{2}$/, "required"),
     timezone: z.string().refine(isValidTimeZone, "timezone"),
@@ -25,13 +26,19 @@ export const celebrationSchema = z
     privacy: z.enum(PRIVACY),
   })
   .superRefine((v, ctx) => {
+    if (v.celebration_type === "other" && !v.celebration_type_label) ctx.addIssue({ code: "custom", path: ["celebration_type_label"], message: "required" });
     if (v.location_kind === "virtual" && !v.location_url) ctx.addIssue({ code: "custom", path: ["location_url"], message: "required" });
   });
 export type CelebrationForm = z.infer<typeof celebrationSchema>;
 
+/** The type shown to people: the host's own words for "other", otherwise the translated name. */
+export function celebrationTypeLabel(c: { celebration_type: string; celebration_type_label?: string | null }, t: (key: string) => string) {
+  return c.celebration_type === "other" && c.celebration_type_label ? c.celebration_type_label : t(`types.${c.celebration_type}`);
+}
+
 /** Fields shown on each step of the creation wizard. */
 export const STEP_FIELDS: (keyof CelebrationForm)[][] = [
-  ["title", "celebration_type", "description"],
+  ["title", "celebration_type", "celebration_type_label", "description"],
   ["date", "time", "timezone"],
   ["location_kind", "location_text", "location_url"],
   ["dress_code", "budget_amount", "budget_currency", "expected_guests"],

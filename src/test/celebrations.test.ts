@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { zonedToUtc, utcToZoned } from "@/lib/datetime";
 import { buildIcs } from "@/lib/ics";
-import { rsvpStats, celebrationSchema } from "@/features/celebrations/schema";
+import { rsvpStats, celebrationSchema, celebrationTypeLabel } from "@/features/celebrations/schema";
 
 describe("time zones", () => {
   it("converts New York winter wall time to UTC", () => {
@@ -33,7 +33,7 @@ describe("rsvp stats", () => {
 
 describe("celebration form", () => {
   const base = {
-    title: "Fiesta", celebration_type: "christmas_party", date: "2026-12-24", time: "19:00", timezone: "America/New_York",
+    title: "Fiesta", celebration_type: "christmas_party", celebration_type_label: "", date: "2026-12-24", time: "19:00", timezone: "America/New_York",
     location_kind: "physical", location_text: "", location_url: "", description: "", dress_code: "",
     budget_amount: "", budget_currency: "USD", expected_guests: "", privacy: "private",
   };
@@ -42,5 +42,16 @@ describe("celebration form", () => {
   });
   it("rejects non-https links", () => {
     expect(celebrationSchema.safeParse({ ...base, location_url: "javascript:alert(1)" }).success).toBe(false);
+  });
+  it("asks for the host's own type when they pick other", () => {
+    expect(celebrationSchema.safeParse({ ...base, celebration_type: "other" }).success).toBe(false);
+    expect(celebrationSchema.safeParse({ ...base, celebration_type: "other", celebration_type_label: "Fiesta de Navidad de la firma" }).success).toBe(true);
+    expect(celebrationSchema.safeParse({ ...base, celebration_type: "other", celebration_type_label: "x".repeat(61) }).success).toBe(false);
+  });
+  it("shows the host's own words for other", () => {
+    const t = (k: string) => `T:${k}`;
+    expect(celebrationTypeLabel({ celebration_type: "other", celebration_type_label: "Posada" }, t)).toBe("Posada");
+    expect(celebrationTypeLabel({ celebration_type: "corporate", celebration_type_label: "Posada" }, t)).toBe("T:types.corporate");
+    expect(celebrationTypeLabel({ celebration_type: "other", celebration_type_label: null }, t)).toBe("T:types.other");
   });
 });

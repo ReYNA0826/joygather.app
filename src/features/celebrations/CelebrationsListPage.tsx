@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Countdown } from "@/design-system/components/Countdown";
 import { formatInZone } from "@/lib/datetime";
 import { celebrationsQuery, type Celebration } from "./api";
+import { celebrationTypeLabel } from "./schema";
 
 export function CelebrationCard({ c, compact }: { c: Celebration; compact?: boolean }) {
   const { t, i18n } = useTranslation("celebrations");
@@ -13,7 +14,7 @@ export function CelebrationCard({ c, compact }: { c: Celebration; compact?: bool
   return (
     <Link to="/app/celebrations/$id" params={{ id: c.id }}
       className="block rounded-2xl border border-border bg-card/50 p-5 transition-colors hover:border-champagne/50 focus-visible:outline-hidden focus-visible:ring-3 focus-visible:ring-ring">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">{t(`types.${c.celebration_type}`)}</p>
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">{celebrationTypeLabel(c, t)}</p>
       <h3 className="mt-1 truncate font-display text-xl text-ivory">{c.title}</h3>
       <p className="mt-1 text-sm text-muted-foreground">{formatInZone(c.starts_at, c.timezone, i18n.language, { dateStyle: "medium", timeStyle: "short" })}</p>
       {c.location_text && (

@@ -11,11 +11,13 @@ export function CelebrationFields({ form, step }: { form: UseFormReturn<Celebrat
   const { t } = useTranslation("celebrations");
   const kind = form.watch("location_kind");
   const tz = form.watch("timezone");
+  const type = form.watch("celebration_type");
   if (step === 0)
     return (
       <div className="space-y-4">
         <TextField form={form} name="title" label={t("form.title")} placeholder={t("form.titlePlaceholder")} />
         <ChoiceField form={form} name="celebration_type" label={t("form.type")} options={CELEBRATION_TYPES.map((v) => ({ value: v, label: t(`types.${v}`) }))} />
+        {type === "other" && <TextField form={form} name="celebration_type_label" label={t("form.typeOther")} placeholder={t("form.typeOtherPlaceholder")} />}
         <TextAreaField form={form} name="description" label={t("form.description")} hint={t("form.optional")} rows={4} />
       </div>
     );
