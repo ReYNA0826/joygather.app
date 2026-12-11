@@ -107,5 +107,10 @@
     "Comparte un deseo para el próximo año",
     "Propón un brindis de celebración"
   ],
-  "endNow": "Terminar ahora"
+  "endNow": "Terminar ahora",
+  "tvLive": "En curso",
+  "tvScreens": "Tus partidas",
+  "tvGames": "Juegos para la pantalla grande",
+  "tvStart": "Crear una partida",
+  "tvBadge": "Pantalla grande"
 }

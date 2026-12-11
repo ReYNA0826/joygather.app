@@ -319,3 +319,14 @@ html[data-effects="minimal"] .illustrated-tile, html[data-effects="soft"] .illus
 .tile-wine { --tile-bg: var(--ruby-deep); background: var(--ruby-gradient); --tile-accent: var(--gold-light); }
 .app-bottom-nav { border-top: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); }
 .app-bottom-nav .nav-fab { background: var(--gold-gradient); border-color: var(--gold-light); box-shadow: 0 10px 24px -8px color-mix(in oklab, var(--gold) 85%, transparent); }
+
+/* Party TV */
+.tv-hero { position: relative; overflow: hidden; isolation: isolate; padding: 96px 20px 36px; border-radius: 24px; border: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); background: radial-gradient(60% 70% at 50% 0%, color-mix(in oklab, var(--ruby) 34%, transparent), transparent 70%), radial-gradient(50% 60% at 50% 100%, color-mix(in oklab, var(--gold) 16%, transparent), transparent 70%), var(--emerald-deep); box-shadow: 0 26px 60px -34px rgb(0 0 0 / .9); }
+.tv-card { --tv-tint: var(--forest); padding: 20px; border-radius: 20px; border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent); background: linear-gradient(150deg, color-mix(in oklab, var(--tv-tint) 85%, transparent), color-mix(in oklab, var(--emerald-deep) 85%, black)); box-shadow: 0 20px 44px -28px rgb(0 0 0 / .85); }
+.tv-elephant { --tv-tint: var(--ruby-deep); } .tv-trivia { --tv-tint: hsl(222 48% 26%); } .tv-bingo { --tv-tint: hsl(161 50% 26%); } .tv-wheel { --tv-tint: var(--gold-deep); } .tv-voting { --tv-tint: var(--burgundy); }
+.tv-icon { display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 16px; background: var(--gold-gradient); color: hsl(160 60% 10%); box-shadow: 0 8px 18px -8px color-mix(in oklab, var(--gold) 80%, transparent); }
+.tv-icon svg { width: 26px; height: 26px; }
+.live-badge { display: inline-flex; flex-shrink: 0; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--ruby-gradient); color: var(--ivory); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.live-badge span { width: 7px; height: 7px; border-radius: 999px; background: var(--ivory); }
+.tv-empty { padding: 28px 20px; text-align: center; border-radius: 20px; border: 1px dashed color-mix(in oklab, var(--gold) 50%, transparent); background: color-mix(in oklab, var(--forest) 40%, transparent); }
+@media (prefers-reduced-motion: no-preference) { html[data-effects="full"] .live-badge span { animation: festive-twinkle 1.4s ease-in-out infinite; } }
