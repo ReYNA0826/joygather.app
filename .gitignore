@@ -31,8 +31,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Local env and deploy output
-.env
+# Local env and deploy output (.env holds public values only and is committed)
 .env.*
 !.env.example
 .vercel
