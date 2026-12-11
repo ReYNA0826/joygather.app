@@ -15,7 +15,7 @@ afterEach(() => vi.unstubAllGlobals());
 describe("RevenueCat REST v2 evidence", () => {
   it("requires production subscription evidence as well as the active entitlement", async () => {
     const mock = provider(); vi.stubGlobal("fetch", mock);
-    expect(await fetchVerifiedSubscription("fixture-user", "fixture-key")).toEqual({ premium: true, expiresAt: "2099-01-01T00:00:00.000Z", managementUrl: "https://billing.revenuecat.com/subscription" });
+    expect(await fetchVerifiedSubscription("fixture-user", "fixture-key")).toEqual({ premium: true, expiresAt: "2099-01-01T00:00:00.000Z", managementUrl: "https://billing.revenuecat.com/subscription", environment: "production" });
     expect(mock.mock.calls[3]?.[0]).toBe("https://api.revenuecat.com/v2/projects/project-fixture/customers/fixture-user/subscriptions?limit=100");
   });
   it("reproduces the old false grant from active_entitlements alone and blocks sandbox now", async () => {

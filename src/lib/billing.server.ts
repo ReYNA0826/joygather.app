@@ -43,16 +43,17 @@ export async function fetchVerifiedSubscription(userId: string, key: string) {
   const active = await list(`${customer}/active_entitlements?limit=100`);
   // Read both environments and check explicit provider evidence; never infer from the client host/key.
   const subscriptions = await list(`${customer}/subscriptions?limit=100`);
-  return verifySubscriptionEvidence(active, subscriptions, ent.id, Date.now(), "production");
+  // Store test purchases (App Store review, TestFlight, Play testers) count unless STORE_SANDBOX_PREMIUM=false.
+  return verifySubscriptionEvidence(active, subscriptions, ent.id, Date.now(), "production", process.env["STORE_SANDBOX_PREMIUM"] !== "false");
 }
 
 type EntitlementWriter = { from: (table: "billing_entitlements") => { upsert: (row: Record<string, unknown>) => PromiseLike<{ error: { code?: string } | null }> } };
 
-/** Re-reads RevenueCat and writes the DB gate. Only production evidence is stored as Premium. */
+/** Re-reads RevenueCat and writes the DB gate. Premium is stored for production evidence, or for a phone-store test purchase (environment "store_sandbox"). */
 export async function verifyAndStore(userId: string, key: string, admin: EntitlementWriter, now = Date.now(), fetcher = fetchVerifiedSubscription) {
-  const verified = await fetcher(userId, key);
+  const { environment, ...verified } = await fetcher(userId, key);
   const { error } = await admin.from("billing_entitlements").upsert({
-    user_id: userId, premium: verified.premium, expires_at: verified.expiresAt, environment: "production",
+    user_id: userId, premium: verified.premium, expires_at: verified.expiresAt, environment: environment ?? "production",
     management_url: verified.managementUrl, verified_at: new Date(now).toISOString(), valid_until: new Date(now + 120_000).toISOString(),
   });
   if (error) { console.warn("[billing] cache write unavailable", error.code); throw new Error("billing_cache_unavailable"); }

@@ -95,4 +95,4 @@ use the editor.
 - Deletion jobs keep failed cleanup; bucket/folder allowlists block arbitrary deletes.
 - Apply saved preferences before private UI; skip initial language write — avoids races.
 - Account delete via deleteMyAccount (own id); Joy AI takes ai_take_credit first; refunds server-only.
-- Billing gate: only environment='production'; webhook re-verifies via API v2 — Sandbox never grants Premium.
+- Billing gate: environment='production', or 'store_sandbox' (a test purchase RevenueCat reports from app_store/play_store: App Review, TestFlight, Play testers; off with STORE_SANDBOX_PREMIUM=false). Web sandbox never grants Premium; webhook re-verifies via API v2.
