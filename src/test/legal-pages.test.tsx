@@ -37,9 +37,10 @@ describe.each(["es", "en"] as const)("legal templates (%s)", (language) => {
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(copy[page].sections.length);
     expect(screen.getByText(copy[page].intro)).toBeVisible();
     expect(document.body.textContent).not.toMatch(/Próximamente|Coming soon|legal\.privacy|legal\.terms/);
-    expect(document.body.textContent).toContain("[EMAIL DE CONTACTO]");
-    expect(document.body.textContent).toContain("[NOMBRE LEGAL DE LA EMPRESA]");
-    expect(document.body.textContent).toContain("[ESTADO/PAÍS]");
+    expect(document.body.textContent).toContain("contacto@dreameducationus.com");
+    expect(document.body.textContent).toContain("Dream Education, Corp");
+    expect(document.body.textContent).toContain("Florida");
+    expect(document.body.textContent).not.toMatch(/\[[A-ZÁÉÍÓÚ /]+\]/);
     expect(document.body.textContent).not.toMatch(/Lovable/i);
   });
   it.each([SiteFooter, GuestFooter])("existing footer links target the real legal routes", async (Component) => {

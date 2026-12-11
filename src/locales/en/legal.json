@@ -6,7 +6,7 @@
   "privacy": {
     "title": "Privacy policy",
     "description": "Draft privacy policy for JoyGather accounts, celebrations, games and shared content.",
-    "intro": "This draft describes JoyGather’s current web features. [NOMBRE LEGAL DE LA EMPRESA] is responsible for this service. Contact: [EMAIL DE CONTACTO]. It must be reviewed and completed before being treated as a final policy.",
+    "intro": "This draft describes JoyGather’s current web features. Dream Education, Corp is responsible for this service. Contact: contacto@dreameducationus.com. It must be reviewed and completed before being treated as a final policy.",
     "sections": [
       {
         "id": "data",
@@ -56,22 +56,22 @@
         "title": "6. Retention, export and deletion",
         "paragraphs": [
           "In Settings, use “Export my data” to download the account data covered by that tool, or “Delete my account” to request permanent account deletion. The export is not an archive of every photo, private assignment or moderated message. Deletion removes account-associated data and attempts to remove associated private files. Deleting a celebration or photo also triggers file cleanup; failed cleanup may need retrying. We do not promise that every stored file or backup disappears immediately.",
-          "We retain content and necessary operational records while needed for the service, security, moderation and applicable legal obligations. A final retention schedule, backup handling and any legally required exceptions must be determined during legal review; no additional fixed period is promised in this draft. Contact [EMAIL DE CONTACTO] for access, correction or deletion requests, including guest information entered by a host. Account deletion does not cancel a RevenueCat subscription; cancel separately through the provider."
+          "We retain content and necessary operational records while needed for the service, security, moderation and applicable legal obligations. A final retention schedule, backup handling and any legally required exceptions must be determined during legal review; no additional fixed period is promised in this draft. Contact contacto@dreameducationus.com for access, correction or deletion requests, including guest information entered by a host. Account deletion does not cancel a RevenueCat subscription; cancel separately through the provider."
         ]
       },
       {
         "id": "children",
         "title": "7. Children and privacy rights",
         "paragraphs": [
-          "JoyGather is not directed to children under 13. Do not create an account for a child under 13 or knowingly submit their personal information without appropriate authority. If you believe such information was provided, contact [EMAIL DE CONTACTO].",
-          "Depending on where you live, you may have rights to access, correct, delete or restrict use of your information. Contact [EMAIL DE CONTACTO]. Identity checks may be needed to protect other users. Applicable rights and cross-border processing details require legal review."
+          "JoyGather is not directed to children under 13. Do not create an account for a child under 13 or knowingly submit their personal information without appropriate authority. If you believe such information was provided, contact contacto@dreameducationus.com.",
+          "Depending on where you live, you may have rights to access, correct, delete or restrict use of your information. Contact contacto@dreameducationus.com. Identity checks may be needed to protect other users. Applicable rights and cross-border processing details require legal review."
         ]
       },
       {
         "id": "changes",
         "title": "8. Changes and contact",
         "paragraphs": [
-          "We may update this policy as the service changes and show the revised date here. Responsible company: [NOMBRE LEGAL DE LA EMPRESA]. Contact: [EMAIL DE CONTACTO]. Jurisdiction for legal review: [ESTADO/PAÍS]."
+          "We may update this policy as the service changes and show the revised date here. Responsible company: Dream Education, Corp. Contact: contacto@dreameducationus.com. Jurisdiction for legal review: Florida, United States."
         ]
       }
     ]
@@ -79,7 +79,7 @@
   "terms": {
     "title": "Terms of service",
     "description": "Draft terms for using JoyGather celebrations, games, content and subscriptions.",
-    "intro": "These draft terms apply to JoyGather’s web service operated by [NOMBRE LEGAL DE LA EMPRESA]. They are pending legal review and completion. Contact: [EMAIL DE CONTACTO].",
+    "intro": "These draft terms apply to JoyGather’s web service operated by Dream Education, Corp. They are pending legal review and completion. Contact: contacto@dreameducationus.com.",
     "sections": [
       {
         "id": "service",
@@ -142,14 +142,14 @@
         "id": "law",
         "title": "9. Governing law and changes",
         "paragraphs": [
-          "Governing law and venue: [ESTADO/PAÍS], subject to mandatory consumer protections. We may revise these terms and display a new last-updated date; material changes will be communicated as required by law. These placeholders and the draft status must be resolved during legal review."
+          "Governing law and venue: Florida, United States, subject to mandatory consumer protections. We may revise these terms and display a new last-updated date; material changes will be communicated as required by law. These placeholders and the draft status must be resolved during legal review."
         ]
       },
       {
         "id": "contact",
         "title": "10. Contact",
         "paragraphs": [
-          "[NOMBRE LEGAL DE LA EMPRESA] · [EMAIL DE CONTACTO]. Read the Privacy policy for information about personal data, providers, browser storage and deletion."
+          "Dream Education, Corp · contacto@dreameducationus.com. Read the Privacy policy for information about personal data, providers, browser storage and deletion."
         ]
       }
     ]

@@ -6,7 +6,7 @@
   "privacy": {
     "title": "Política de privacidad",
     "description": "Borrador de privacidad de JoyGather para cuentas, celebraciones, juegos y contenido compartido.",
-    "intro": "Este borrador describe las funciones actuales de la web de JoyGather. [NOMBRE LEGAL DE LA EMPRESA] es responsable del servicio. Contacto: [EMAIL DE CONTACTO]. Debe revisarse y completarse antes de considerarse una política definitiva.",
+    "intro": "Este borrador describe las funciones actuales de la web de JoyGather. Dream Education, Corp es responsable del servicio. Contacto: contacto@dreameducationus.com. Debe revisarse y completarse antes de considerarse una política definitiva.",
     "sections": [
       {
         "id": "data",
@@ -56,22 +56,22 @@
         "title": "6. Conservación, exportación y eliminación",
         "paragraphs": [
           "En Ajustes, usa «Exportar mis datos» para descargar los datos de cuenta incluidos en esa herramienta o «Eliminar mi cuenta» para solicitar la eliminación permanente. La exportación no es un archivo de todas las fotos, asignaciones privadas o mensajes moderados. La eliminación borra datos asociados a la cuenta e intenta eliminar los archivos privados relacionados. Eliminar una celebración o foto también activa su limpieza; una limpieza fallida puede requerir reintentos. No prometemos que todos los archivos o copias desaparezcan inmediatamente.",
-          "Conservamos contenido y registros operativos necesarios mientras hagan falta para el servicio, seguridad, moderación y obligaciones legales. La revisión legal debe definir el calendario definitivo, el tratamiento de copias de seguridad y excepciones legales; este borrador no promete otro plazo fijo. Contacta con [EMAIL DE CONTACTO] para solicitar acceso, corrección o eliminación, incluidos datos de invitados introducidos por un anfitrión. Eliminar tu cuenta no cancela una suscripción de RevenueCat; cancélala por separado con el proveedor."
+          "Conservamos contenido y registros operativos necesarios mientras hagan falta para el servicio, seguridad, moderación y obligaciones legales. La revisión legal debe definir el calendario definitivo, el tratamiento de copias de seguridad y excepciones legales; este borrador no promete otro plazo fijo. Contacta con contacto@dreameducationus.com para solicitar acceso, corrección o eliminación, incluidos datos de invitados introducidos por un anfitrión. Eliminar tu cuenta no cancela una suscripción de RevenueCat; cancélala por separado con el proveedor."
         ]
       },
       {
         "id": "children",
         "title": "7. Menores y derechos de privacidad",
         "paragraphs": [
-          "JoyGather no está dirigido a menores de 13 años. No crees una cuenta para un menor de 13 años ni introduzcas a sabiendas sus datos personales sin la autoridad apropiada. Si crees que se han proporcionado esos datos, contacta con [EMAIL DE CONTACTO].",
-          "Según tu lugar de residencia, puedes tener derechos de acceso, corrección, eliminación o limitación del uso de tus datos. Contacta con [EMAIL DE CONTACTO]. Puede ser necesario verificar tu identidad para proteger a otros usuarios. Los derechos aplicables y detalles de transferencias internacionales requieren revisión legal."
+          "JoyGather no está dirigido a menores de 13 años. No crees una cuenta para un menor de 13 años ni introduzcas a sabiendas sus datos personales sin la autoridad apropiada. Si crees que se han proporcionado esos datos, contacta con contacto@dreameducationus.com.",
+          "Según tu lugar de residencia, puedes tener derechos de acceso, corrección, eliminación o limitación del uso de tus datos. Contacta con contacto@dreameducationus.com. Puede ser necesario verificar tu identidad para proteger a otros usuarios. Los derechos aplicables y detalles de transferencias internacionales requieren revisión legal."
         ]
       },
       {
         "id": "changes",
         "title": "8. Cambios y contacto",
         "paragraphs": [
-          "Podemos actualizar esta política cuando cambie el servicio e indicaremos aquí la nueva fecha. Empresa responsable: [NOMBRE LEGAL DE LA EMPRESA]. Contacto: [EMAIL DE CONTACTO]. Jurisdicción para revisión legal: [ESTADO/PAÍS]."
+          "Podemos actualizar esta política cuando cambie el servicio e indicaremos aquí la nueva fecha. Empresa responsable: Dream Education, Corp. Contacto: contacto@dreameducationus.com. Jurisdicción para revisión legal: Florida, Estados Unidos."
         ]
       }
     ]
@@ -79,7 +79,7 @@
   "terms": {
     "title": "Términos del servicio",
     "description": "Borrador de condiciones de JoyGather para celebraciones, juegos, contenido y suscripciones.",
-    "intro": "Estos términos en borrador se aplican a la web de JoyGather, operada por [NOMBRE LEGAL DE LA EMPRESA]. Están pendientes de revisión legal y de completar. Contacto: [EMAIL DE CONTACTO].",
+    "intro": "Estos términos en borrador se aplican a la web de JoyGather, operada por Dream Education, Corp. Están pendientes de revisión legal y de completar. Contacto: contacto@dreameducationus.com.",
     "sections": [
       {
         "id": "service",
@@ -142,14 +142,14 @@
         "id": "law",
         "title": "9. Ley aplicable y cambios",
         "paragraphs": [
-          "Ley aplicable y jurisdicción: [ESTADO/PAÍS], sin perjuicio de las protecciones obligatorias del consumidor. Podemos modificar estos términos y mostrar una nueva fecha; los cambios sustanciales se comunicarán según la ley. La revisión legal debe resolver los campos pendientes y el carácter de borrador."
+          "Ley aplicable y jurisdicción: Florida, Estados Unidos, sin perjuicio de las protecciones obligatorias del consumidor. Podemos modificar estos términos y mostrar una nueva fecha; los cambios sustanciales se comunicarán según la ley. La revisión legal debe resolver los campos pendientes y el carácter de borrador."
         ]
       },
       {
         "id": "contact",
         "title": "10. Contacto",
         "paragraphs": [
-          "[NOMBRE LEGAL DE LA EMPRESA] · [EMAIL DE CONTACTO]. Consulta la Política de privacidad para conocer los datos personales, proveedores, almacenamiento del navegador y eliminación."
+          "Dream Education, Corp · contacto@dreameducationus.com. Consulta la Política de privacidad para conocer los datos personales, proveedores, almacenamiento del navegador y eliminación."
         ]
       }
     ]
