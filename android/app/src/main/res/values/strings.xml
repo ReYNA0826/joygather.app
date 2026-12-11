@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">JoyGather</string>
+    <string name="title_activity_main">JoyGather</string>
+    <string name="package_name">com.dreameducation.joygather</string>
+    <string name="custom_url_scheme">com.dreameducation.joygather</string>
+</resources>
