@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { startJollyVoice } from "./jolly-voice.functions";
+import { cancelJollyVoice, startJollyVoice } from "./jolly-voice.functions";
 
 // Loaded only when the user taps "talk to Jolly" (keeps the app bundle small), pinned like the Spline runtime.
 const SDK_URL = "https://cdn.jsdelivr.net/npm/@elevenlabs/client@1.41.0/+esm";
@@ -22,6 +22,8 @@ interface Session {
 interface Sdk {
   Conversation: { startSession(options: Record<string, unknown>): Promise<Session> };
 }
+
+const CONNECT_TIMEOUT_MS = 20_000;
 
 let sdkPromise: Promise<Sdk> | null = null;
 const loadSdk = () => (sdkPromise ??= import(/* @vite-ignore */ SDK_URL) as Promise<Sdk>);
@@ -89,9 +91,17 @@ export function useJollyVoice(language: "es" | "en", onLevel?: (value: number) =
             ? "not_configured"
             : "error",
       );
+    // Give the allowance back if Jolly never got to speak (connection failed or stayed silent).
+    let spoke = false;
+    let refunded = false;
+    const giveBack = (stage: "connect" | "silent") => {
+      if (spoke || refunded) return;
+      refunded = true;
+      void cancelJollyVoice({ data: { sessionId: res.sessionId, stage } }).catch(() => undefined);
+    };
     try {
       const { Conversation } = await loadSdk();
-      const s = await Conversation.startSession({
+      const pending = Conversation.startSession({
         signedUrl: res.signedUrl,
         connectionType: "websocket",
         dynamicVariables: {
@@ -102,6 +112,7 @@ export function useJollyVoice(language: "es" | "en", onLevel?: (value: number) =
         onModeChange: ({ mode }: { mode: string }) => {
           if (!alive.current) return;
           if (mode === "speaking") {
+            spoke = true;
             setStatus("speaking");
             if (frame.current === null)
               frame.current = requestAnimationFrame(() => meter.current());
@@ -112,18 +123,30 @@ export function useJollyVoice(language: "es" | "en", onLevel?: (value: number) =
           }
         },
         onDisconnect: () => {
+          giveBack("silent");
           stopMeter();
           session.current = null;
           if (alive.current) setStatus("ended");
         },
         onError: () => {
+          giveBack("silent");
           if (alive.current) setStatus("error");
         },
       });
+      // Never leave the user waiting on a connection that will not come: after 20 s, give up.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const timeout = new Promise<null>((resolve) => { timer = setTimeout(() => resolve(null), CONNECT_TIMEOUT_MS); });
+      const s = await Promise.race([pending, timeout]);
+      clearTimeout(timer);
+      if (!s) {
+        void pending.then((late) => late.endSession()).catch(() => undefined);
+        throw new Error("connect_timeout");
+      }
       if (!alive.current) return void s.endSession();
       session.current = s;
       setStatus((prev) => (prev === "connecting" ? "listening" : prev));
     } catch {
+      giveBack("connect");
       if (alive.current) setStatus("error");
     }
   }, [language]);
