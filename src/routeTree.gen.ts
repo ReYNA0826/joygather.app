@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteRouteImport } from './routes/app/route'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as JoinRouteImport } from './routes/join'
+import { Route as SantaTvRouteImport } from './routes/santa-tv'
 import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AppAdminRouteImport } from './routes/app/admin'
 import { Route as AppAdventRouteImport } from './routes/app/advent'
@@ -23,6 +24,7 @@ import { Route as AppNotificationsRouteImport } from './routes/app/notifications
 import { Route as AppPartyTvRouteImport } from './routes/app/party-tv'
 import { Route as AppPlansRouteImport } from './routes/app/plans'
 import { Route as AppProfileRouteImport } from './routes/app/profile'
+import { Route as AppSantaVipRouteImport } from './routes/app/santa-vip'
 import { Route as AppSettingsRouteImport } from './routes/app/settings'
 import { Route as AppWelcomeRouteImport } from './routes/app/welcome'
 import { Route as AppWishesRouteImport } from './routes/app/wishes'
@@ -89,6 +91,11 @@ const JoinRoute = JoinRouteImport.update({
   path: '/join',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SantaTvRoute = SantaTvRouteImport.update({
+  id: '/santa-tv',
+  path: '/santa-tv',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -137,6 +144,11 @@ const AppPlansRoute = AppPlansRouteImport.update({
 const AppProfileRoute = AppProfileRouteImport.update({
   id: '/profile',
   path: '/profile',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppSantaVipRoute = AppSantaVipRouteImport.update({
+  id: '/santa-vip',
+  path: '/santa-vip',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppSettingsRoute = AppSettingsRouteImport.update({
@@ -371,6 +383,7 @@ export interface FileRoutesByFullPath {
   '/app': typeof AppRouteRouteWithChildren
   '/design': typeof DesignRoute
   '/join': typeof JoinRoute
+  '/santa-tv': typeof SantaTvRoute
   '/app/admin': typeof AppAdminRoute
   '/app/advent': typeof AppAdventRoute
   '/app/capsules': typeof AppCapsulesRoute
@@ -380,6 +393,7 @@ export interface FileRoutesByFullPath {
   '/app/party-tv': typeof AppPartyTvRoute
   '/app/plans': typeof AppPlansRoute
   '/app/profile': typeof AppProfileRoute
+  '/app/santa-vip': typeof AppSantaVipRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/welcome': typeof AppWelcomeRoute
   '/app/wishes': typeof AppWishesRoute
@@ -431,6 +445,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/design': typeof DesignRoute
   '/join': typeof JoinRoute
+  '/santa-tv': typeof SantaTvRoute
   '/app/admin': typeof AppAdminRoute
   '/app/advent': typeof AppAdventRoute
   '/app/capsules': typeof AppCapsulesRoute
@@ -440,6 +455,7 @@ export interface FileRoutesByTo {
   '/app/party-tv': typeof AppPartyTvRoute
   '/app/plans': typeof AppPlansRoute
   '/app/profile': typeof AppProfileRoute
+  '/app/santa-vip': typeof AppSantaVipRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/welcome': typeof AppWelcomeRoute
   '/app/wishes': typeof AppWishesRoute
@@ -493,6 +509,7 @@ export interface FileRoutesById {
   '/app': typeof AppRouteRouteWithChildren
   '/design': typeof DesignRoute
   '/join': typeof JoinRoute
+  '/santa-tv': typeof SantaTvRoute
   '/app/admin': typeof AppAdminRoute
   '/app/advent': typeof AppAdventRoute
   '/app/capsules': typeof AppCapsulesRoute
@@ -502,6 +519,7 @@ export interface FileRoutesById {
   '/app/party-tv': typeof AppPartyTvRoute
   '/app/plans': typeof AppPlansRoute
   '/app/profile': typeof AppProfileRoute
+  '/app/santa-vip': typeof AppSantaVipRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/welcome': typeof AppWelcomeRoute
   '/app/wishes': typeof AppWishesRoute
@@ -556,6 +574,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/design'
     | '/join'
+    | '/santa-tv'
     | '/app/admin'
     | '/app/advent'
     | '/app/capsules'
@@ -565,6 +584,7 @@ export interface FileRouteTypes {
     | '/app/party-tv'
     | '/app/plans'
     | '/app/profile'
+    | '/app/santa-vip'
     | '/app/settings'
     | '/app/welcome'
     | '/app/wishes'
@@ -616,6 +636,7 @@ export interface FileRouteTypes {
     | '/'
     | '/design'
     | '/join'
+    | '/santa-tv'
     | '/app/admin'
     | '/app/advent'
     | '/app/capsules'
@@ -625,6 +646,7 @@ export interface FileRouteTypes {
     | '/app/party-tv'
     | '/app/plans'
     | '/app/profile'
+    | '/app/santa-vip'
     | '/app/settings'
     | '/app/welcome'
     | '/app/wishes'
@@ -677,6 +699,7 @@ export interface FileRouteTypes {
     | '/app'
     | '/design'
     | '/join'
+    | '/santa-tv'
     | '/app/admin'
     | '/app/advent'
     | '/app/capsules'
@@ -686,6 +709,7 @@ export interface FileRouteTypes {
     | '/app/party-tv'
     | '/app/plans'
     | '/app/profile'
+    | '/app/santa-vip'
     | '/app/settings'
     | '/app/welcome'
     | '/app/wishes'
@@ -739,6 +763,7 @@ export interface RootRouteChildren {
   AppRouteRoute: typeof AppRouteRouteWithChildren
   DesignRoute: typeof DesignRoute
   JoinRoute: typeof JoinRoute
+  SantaTvRoute: typeof SantaTvRoute
   AuthLoginRoute: typeof AuthLoginRoute
   AuthResetRoute: typeof AuthResetRoute
   AuthSignupRoute: typeof AuthSignupRoute
@@ -790,6 +815,13 @@ declare module '@tanstack/react-router' {
       path: '/join'
       fullPath: '/join'
       preLoaderRoute: typeof JoinRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/santa-tv': {
+      id: '/santa-tv'
+      path: '/santa-tv'
+      fullPath: '/santa-tv'
+      preLoaderRoute: typeof SantaTvRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/': {
@@ -860,6 +892,13 @@ declare module '@tanstack/react-router' {
       path: '/profile'
       fullPath: '/app/profile'
       preLoaderRoute: typeof AppProfileRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/santa-vip': {
+      id: '/app/santa-vip'
+      path: '/santa-vip'
+      fullPath: '/app/santa-vip'
+      preLoaderRoute: typeof AppSantaVipRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/app/settings': {
@@ -1190,6 +1229,7 @@ interface AppRouteRouteChildren {
   AppPartyTvRoute: typeof AppPartyTvRoute
   AppPlansRoute: typeof AppPlansRoute
   AppProfileRoute: typeof AppProfileRoute
+  AppSantaVipRoute: typeof AppSantaVipRoute
   AppSettingsRoute: typeof AppSettingsRoute
   AppWelcomeRoute: typeof AppWelcomeRoute
   AppWishesRoute: typeof AppWishesRoute
@@ -1227,6 +1267,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppPartyTvRoute: AppPartyTvRoute,
   AppPlansRoute: AppPlansRoute,
   AppProfileRoute: AppProfileRoute,
+  AppSantaVipRoute: AppSantaVipRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppWelcomeRoute: AppWelcomeRoute,
   AppWishesRoute: AppWishesRoute,
@@ -1263,6 +1304,7 @@ const rootRouteChildren: RootRouteChildren = {
   AppRouteRoute: AppRouteRouteWithChildren,
   DesignRoute: DesignRoute,
   JoinRoute: JoinRoute,
+  SantaTvRoute: SantaTvRoute,
   AuthLoginRoute: AuthLoginRoute,
   AuthResetRoute: AuthResetRoute,
   AuthSignupRoute: AuthSignupRoute,

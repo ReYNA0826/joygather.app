@@ -780,6 +780,81 @@ export type Database = {
         }
         Relationships: []
       }
+      santa_vip_content: {
+        Row: {
+          data: Json
+          key: string
+          owner_id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          data: Json
+          key: string
+          owner_id: string
+          updated_at?: string
+        }
+        Update: {
+          data?: Json
+          key?: string
+          owner_id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      santa_vip_gifts: {
+        Row: {
+          created_at: string
+          gift_description: string | null
+          gift_name: string
+          gift_number: number
+          id: string
+          owner_id: string
+          revealed_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          gift_description?: string | null
+          gift_name: string
+          gift_number: number
+          id?: string
+          owner_id: string
+          revealed_at?: string | null
+        }
+        Update: {
+          created_at?: string
+          gift_description?: string | null
+          gift_name?: string
+          gift_number?: number
+          id?: string
+          owner_id?: string
+          revealed_at?: string | null
+        }
+        Relationships: []
+      }
+      santa_vip_show: {
+        Row: {
+          owner_id: string
+          revision: number
+          scene: Json
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          owner_id: string
+          revision?: number
+          scene?: Json
+          updated_at?: string
+        }
+        Update: {
+          owner_id?: string
+          revision?: number
+          scene?: Json
+          updated_at?: string
+        }
+        Relationships: []
+      }
       magic_card_links: {
         Row: {
           card_id: string

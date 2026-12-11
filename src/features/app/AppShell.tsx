@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Outlet } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Bell, Bot, Camera, CalendarHeart, Heart, Home, Mail, LogOut, Plus, Settings, ShieldCheck, Sparkles, Trophy, User, TreePine, Hourglass, CalendarDays } from "lucide-react";
+import { Bell, Bot, Camera, CalendarHeart, Gift, Heart, Home, Mail, LogOut, Plus, Settings, ShieldCheck, Sparkles, Trophy, User, TreePine, Hourglass, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Wordmark } from "@/app/layouts/SiteHeader";
 import { LanguageSelector } from "@/app/layouts/HeaderControls";
@@ -128,6 +128,11 @@ function AppShellContent() {
           {isAdmin && (
             <Link to="/app/admin" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}>
               <ShieldCheck className="size-4" aria-hidden /> {ta("title")}
+            </Link>
+          )}
+          {isAdmin && (
+            <Link to="/app/santa-vip" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}>
+              <Gift className="size-4" aria-hidden /> Santa VIP
             </Link>
           )}
         </nav>
