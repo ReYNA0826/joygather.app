@@ -9,7 +9,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { authReturnUrl, nextSearch, takeNextPath } from "@/lib/next-path";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
 import { useLanguage, useLocalizedMeta } from "@/app/language";
 import {
   GOOGLE_SIGN_IN_ENABLED,
@@ -104,7 +103,7 @@ function GoogleButton() {
         onClick={async () => {
           setBusy(true);
           setError(false);
-          const res = await lovable.auth.signInWithOAuth("google", { redirect_uri: authReturnUrl(window.location.origin, next) });
+          const res = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: authReturnUrl(window.location.origin, next) } });
           if (res.error) {
             setError(true);
             setBusy(false);

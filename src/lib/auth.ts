@@ -28,5 +28,5 @@ export function isFullAccount(user: { is_anonymous?: boolean } | null | undefine
   return Boolean(user) && user?.is_anonymous !== true;
 }
 
-/** Google sign-in is configured in Lovable Cloud; flip to false if the provider is turned off. */
-export const GOOGLE_SIGN_IN_ENABLED = true;
+/** Google sign-in needs the Google provider configured in Supabase Auth; set VITE_GOOGLE_SIGN_IN_ENABLED=true only then — no fake buttons. */
+export const GOOGLE_SIGN_IN_ENABLED = import.meta.env["VITE_GOOGLE_SIGN_IN_ENABLED"] === "true";

@@ -1,30 +1,49 @@
-// @lovable.dev/vite-tanstack-config already includes the following — do NOT add them manually
-// or the app will break with duplicate plugins:
-//   - TanStack devtools (dev-only, first), tanstackStart, viteReact, tailwindcss, tsConfigPaths,
-//     nitro (build-only using cloudflare as a default target), VITE_* env injection, @ path alias,
-//     React/TanStack dedupe, error logger plugins, and sandbox detection (port/host/strictPort).
-// Never set ssr.external or resolve.external: the Worker has no runtime module resolution, so
-// the build fails. Never add compression (compressPublicAssets, vite-plugin-compression):
-// hosting already compresses at the edge.
-// You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
-import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+// Own build config (replaces @lovable.dev/vite-tanstack-config). Production builds target Vercel
+// through nitro; `NITRO_PRESET` can override the target without touching this file.
+import { defineConfig, loadEnv } from "vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import tsConfigPaths from "vite-tsconfig-paths";
+import { nitro } from "nitro/vite";
 import { VitePWA } from "vite-plugin-pwa";
 
-export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
-  vite: {
+export default defineConfig(({ command, mode }) => {
+  const env = loadEnv(mode, process.cwd(), "VITE_");
+  const envDefine = Object.fromEntries(
+    Object.entries(env).map(([key, value]) => [`import.meta.env.${key}`, JSON.stringify(value)]),
+  );
+
+  const preset = process.env["NITRO_PRESET"] ?? "vercel";
+  // Where the browser files end up: the service worker must be generated next to them.
+  const clientDir = preset === "vercel" ? ".vercel/output/static" : "dist/client";
+
+  return {
+    define: envDefine,
+    css: { transformer: "lightningcss" },
+    resolve: {
+      alias: { "@": `${process.cwd()}/src` },
+      dedupe: ["react", "react-dom", "react/jsx-runtime", "react/jsx-dev-runtime", "@tanstack/react-query", "@tanstack/query-core"],
+    },
+    server: { host: "::", port: 8080 },
     plugins: [
+      tailwindcss(),
+      tsConfigPaths({ projects: ["./tsconfig.json"] }),
+      tanstackStart({
+        // Server-only code must never reach the browser bundle.
+        importProtection: { behavior: "error", client: { files: ["**/server/**"], specifiers: ["server-only"] } },
+        // src/server.ts is our SSR error wrapper around TanStack Start's server entry.
+        server: { entry: "server" },
+      }),
+      ...(command === "build" ? [nitro({ preset })] : []),
+      viteReact(),
       VitePWA({
         strategies: "generateSW",
         registerType: "autoUpdate",
         injectRegister: null,
         devOptions: { enabled: false },
         filename: "sw.js",
-        outDir: "dist/client",
+        outDir: clientDir,
         manifest: false,
         workbox: {
           navigateFallback: null,
@@ -34,5 +53,5 @@ export default defineConfig({
         },
       }),
     ],
-  },
+  };
 });

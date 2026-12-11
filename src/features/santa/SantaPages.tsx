@@ -24,7 +24,7 @@ import { SharePanel } from "@/features/sharing/SharePanel";
 import { JoinGuide } from "@/features/sharing/JoinGuide";
 import { composeLines } from "@/features/sharing/links";
 import { cn } from "@/lib/utils";
-import { SantaMessages, SantaModerationQueue } from "./Messages";
+import { SantaMessages, SantaModerationQueue } from "./Messages.tsx"; // explicit extension: messages.ts sits beside it and macOS ignores case
 import {
   exclusionsQuery, groupQuery, groupsQuery, myAssignmentQuery, participantsQuery, summaryQuery, wishlistQuery,
   useAddExclusion, useAddWish, useCheckDraw, useCreateGroup, useDeleteGroup, useDeleteWish, useJoin, useRemoveExclusion,

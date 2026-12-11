@@ -22,13 +22,21 @@ export function isLocalHost(hostname: string): boolean {
 }
 
 /**
+ * True on Vercel test deployments (*.vercel.app). They are public and talk to their own backend,
+ * so links made there must stay on the same origin instead of pointing at joygather.app.
+ */
+export function isTestDeployHost(hostname: string): boolean {
+  return hostname.toLowerCase().endsWith(".vercel.app");
+}
+
+/**
  * Absolute URL for shareable links (invites, QR codes), canonical and og:url.
  * Always joygather.app, also from Lovable previews: previews are private and ask guests to sign in to
  * Lovable, while every surface shares one backend, so the production link opens the same game/data.
- * Only localhost keeps its own origin for local testing.
+ * Only localhost and Vercel test deployments (*.vercel.app) keep their own origin.
  */
 export function publicUrl(path = "/", location: { hostname: string; origin: string } | null = typeof window === "undefined" ? null : window.location): string {
   const p = path.startsWith("/") ? path : `/${path}`;
-  const base = location && isLocalHost(location.hostname) ? location.origin : SITE_URL;
+  const base = location && (isLocalHost(location.hostname) || isTestDeployHost(location.hostname)) ? location.origin : SITE_URL;
   return base + p;
 }
