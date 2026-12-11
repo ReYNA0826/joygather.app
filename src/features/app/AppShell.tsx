@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Outlet } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Bell, Camera, CalendarHeart, Heart, Home, Mail, LogOut, Plus, Settings, ShieldCheck, Sparkles, Trophy, User, TreePine, Hourglass, CalendarDays } from "lucide-react";
+import { Bell, Bot, Camera, CalendarHeart, Heart, Home, Mail, LogOut, Plus, Settings, ShieldCheck, Sparkles, Trophy, User, TreePine, Hourglass, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Wordmark } from "@/app/layouts/SiteHeader";
 import { LanguageSelector } from "@/app/layouts/HeaderControls";
@@ -103,6 +103,9 @@ function AppShellContent() {
               <Icon className="size-4" aria-hidden /> {t(`nav.${key}`)}
             </Link>
           ))}
+          <Link to="/app/welcome" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}>
+            <Bot className="size-4" aria-hidden /> {t("nav.jolly")}
+          </Link>
           <Link to="/app/invitations" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}>
             <Mail className="size-4" aria-hidden /> {ti("title")}
           </Link>
@@ -142,6 +145,9 @@ function AppShellContent() {
           <Link to="/" aria-label="JoyGather" className="min-w-0"><Wordmark /></Link>
           <div className="flex shrink-0 items-center gap-1">
             <LanguageSelector />
+            <Button asChild variant="ghost" size="icon" className="min-h-11 min-w-11 rounded-full">
+              <Link to="/app/welcome" aria-label={t("nav.jolly")}><Bot /></Link>
+            </Button>
             <Button asChild variant="ghost" size="icon" className="relative min-h-11 min-w-11 rounded-full">
               <Link to="/app/notifications" aria-label={tn("bell", { count: unread })}>
                 <Bell />

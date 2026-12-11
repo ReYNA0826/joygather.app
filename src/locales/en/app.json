@@ -8,7 +8,8 @@
     "create": "Create",
     "games": "Games",
     "profile": "Profile",
-    "settings": "Settings"
+    "settings": "Settings",
+    "jolly": "Talk to Jolly"
   },
   "shell": {
     "create": "Create Something Magical",
