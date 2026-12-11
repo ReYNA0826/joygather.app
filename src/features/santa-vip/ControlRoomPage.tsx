@@ -235,14 +235,14 @@ function MomentCard({
           {m.kind === "title" && (
             <p className="mt-1 text-sm text-muted-foreground">Pantalla: «{m.screen.title}»</p>
           )}
-          {m.kind === "video" && !ready && (
-            <p className="mt-1 text-sm text-[hsl(0_85%_75%)]">
-              Falta subir este video (abajo, en «Videos de Santa»).
+          {m.kind === "video" && (
+            <p className="mt-1 text-sm text-muted-foreground">
+              Archivo en la computadora de la tele: <code>{m.video}.mp4</code>
+              {ready ? " (también hay copia en línea)" : ""}
             </p>
           )}
         </div>
         <Button
-          disabled={!ready}
           onClick={() => {
             if (m.kind === "idle") put({ kind: "idle" });
             else if (m.kind === "title") put({ kind: "title", ...m.screen });
@@ -356,15 +356,16 @@ function AwardCard({
         </Button>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl bg-background/40 p-3">
-        <p className="text-sm text-champagne">4 · Mensaje personal de Santa (video)</p>
+        <p className="text-sm text-champagne">
+          4 · Mensaje personal de Santa (video <code>{m.video}.mp4</code>)
+        </p>
         <Button
           variant="outline"
-          disabled={!hasVideo}
           onClick={() =>
             put({ kind: "video", slot: m.video, label: m.honoree.name, nonce: Date.now() })
           }
         >
-          <Play aria-hidden /> {hasVideo ? "Reproducir" : "Falta el video"}
+          <Play aria-hidden /> Reproducir
         </Button>
       </div>
     </article>

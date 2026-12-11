@@ -99,8 +99,8 @@ function Stage({ children, dark }: { children: React.ReactNode; dark?: boolean }
     <main
       className={
         dark
-          ? "fixed inset-0 bg-black"
-          : "fixed inset-0 flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#174D3C_0%,#103B30_45%,#101B35_100%)] px-10 text-center text-ivory"
+          ? "fixed inset-0 z-[1000] bg-black"
+          : "fixed inset-0 z-[1000] flex flex-col items-center justify-center overflow-hidden bg-[radial-gradient(ellipse_at_center,#174D3C_0%,#103B30_45%,#101B35_100%)] px-10 text-center text-ivory"
       }
     >
       {!dark && <Snow />}
@@ -255,7 +255,7 @@ function VideoScene({
   }, [url]);
   if (failed) return <SceneView scene={{ kind: "idle" }} event={event} ownerId={ownerId} />;
   return (
-    <main className="fixed inset-0 bg-black">
+    <main className="fixed inset-0 z-[1000] bg-black">
       {url && (
         <video
           ref={ref}
