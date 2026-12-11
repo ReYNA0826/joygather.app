@@ -80,8 +80,8 @@
   },
   "terms": {
     "title": "Terms of service",
-    "description": "Draft terms for using JoyGather celebrations, games, content and subscriptions.",
-    "intro": "These draft terms apply to JoyGather’s web service operated by Dream Education, Corp. They are pending legal review and completion. Contact: contacto@dreameducationus.com.",
+    "description": "JoyGather terms for celebrations, games, content and subscriptions.",
+    "intro": "These terms apply to JoyGather, operated by Dream Education, Corp. By creating an account or using the service you accept these terms. Contact: contacto@dreameducationus.com.",
     "sections": [
       {
         "id": "service",
@@ -137,14 +137,16 @@
         "id": "liability",
         "title": "8. Responsibility and liability",
         "paragraphs": [
-          "To the extent permitted by applicable law, the service is provided without a guarantee of uninterrupted operation, accuracy of user or AI content, or completion of gifts and exchanges. We are not responsible for users’ arrangements or disputes. Any exclusion or limitation of liability applies only where lawful and does not remove non-waivable consumer rights. A final enforceable liability clause must be reviewed for the applicable jurisdiction."
+          "To the extent permitted by law, the service is provided “as is” and “as available”, without guaranteeing uninterrupted operation, the accuracy of user or AI content, or the fulfilment of gifts and exchanges. We are not responsible for arrangements or disputes between users.",
+          "To the extent permitted by law, Dream Education, Corp is not liable for indirect, incidental or consequential damages arising from use of the service. These exclusions and limits apply only where lawful and do not remove consumer rights that cannot be waived."
         ]
       },
       {
         "id": "law",
         "title": "9. Governing law and changes",
         "paragraphs": [
-          "Governing law and venue: Florida, United States, subject to mandatory consumer protections. We may revise these terms and display a new last-updated date; material changes will be communicated as required by law. These placeholders and the draft status must be resolved during legal review."
+          "These terms are governed by the laws of the State of Florida, United States, and any dispute will be brought before the competent courts of the State of Florida, without prejudice to the mandatory consumer protections of the place where you live.",
+          "We may change these terms and will post the current version here with its new date; material changes will be communicated as required by law. If you keep using the service after a change, you accept the updated terms."
         ]
       },
       {

@@ -80,8 +80,8 @@
   },
   "terms": {
     "title": "Términos del servicio",
-    "description": "Borrador de condiciones de JoyGather para celebraciones, juegos, contenido y suscripciones.",
-    "intro": "Estos términos en borrador se aplican a la web de JoyGather, operada por Dream Education, Corp. Están pendientes de revisión legal y de completar. Contacto: contacto@dreameducationus.com.",
+    "description": "Condiciones de JoyGather para celebraciones, juegos, contenido y suscripciones.",
+    "intro": "Estos términos se aplican a JoyGather, operado por Dream Education, Corp. Al crear una cuenta o usar el servicio aceptas estos términos. Contacto: contacto@dreameducationus.com.",
     "sections": [
       {
         "id": "service",
@@ -137,14 +137,16 @@
         "id": "liability",
         "title": "8. Responsabilidad y límites",
         "paragraphs": [
-          "En la medida permitida por la ley, el servicio se ofrece sin garantizar funcionamiento continuo, exactitud del contenido de usuarios o de IA ni cumplimiento de regalos e intercambios. No somos responsables de los acuerdos o disputas entre usuarios. Cualquier exclusión o límite solo se aplica cuando sea legal y no elimina derechos irrenunciables del consumidor. Una cláusula definitiva y exigible debe revisarse para la jurisdicción aplicable."
+          "En la medida permitida por la ley, el servicio se ofrece «tal cual» y «según disponibilidad», sin garantizar funcionamiento continuo, exactitud del contenido de usuarios o de IA ni cumplimiento de regalos e intercambios. No somos responsables de los acuerdos o disputas entre usuarios.",
+          "En la medida permitida por la ley, Dream Education, Corp no responde por daños indirectos, incidentales o consecuentes derivados del uso del servicio. Estas exclusiones y límites solo se aplican cuando sean legales y no eliminan derechos irrenunciables del consumidor."
         ]
       },
       {
         "id": "law",
         "title": "9. Ley aplicable y cambios",
         "paragraphs": [
-          "Ley aplicable y jurisdicción: Florida, Estados Unidos, sin perjuicio de las protecciones obligatorias del consumidor. Podemos modificar estos términos y mostrar una nueva fecha; los cambios sustanciales se comunicarán según la ley. La revisión legal debe resolver los campos pendientes y el carácter de borrador."
+          "Estos términos se rigen por las leyes del estado de Florida, Estados Unidos, y cualquier disputa se someterá a los tribunales competentes del estado de Florida, sin perjuicio de las protecciones obligatorias del consumidor de tu lugar de residencia.",
+          "Podemos modificar estos términos y publicaremos aquí la versión vigente con su nueva fecha; los cambios sustanciales se comunicarán según la ley. Si sigues usando el servicio después de un cambio, aceptas los términos actualizados."
         ]
       },
       {
