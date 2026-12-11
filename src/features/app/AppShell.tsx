@@ -150,6 +150,11 @@ function AppShellContent() {
           <Link to="/" aria-label="JoyGather" className="min-w-0"><Wordmark /></Link>
           <div className="flex shrink-0 items-center gap-1">
             <LanguageSelector />
+            {isAdmin && (
+              <Button asChild variant="ghost" size="icon" className="min-h-11 min-w-11 rounded-full text-champagne">
+                <Link to="/app/santa-vip" aria-label="Santa VIP"><Gift /></Link>
+              </Button>
+            )}
             <Button asChild variant="ghost" size="icon" className="min-h-11 min-w-11 rounded-full">
               <Link to="/app/welcome" aria-label={t("nav.jolly")}><Bot /></Link>
             </Button>
