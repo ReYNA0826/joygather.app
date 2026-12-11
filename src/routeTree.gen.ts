@@ -24,6 +24,7 @@ import { Route as AppPartyTvRouteImport } from './routes/app/party-tv'
 import { Route as AppPlansRouteImport } from './routes/app/plans'
 import { Route as AppProfileRouteImport } from './routes/app/profile'
 import { Route as AppSettingsRouteImport } from './routes/app/settings'
+import { Route as AppWelcomeRouteImport } from './routes/app/welcome'
 import { Route as AppWishesRouteImport } from './routes/app/wishes'
 import { Route as AuthLoginRouteImport } from './routes/auth/login'
 import { Route as AuthResetRouteImport } from './routes/auth/reset'
@@ -141,6 +142,11 @@ const AppProfileRoute = AppProfileRouteImport.update({
 const AppSettingsRoute = AppSettingsRouteImport.update({
   id: '/settings',
   path: '/settings',
+  getParentRoute: () => AppRouteRoute,
+} as any)
+const AppWelcomeRoute = AppWelcomeRouteImport.update({
+  id: '/welcome',
+  path: '/welcome',
   getParentRoute: () => AppRouteRoute,
 } as any)
 const AppWishesRoute = AppWishesRouteImport.update({
@@ -375,6 +381,7 @@ export interface FileRoutesByFullPath {
   '/app/plans': typeof AppPlansRoute
   '/app/profile': typeof AppProfileRoute
   '/app/settings': typeof AppSettingsRoute
+  '/app/welcome': typeof AppWelcomeRoute
   '/app/wishes': typeof AppWishesRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/reset': typeof AuthResetRoute
@@ -434,6 +441,7 @@ export interface FileRoutesByTo {
   '/app/plans': typeof AppPlansRoute
   '/app/profile': typeof AppProfileRoute
   '/app/settings': typeof AppSettingsRoute
+  '/app/welcome': typeof AppWelcomeRoute
   '/app/wishes': typeof AppWishesRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/reset': typeof AuthResetRoute
@@ -495,6 +503,7 @@ export interface FileRoutesById {
   '/app/plans': typeof AppPlansRoute
   '/app/profile': typeof AppProfileRoute
   '/app/settings': typeof AppSettingsRoute
+  '/app/welcome': typeof AppWelcomeRoute
   '/app/wishes': typeof AppWishesRoute
   '/auth/login': typeof AuthLoginRoute
   '/auth/reset': typeof AuthResetRoute
@@ -557,6 +566,7 @@ export interface FileRouteTypes {
     | '/app/plans'
     | '/app/profile'
     | '/app/settings'
+    | '/app/welcome'
     | '/app/wishes'
     | '/auth/login'
     | '/auth/reset'
@@ -616,6 +626,7 @@ export interface FileRouteTypes {
     | '/app/plans'
     | '/app/profile'
     | '/app/settings'
+    | '/app/welcome'
     | '/app/wishes'
     | '/auth/login'
     | '/auth/reset'
@@ -676,6 +687,7 @@ export interface FileRouteTypes {
     | '/app/plans'
     | '/app/profile'
     | '/app/settings'
+    | '/app/welcome'
     | '/app/wishes'
     | '/auth/login'
     | '/auth/reset'
@@ -855,6 +867,13 @@ declare module '@tanstack/react-router' {
       path: '/settings'
       fullPath: '/app/settings'
       preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRouteRoute
+    }
+    '/app/welcome': {
+      id: '/app/welcome'
+      path: '/welcome'
+      fullPath: '/app/welcome'
+      preLoaderRoute: typeof AppWelcomeRouteImport
       parentRoute: typeof AppRouteRoute
     }
     '/app/wishes': {
@@ -1172,6 +1191,7 @@ interface AppRouteRouteChildren {
   AppPlansRoute: typeof AppPlansRoute
   AppProfileRoute: typeof AppProfileRoute
   AppSettingsRoute: typeof AppSettingsRoute
+  AppWelcomeRoute: typeof AppWelcomeRoute
   AppWishesRoute: typeof AppWishesRoute
   AppIndexRoute: typeof AppIndexRoute
   AppBingoIdRoute: typeof AppBingoIdRoute
@@ -1208,6 +1228,7 @@ const AppRouteRouteChildren: AppRouteRouteChildren = {
   AppPlansRoute: AppPlansRoute,
   AppProfileRoute: AppProfileRoute,
   AppSettingsRoute: AppSettingsRoute,
+  AppWelcomeRoute: AppWelcomeRoute,
   AppWishesRoute: AppWishesRoute,
   AppIndexRoute: AppIndexRoute,
   AppBingoIdRoute: AppBingoIdRoute,

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import { supabase } from "@/integrations/supabase/client";
+import { resetWelcome } from "@/features/welcome/welcome-gate";
 
 /** The one auth subscriber: refreshes route guards and cached data on identity changes. */
 export function AuthListener() {
@@ -25,6 +26,7 @@ export function useSignOut() {
     await queryClient.cancelQueries();
     queryClient.clear();
     await supabase.auth.signOut();
+    resetWelcome(); // Jolly welcomes again after the next sign-in
     await router.navigate({ to: "/auth/login", replace: true });
   };
 }

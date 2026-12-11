@@ -179,5 +179,59 @@
     "more": "Más para celebrar",
     "loading": "Cargando tus celebraciones…",
     "error": "No pudimos cargar tus celebraciones. Vuelve a intentarlo."
+  },
+  "welcome": {
+    "hello": "¡Hola, {{name}}!",
+    "helloAnon": "¡Hola!",
+    "intro": "¡Jo, jo, jo! Soy Jolly, tu ayudante en JoyGather. Aquí tienes todo lo que podemos hacer juntos. Elige lo que quieras y yo te llevo.",
+    "pick": "¿Qué quieres hacer hoy?",
+    "going": "¡Perfecto! Te llevo a «{{feature}}»…",
+    "skip": "Ahora no, ir a mi inicio",
+    "features": {
+      "celebration": {
+        "title": "Crear una celebración",
+        "body": "Empieza una fiesta nueva: fecha, lugar, invitados y todo lo demás."
+      },
+      "celebrations": {
+        "title": "Mis celebraciones",
+        "body": "Revisa y organiza las fiestas que ya tienes en marcha."
+      },
+      "invitations": {
+        "title": "Mis invitaciones",
+        "body": "Las invitaciones que has recibido para celebrar con otros."
+      },
+      "games": {
+        "title": "Juegos en vivo",
+        "body": "Elefante Blanco, Trivia, Bingo, Ruleta y Votaciones para jugar desde el teléfono."
+      },
+      "santa": {
+        "title": "Amigo Secreto",
+        "body": "Haz el sorteo de regalos sin que nadie vea a quién le tocó cada uno."
+      },
+      "partyTv": {
+        "title": "Party TV",
+        "body": "Pon los juegos en la pantalla grande para toda la fiesta."
+      },
+      "cards": {
+        "title": "Tarjetas mágicas",
+        "body": "Crea y envía tarjetas animadas con tu mensaje y tus fotos."
+      },
+      "memories": {
+        "title": "Recuerdos",
+        "body": "Guarda y comparte las fotos de cada celebración."
+      },
+      "wishes": {
+        "title": "Árbol de deseos",
+        "body": "Deja deseos para tu gente y lee los que te dejaron."
+      },
+      "capsules": {
+        "title": "Cápsulas del tiempo",
+        "body": "Escribe mensajes que se abrirán en una fecha futura."
+      },
+      "advent": {
+        "title": "Calendario de Adviento",
+        "body": "Una sorpresa nueva cada día hasta la gran fecha."
+      }
+    }
   }
 }

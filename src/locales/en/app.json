@@ -179,5 +179,59 @@
     "more": "More to celebrate",
     "loading": "Loading your celebrations…",
     "error": "We couldn’t load your celebrations. Please try again."
+  },
+  "welcome": {
+    "hello": "Hi, {{name}}!",
+    "helloAnon": "Hi there!",
+    "intro": "Ho, ho, ho! I'm Jolly, your JoyGather helper. Here is everything we can do together. Pick what you like and I'll take you there.",
+    "pick": "What would you like to do today?",
+    "going": "Great! Taking you to “{{feature}}”…",
+    "skip": "Not now, go to my home",
+    "features": {
+      "celebration": {
+        "title": "Create a celebration",
+        "body": "Start a new party: date, place, guests and everything else."
+      },
+      "celebrations": {
+        "title": "My celebrations",
+        "body": "Check and organise the parties you already have going."
+      },
+      "invitations": {
+        "title": "My invitations",
+        "body": "The invitations you have received to celebrate with others."
+      },
+      "games": {
+        "title": "Live games",
+        "body": "White Elephant, Trivia, Bingo, Wheel and Voting to play from the phone."
+      },
+      "santa": {
+        "title": "Secret Santa",
+        "body": "Run the gift draw without anyone seeing who got whom."
+      },
+      "partyTv": {
+        "title": "Party TV",
+        "body": "Put the games on the big screen for the whole party."
+      },
+      "cards": {
+        "title": "Magic cards",
+        "body": "Create and send animated cards with your message and photos."
+      },
+      "memories": {
+        "title": "Memories",
+        "body": "Keep and share the photos from every celebration."
+      },
+      "wishes": {
+        "title": "Wish tree",
+        "body": "Leave wishes for your people and read the ones left for you."
+      },
+      "capsules": {
+        "title": "Time capsules",
+        "body": "Write messages that will open on a future date."
+      },
+      "advent": {
+        "title": "Advent calendar",
+        "body": "A new surprise every day until the big date."
+      }
+    }
   }
 }

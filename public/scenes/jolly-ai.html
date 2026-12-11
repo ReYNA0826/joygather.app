@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>JoyGather Jolly AI scene</title>
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100%!important;height:100%!important;outline:none;pointer-events:none;background:transparent}</style>
+</head>
+<body>
+<canvas id="canvas3d"></canvas>
+<script type="module">
+/*
+ * JoyGather Jolly AI robot-elf controller (self-hosted, written by JoyGather).
+ * Loads the exported Spline scene and animates its named parts. It shows a mood only:
+ * voice and conversation run elsewhere and tell this page which state to show.
+ *   in : { channel:'joygather', type:'state', name, id } | { type:'festive', on } | { type:'level', value } | { type:'hello' }
+ *   out: { channel:'joygather', event:'ready'|'stateStart'|'stateEnd'|'rejected', ... }      (parent, same origin only)
+ * URL: ?rm=1 (no movement) · ?festive=0 (hide Christmas accessories) · ?scene=<https://prod.spline.design/…/scene.splinecode>
+ */
+import { Application } from "https://cdn.jsdelivr.net/npm/@splinetool/runtime@2.0.246/build/runtime.js";
+
+// The scene data published from Spline (2026-12-11), self-hosted next to this page. The runtime version above must match
+// the Spline version that exported it. To update: republish in Spline, then replace this file with the new scene data.
+const DEFAULT_SCENE = "/scenes/jolly-ai.splinecode";
+const ORIGIN = location.origin;
+const params = new URLSearchParams(location.search);
+const REDUCED = params.get("rm") === "1";
+const VERSION = "2.0";
+const sceneParam = params.get("scene") || "";
+const SCENE = /^https:\/\/prod\.spline\.design\/[A-Za-z0-9_-]+\/scene\.splinecode$/.test(sceneParam) ? sceneParam : DEFAULT_SCENE;
+const LOOPS = ["idle", "listening", "thinking", "speaking", "helping"];
+const ONE_SHOTS = { blink: 380, greeting: 2400, excited: 1800, celebrating: 3000, farewell: 2600 };
+const STATES = [...LOOPS, ...Object.keys(ONE_SHOTS)];
+const TAU = Math.PI * 2;
+const send = (msg) => { if (window.parent !== window) window.parent.postMessage({ channel: "joygather", ...msg }, ORIGIN); };
+
+// Named parts the scene must contain (anything missing is reported in "ready" and simply skipped).
+const ROOT = "Jolly AI";
+const RIG = [ROOT, "Body Pivot", "Head Pivot", "Arm R Pivot", "Arm L Pivot", "Hat", "Hat Pom", "Eye R", "Eye L", "Mouth Light", "Chest Light", "Festive"];
+const SPARKLES = Array.from({ length: 8 }, (_, i) => `Sparkle ${i}`);
+const DOTS = [0, 1, 2].map((i) => `Thinking Dot ${i}`);
+
+const canvas = document.getElementById("canvas3d");
+const app = new Application(canvas);
+const objs = {};
+const missing = new Set();
+const N = (n) => { if (!(n in objs)) { objs[n] = app.findObjectByName(n) || null; if (!objs[n]) missing.add(n); } return objs[n]; };
+const rest = new Map();
+const snap = (o, n) => ({ n, p: { x: o.position.x, y: o.position.y, z: o.position.z }, r: { x: o.rotation.x, y: o.rotation.y, z: o.rotation.z }, s: { x: o.scale.x, y: o.scale.y, z: o.scale.z } });
+const lerp = (a, b, t) => a + (b - a) * t;
+const io = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+const bell = (t, a = .2, b = .8) => (t < a ? io(t / a) : t > b ? io((1 - t) / (1 - b)) : 1);
+const ZERO = { rx: 0, ry: 0, rz: 0, px: 0, py: 0, pz: 0, sx: 1, sy: 1, sz: 1, show: null };
+
+// A pose is { partName: { rx, ry, rz, px, py, pz, sx, sy, sz, show } } as offsets from the rest pose.
+const add = (pose, name, v) => { const c = pose[name] || (pose[name] = { ...ZERO }); for (const k in v) { if (k === "show") c.show = v.show; else if (k === "s") { c.sx *= v.s; c.sy *= v.s; c.sz *= v.s; } else if (k[0] === "s") c[k] *= v[k]; else c[k] += v[k]; } };
+const eyes = (pose, v) => { add(pose, "Eye R", v); add(pose, "Eye L", v); };
+
+let level = 0, levelAt = -1e9; // real voice loudness, pushed by the app
+const voice = (sec) => (performance.now() - levelAt < 400 ? level : .45 + .35 * Math.sin(sec * 11) * Math.sin(sec * 3.1));
+
+// sec = seconds in this state; t = 0→1 progress (one-shots only).
+const POSES = {
+  idle(p, sec) {
+    add(p, "Body Pivot", { py: Math.sin(sec * 1.6) * 2.5 });
+    add(p, "Head Pivot", { rz: Math.sin(sec * .7) * .03, ry: Math.sin(sec * .45) * .06 });
+    add(p, "Arm R Pivot", { rz: Math.sin(sec * 1.6) * .04 }); add(p, "Arm L Pivot", { rx: Math.sin(sec * 1.6) * .03 });
+    add(p, "Hat", { rz: Math.sin(sec * 1.6 + 1) * .025 });
+    add(p, "Chest Light", { s: 1 + Math.sin(sec * 1.6) * .05 });
+  },
+  blink(p, sec, t) { eyes(p, { sy: 1 - .92 * bell(t, .35, .65) }); },
+  greeting(p, sec, t) {
+    const k = bell(t, .18, .82);
+    add(p, "Arm R Pivot", { rz: 2.2 * k + Math.sin(t * TAU * 3) * .35 * k });
+    add(p, "Head Pivot", { rz: -.14 * k, ry: .12 * k });
+    add(p, "Body Pivot", { rz: -.05 * k });
+    add(p, ROOT, { py: Math.abs(Math.sin(t * Math.PI * 2)) * 10 * k });
+    add(p, "Hat", { rz: Math.sin(t * TAU * 3) * .08 * k });
+    eyes(p, { s: 1 + .12 * k });
+    add(p, "Mouth Light", { sx: 1 + .5 * k });
+  },
+  listening(p, sec) {
+    add(p, "Body Pivot", { py: Math.sin(sec * 1.2) * 2 });
+    add(p, "Head Pivot", { rz: .16, rx: .08, ry: Math.sin(sec * .6) * .04 });
+    add(p, "Body Pivot", { rx: .05 });
+    add(p, "Hat", { rz: -.06 });
+    add(p, "Hat Pom", { s: 1.08 + Math.sin(sec * 5) * .08 });
+    eyes(p, { s: 1.12 });
+    add(p, "Mouth Light", { sx: .6, sy: .7 });
+  },
+  thinking(p, sec) {
+    add(p, "Body Pivot", { py: Math.sin(sec * 1.2) * 2 });
+    add(p, "Head Pivot", { rz: -.1, rx: -.14, ry: .22 + Math.sin(sec * .9) * .06 });
+    add(p, "Arm R Pivot", { rz: -.22, rx: -2.25 }); // free hand up near the chin (the other one holds the gift)
+    add(p, "Hat", { rz: .05 + Math.sin(sec * 2.4) * .03 });
+    eyes(p, { sy: .72, px: 3, py: 3 });
+    add(p, "Mouth Light", { sx: .45, sy: .6 });
+    DOTS.forEach((d, i) => { const w = (sec * 1.4 - i * .28) % 1.4; add(p, d, { show: true, py: w > 0 && w < .5 ? Math.sin(w / .5 * Math.PI) * 10 : 0, s: w > 0 && w < .5 ? 1.25 : 1 }); });
+  },
+  speaking(p, sec) {
+    const v = voice(sec);
+    add(p, "Body Pivot", { py: Math.sin(sec * 1.6) * 2.5 });
+    add(p, "Head Pivot", { rx: Math.sin(sec * 3.2) * .05, rz: Math.sin(sec * 1.3) * .05, ry: Math.sin(sec * .8) * .08 });
+    add(p, "Arm R Pivot", { rz: .35 + Math.sin(sec * 2.1) * .18 }); add(p, "Arm L Pivot", { rx: -.1 - Math.sin(sec * 1.7 + 1) * .07 });
+    add(p, "Mouth Light", { sx: .85 + v * .3, sy: .55 + v * .9 });
+    add(p, "Chest Light", { s: 1 + v * .18 });
+    add(p, "Hat Pom", { s: 1 + v * .12 });
+  },
+  excited(p, sec, t) {
+    const k = bell(t, .12, .85), b = Math.sin(t * TAU * 4);
+    add(p, ROOT, { py: Math.abs(b) * 22 * k });
+    add(p, "Body Pivot", { rz: b * .08 * k });
+    add(p, "Head Pivot", { rz: -b * .1 * k });
+    add(p, "Arm R Pivot", { rz: (1.5 + b * .4) * k }); add(p, "Arm L Pivot", { rx: -(.22 + b * .06) * k }); // lifts the gift, keeps it level
+    add(p, "Hat", { rz: b * .1 * k });
+    eyes(p, { s: 1 + .22 * k });
+    add(p, "Mouth Light", { sx: 1 + .25 * k, sy: 1 + .3 * k });
+  },
+  celebrating(p, sec, t) {
+    const k = bell(t, .12, .88);
+    add(p, ROOT, { py: Math.abs(Math.sin(t * Math.PI * 3)) * 34 * k, ry: t > .25 && t < .75 ? io((t - .25) / .5) * TAU : 0 }); // one full spin
+    add(p, "Arm R Pivot", { rz: 2.3 * k + Math.sin(t * TAU * 4) * .15 * k }); add(p, "Arm L Pivot", { rx: -.28 * k });
+    add(p, "Head Pivot", { rx: -.15 * k });
+    add(p, "Hat Pom", { s: 1 + .25 * k });
+    add(p, "Chest Light", { s: 1 + .3 * k });
+    eyes(p, { sy: 1 - .45 * k, sx: 1 + .15 * k }); // happy squint
+    add(p, "Mouth Light", { sx: 1 + .3 * k, sy: 1 + .25 * k });
+    SPARKLES.forEach((n, i) => { const a = (i / SPARKLES.length) * TAU + .4, r = 150 * io(Math.min(1, t * 1.6));
+      add(p, n, { show: t > .08 && t < .92, px: Math.cos(a) * r, py: Math.sin(a) * r * .7 + 60 + 90 * Math.sin(t * Math.PI), rz: t * 6 + i, s: Math.max(.01, Math.sin(t * Math.PI)) * 1.4 }); });
+  },
+  helping(p, sec) {
+    add(p, "Body Pivot", { rx: .08, py: Math.sin(sec * 1.6) * 2.5 });
+    add(p, "Head Pivot", { rx: .1, ry: -.1 + Math.sin(sec * .8) * .05 });
+    add(p, "Arm R Pivot", { rz: .55 + Math.sin(sec * 1.6) * .06, rx: -.3 }); // open hand
+    add(p, "Arm L Pivot", { rx: -.28 + Math.sin(sec * 1.6) * .04 }); // offering the gift
+    add(p, "Chest Light", { s: 1.12 + Math.sin(sec * 3) * .08 });
+    eyes(p, { s: 1.06 });
+    add(p, "Mouth Light", { sx: 1.25 });
+  },
+  farewell(p, sec, t) {
+    const k = bell(t, .15, .8);
+    add(p, "Arm R Pivot", { rz: 2.0 * k + Math.sin(t * TAU * 2.5) * .25 * k });
+    add(p, "Body Pivot", { rx: .16 * Math.sin(Math.min(1, t / .5) * Math.PI) }); // small bow
+    add(p, "Head Pivot", { rz: .1 * k, rx: .08 * k });
+    add(p, ROOT, { py: -6 * io(t) });
+    eyes(p, { sy: 1 - .5 * io(Math.max(0, (t - .6) / .4)) }); // soft, sleepy close
+    add(p, "Mouth Light", { sx: 1 + .3 * k });
+    add(p, "Chest Light", { s: 1 - .2 * io(t) });
+  },
+};
+
+function apply(pose) {
+  for (const [o, b] of rest) {
+    const c = pose[b.n] || ZERO;
+    o.rotation.x = b.r.x + c.rx; o.rotation.y = b.r.y + c.ry; o.rotation.z = b.r.z + c.rz;
+    o.position.x = b.p.x + c.px; o.position.y = b.p.y + c.py; o.position.z = b.p.z + c.pz;
+    o.scale.x = b.s.x * c.sx; o.scale.y = b.s.y * c.sy; o.scale.z = b.s.z * c.sz;
+  }
+  [...SPARKLES, ...DOTS].forEach((n) => { const o = N(n); if (o) o.visible = pose[n]?.show === true; });
+}
+const mix = (a, b, k) => { const out = {}; for (const n of new Set([...Object.keys(a), ...Object.keys(b)])) { const x = a[n] || ZERO, y = b[n] || ZERO, c = (out[n] = { ...ZERO }); for (const f in ZERO) c[f] = f === "show" ? (k > .5 ? y.show : x.show) : lerp(x[f], y[f], k); } return out; };
+
+// ---- state machine: one loop state underneath, at most one one-shot on top ----
+let loop = "idle", loopAt = 0, prevLoop = "idle", prevAt = 0, blendAt = -1e9;
+let shot = null; // { name, id, at, ms }
+let nextBlink = 2500;
+const BLEND = 320;
+const poseOf = (name, sec, t) => { const p = {}; POSES[name](p, sec, t); return p; };
+function endShot() { if (!shot) return; const { name, id } = shot; shot = null; send({ event: "stateEnd", id, name }); }
+function setState(name, id) {
+  const now = performance.now();
+  if (name in ONE_SHOTS) {
+    endShot();
+    shot = { name, id, at: now, ms: ONE_SHOTS[name] };
+    send({ event: "stateStart", id, name });
+    if (REDUCED) endShot();
+    return;
+  }
+  if (name !== loop) { prevLoop = loop; prevAt = loopAt; loop = name; loopAt = now; blendAt = now; }
+  send({ event: "stateStart", id, name });
+}
+function frame(now) {
+  requestAnimationFrame(frame);
+  if (REDUCED || document.hidden) return;
+  const k = Math.min(1, (now - blendAt) / BLEND);
+  let pose = poseOf(loop, (now - loopAt) / 1000, 0);
+  if (k < 1) pose = mix(poseOf(prevLoop, (now - prevAt) / 1000, 0), pose, io(k));
+  if (!shot && loop !== "thinking" && now > nextBlink) { shot = { name: "blink", id: null, at: now, ms: ONE_SHOTS.blink, auto: true }; nextBlink = now + 2600 + Math.random() * 2800; }
+  if (shot) {
+    const t = Math.min(1, (now - shot.at) / shot.ms);
+    const sp = poseOf(shot.name, (now - shot.at) / 1000, t);
+    if (shot.name === "blink") for (const n of ["Eye R", "Eye L"]) { const c = pose[n] || (pose[n] = { ...ZERO }); c.sy *= sp[n].sy; }
+    else pose = mix(pose, sp, bell(t, .12, .9)); // bigger gestures take over the body and ease in/out
+    if (t >= 1) { if (shot.auto) shot = null; else endShot(); }
+  }
+  apply(pose);
+}
+
+// ---- framing: keep the whole robot visible on tall phones and wide desktops ----
+function fit() {
+  const a = canvas.clientWidth / Math.max(1, canvas.clientHeight);
+  try { app.setZoom(Math.min(1.25, Math.max(.6, a * 1.56))); } catch { /* older runtimes */ }
+}
+
+// ---- protocol ----
+let readyMsg = null;
+const setFestive = (on) => { const o = N("Festive"); if (o) o.visible = on; };
+window.addEventListener("message", (e) => {
+  if (e.source !== window.parent || e.origin !== ORIGIN) return;
+  const d = e.data;
+  if (!d || typeof d !== "object" || d.channel !== "joygather" || typeof d.type !== "string" || d.event) return;
+  const id = typeof d.id === "string" || typeof d.id === "number" ? d.id : null;
+  if (d.type === "hello") { if (readyMsg) send(readyMsg); return; }
+  if (!readyMsg) { send({ event: "rejected", id, reason: SCENE ? "not ready" : "no scene" }); return; }
+  if (d.type === "festive") { setFestive(d.on === true); return; }
+  if (d.type === "level") { const v = Number(d.value); if (Number.isFinite(v)) { level = Math.min(1, Math.max(0, v)); levelAt = performance.now(); } return; }
+  if (d.type !== "state" || !STATES.includes(d.name)) { send({ event: "rejected", id, reason: "unknown state" }); return; }
+  setState(d.name, id);
+});
+
+if (!SCENE) {
+  send({ event: "rejected", id: null, reason: "no scene" });
+} else {
+  await app.load(SCENE);
+  try { app.setBackgroundColor("rgba(0,0,0,0)"); } catch { /* scene exported with its background hidden */ }
+  [...RIG, ...SPARKLES, ...DOTS].forEach((n) => { const o = N(n); if (o && !rest.has(o)) rest.set(o, snap(o, n)); });
+  [...SPARKLES, ...DOTS].forEach((n) => { const o = N(n); if (o) o.visible = false; });
+  setFestive(params.get("festive") !== "0");
+  fit();
+  addEventListener("resize", fit);
+  nextBlink = performance.now() + 2500;
+  requestAnimationFrame(frame);
+  readyMsg = { event: "ready", version: VERSION, states: STATES, missing: [...missing] };
+  send(readyMsg);
+}
+</script>
+</body>
+</html>

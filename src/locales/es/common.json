@@ -111,6 +111,9 @@
       "framed": "Mostrando {{name}}",
       "ready": "Centro de juegos listo"
     },
+    "jollyAi": {
+      "ariaLabel": "Jolly, el robot ayudante de JoyGather"
+    },
     "jolly": {
       "ariaLabel": "Jolly el elefante",
       "loading": "Cargando a Jolly…",

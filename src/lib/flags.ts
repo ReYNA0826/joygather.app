@@ -6,6 +6,10 @@ export const flags = {
   spline_game_center: true,
   /** Jolly mascot on the White Elephant big screen. On so the owner can see it on a real phone; flip back to false if it misbehaves. */
   spline_jolly: true,
+  /** Jolly AI robot mascot (src/design-system/3d/JollyAiScene.tsx). On: the owner approved and published the scene (2026-12-11). */
+  spline_jolly_ai: true,
+  /** Jolly's welcome page right after sign-in (src/features/welcome). Off = users land on the home page as before. */
+  jolly_welcome: true,
 } as const;
 
 export type FlagName = keyof typeof flags;
