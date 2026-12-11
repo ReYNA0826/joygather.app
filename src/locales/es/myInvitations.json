@@ -1,0 +1,32 @@
+{
+  "title": "Mis invitaciones",
+  "subtitle": "Las celebraciones a las que te invitaron y que guardaste en tu cuenta.",
+  "emptyTitle": "Aún no tienes invitaciones guardadas",
+  "emptyBody": "Cuando abras tu enlace personal de invitación con tu cuenta iniciada, toca «Guardar en mis invitaciones» y aparecerá aquí.",
+  "past": "Celebraciones pasadas",
+  "online": "En línea",
+  "answer": "¿Asistirás?",
+  "details": "Para acompañantes, alimentación o un mensaje, usa tu enlace personal de invitación.",
+  "remove": "Quitar de mi lista",
+  "error": "No se pudo guardar tu respuesta. Inténtalo de nuevo.",
+  "status": {
+    "pending": "Sin responder",
+    "yes": "Asistiré",
+    "no": "No asistiré",
+    "maybe": "Quizás"
+  },
+  "choice": {
+    "yes": "Sí",
+    "maybe": "Quizás",
+    "no": "No"
+  },
+  "save": {
+    "signedOut": "¿Tienes cuenta en JoyGather? Inicia sesión y vuelve a abrir este enlace para guardar la invitación en tu cuenta.",
+    "login": "Iniciar sesión",
+    "free": "Guarda esta invitación en tu cuenta para verla y responder desde «Mis invitaciones».",
+    "button": "Guardar en mis invitaciones",
+    "saved": "Guardada en tu cuenta.",
+    "open": "Ver mis invitaciones",
+    "error": "No se pudo guardar. El enlace puede haber caducado."
+  }
+}

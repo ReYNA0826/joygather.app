@@ -1,0 +1,260 @@
+{
+  "title": "Elefante Blanco en vivo",
+  "intro": "Un intercambio de regalos en vivo: cada quien juega desde su teléfono, abre cajas sorpresa o roba, y una pantalla grande muestra el tablero.",
+  "entry": {
+    "title": "Elefante Blanco en vivo",
+    "body": "Organiza un intercambio en vivo con turnos, robos y vista para TV.",
+    "open": "Abrir Elefante Blanco"
+  },
+  "loading": "Cargando…",
+  "retry": "Reintentar",
+  "cancel": "Cancelar",
+  "back": "Volver",
+  "empty": {
+    "title": "Aún no hay partidas",
+    "body": "Crea una sala y los jugadores entran desde su teléfono con el código."
+  },
+  "status": {
+    "lobby": "Entrando jugadores",
+    "playing": "En juego",
+    "final_swap": "Cambio final",
+    "paused": "En pausa",
+    "finished": "Terminada"
+  },
+  "create": {
+    "open": "Crear partida",
+    "title": "Nueva partida de Elefante Blanco",
+    "name": "Nombre de la partida",
+    "namePh": "Intercambio familiar 2026",
+    "budgetMin": "Presupuesto desde (opcional)",
+    "budgetMax": "Presupuesto hasta (opcional)",
+    "currency": "Moneda",
+    "players": "Número de jugadores",
+    "gifts": "Número de regalos",
+    "giftsHint": "Las cajas se numeran solas. Debe haber al menos tantos regalos como jugadores.",
+    "rules": "Reglas",
+    "steals": "Robos por regalo antes de bloquearse",
+    "timer": "Segundos por turno",
+    "finalSwap": "El jugador 1 tiene un cambio final al terminar",
+    "order": "Orden de juego",
+    "orderRandom": "Aleatorio",
+    "orderManual": "Lo defino yo",
+    "submit": "Crear sala",
+    "errors": {
+      "name": "Ponle un nombre a la partida (hasta 100 caracteres).",
+      "range": "Revisa los números: jugadores 2–40, regalos 2–60, robos 0–10, segundos 15–600.",
+      "gifts": "Debe haber al menos tantos regalos como jugadores.",
+      "budget": "El presupuesto mínimo no puede ser mayor que el máximo.",
+      "save": "No pudimos crear la partida. Inténtalo de nuevo."
+    }
+  },
+  "host": {
+    "notFound": "No encontramos esta partida o no eres su anfitrión.",
+    "code": "Código de la partida",
+    "joinLink": "Enlace para unirse",
+    "screen": "Pantalla grande",
+    "screenHint": "Abre este enlace en una TV o proyector. Solo muestra el turno, el tiempo y el tablero.",
+    "openScreen": "Abrir pantalla grande",
+    "players": "Jugadores ({{count}}/{{max}})",
+    "noPlayers": "Aún no entra nadie. Comparte el código o el QR.",
+    "online": "Conectado",
+    "offline": "Desconectado",
+    "remove": "Quitar a {{name}}",
+    "seatLink": "Nuevo enlace para {{name}}",
+    "seatLinkTitle": "Enlace para volver de {{name}}",
+    "seatLinkBody": "Envíaselo solo a {{name}}. Lo devuelve a su lugar; su enlace anterior deja de funcionar. Se muestra una sola vez.",
+    "order": "Orden de juego",
+    "orderRandomNote": "El orden será aleatorio al empezar.",
+    "orderSet": "Guardar este orden",
+    "orderSaved": "Orden guardado.",
+    "up": "Subir a {{name}}",
+    "down": "Bajar a {{name}}",
+    "start": "Empezar partida",
+    "pause": "Pausar",
+    "resume": "Reanudar",
+    "skip": "Saltar a {{name}}",
+    "skipHint": "Saltar abre una caja al azar para esa persona (en el cambio final, conserva su regalo).",
+    "end": "Terminar partida",
+    "endConfirm": "¿Terminar la partida ahora? Cada quien se queda con el regalo que tiene.",
+    "delete": "Eliminar partida",
+    "deleteConfirm": "¿Eliminar esta partida y sus resultados para todos?",
+    "rulesSummary": "{{steals}} robos por regalo · {{seconds}} s por turno · cambio final {{swap}}",
+    "yes": "activado",
+    "no": "desactivado",
+    "errors": {
+      "too_few": "Se necesitan al menos 2 jugadores.",
+      "too_many": "Hay más jugadores que regalos.",
+      "started": "La partida ya empezó.",
+      "stale": "La partida acaba de cambiar. Inténtalo de nuevo.",
+      "generic": "No funcionó. Inténtalo de nuevo."
+    },
+    "share": "Invitar jugadores",
+    "shareMsg": "Únete a nuestra partida de Elefante Blanco “{{name}}” en JoyGather. Código: {{code}}"
+  },
+  "join": {
+    "title": "Unirme a un Elefante Blanco",
+    "intro": "No necesitas cuenta: escribe el código del anfitrión y tu nombre.",
+    "code": "Código de la partida",
+    "name": "Tu nombre",
+    "submit": "Entrar",
+    "continue": "Continuar con mi lugar guardado",
+    "errors": {
+      "not_found": "No hay ninguna partida con ese código.",
+      "started": "Esta partida ya empezó. Si estabas jugando, pide al anfitrión tu enlace para volver.",
+      "full": "La partida está llena.",
+      "name_taken": "Alguien ya usa ese nombre. Añade una inicial.",
+      "name": "Escribe tu nombre (hasta 40 caracteres).",
+      "code": "Escribe el código de 6 caracteres.",
+      "generic": "No pudimos unirte. Inténtalo de nuevo."
+    }
+  },
+  "rejoin": {
+    "working": "Volviendo a tu lugar…",
+    "invalid": "Este enlace para volver ya no es válido. Pide uno nuevo al anfitrión."
+  },
+  "play": {
+    "noSeat": "Este dispositivo no tiene un lugar en esta partida.",
+    "noSeatBody": "Únete con el código mientras entran los jugadores, o pide al anfitrión tu enlace para volver.",
+    "you": "Tú",
+    "seat": "Lugar {{n}}",
+    "yourTurn": "¡Tu turno!",
+    "turnOf": "Turno de {{name}}",
+    "waitingStart": "Esperando a que el anfitrión empiece…",
+    "finalYou": "Cambio final: puedes cambiar tu regalo por cualquiera que no esté bloqueado, o quedártelo.",
+    "finalOf": "Cambio final: decide {{name}}.",
+    "keep": "Quedarme mi regalo",
+    "swap": "Cambiar",
+    "open": "Abrir",
+    "steal": "Robar",
+    "paused": "Pausado por el anfitrión",
+    "finished": "Fin del juego",
+    "summary": "Quién se lleva qué",
+    "nothing": "Sin regalo",
+    "unopened": "Sin abrir",
+    "board": "Tablero de regalos",
+    "history": "Historial de robos",
+    "noHistory": "Todavía no hay robos.",
+    "describe": "¿Qué hay en la caja {{n}}?",
+    "describePh": "p. ej. Vela aromática",
+    "save": "Guardar",
+    "photo": "Añadir foto (opcional)",
+    "photoSaved": "Foto guardada.",
+    "photoError": "No pudimos guardar la foto.",
+    "reconnecting": "Reconectando…",
+    "players": "Jugadores",
+    "results": {
+      "stale": "El tablero acaba de cambiar; revisa otra vez.",
+      "not_your_turn": "No es tu turno.",
+      "locked": "Ese regalo está bloqueado.",
+      "no_steal_back": "No puedes robar ese regalo de vuelta enseguida.",
+      "already_open": "Esa caja ya está abierta.",
+      "paused": "La partida está en pausa.",
+      "generic": "No se aceptó la jugada."
+    }
+  },
+  "reason": {
+    "paused": "Partida en pausa",
+    "not_running": "No disponible ahora",
+    "not_your_turn": "Espera tu turno",
+    "already_open": "Ya abierta",
+    "closed": "Aún envuelto",
+    "locked": "Bloqueado",
+    "own_gift": "Es tuyo",
+    "no_steal_back": "No puedes robarlo de vuelta aún",
+    "no_owner": "Sin dueño"
+  },
+  "gift": {
+    "box": "Caja {{n}}",
+    "closed": "Envuelto",
+    "open": "Abierto",
+    "locked": "Bloqueado",
+    "owner": "Con {{name}}",
+    "stealsLeft_one": "Queda {{count}} robo",
+    "stealsLeft_other": "Quedan {{count}} robos",
+    "mystery": "Regalo sorpresa"
+  },
+  "event": {
+    "start": "Empezó la partida",
+    "open": "{{actor}} abrió la caja {{n}}",
+    "timeout_open": "Se acabó el tiempo: caja {{n}} abierta para {{actor}}",
+    "skip_open": "El anfitrión saltó a {{actor}}: caja {{n}} abierta",
+    "steal": "{{actor}} le robó la caja {{n}} a {{from}}",
+    "final_swap": "{{actor}} cambió por la caja {{n}} con {{from}}",
+    "final_keep": "{{actor}} se quedó su regalo",
+    "final_timeout": "Se acabó el tiempo del cambio final",
+    "skip_final": "El anfitrión saltó el cambio final",
+    "pause": "En pausa",
+    "resume": "Reanudada",
+    "end": "El anfitrión terminó la partida"
+  },
+  "screen": {
+    "invalid": "Este enlace de pantalla grande no es válido.",
+    "join": "Únete desde tu teléfono",
+    "code": "Código",
+    "waiting": "{{count}} jugadores dentro",
+    "timer": "Tiempo",
+    "loadError": "No pudimos cargar la pantalla grande. Revisa la conexión e inténtalo de nuevo.",
+    "stale": "Sin conexión: esto es lo último que recibimos y puede no estar al día.",
+    "retry": "Reintentar"
+  },
+  "modes": {
+    "title": "Variante de juego",
+    "classic": {
+      "name": "Clásico",
+      "hint": "Abrir o robar por turnos."
+    },
+    "magic_dice": {
+      "name": "Dado Mágico",
+      "hint": "Un dado decide pasar, bloquear o cambiar regalos.",
+      "host": "Pulsa para lanzar. El resultado lo decide el servidor.",
+      "action": "Lanzar dado"
+    },
+    "magic_wheel": {
+      "name": "Ruleta Mágica",
+      "hint": "La ruleta decide qué pasa con los regalos.",
+      "host": "Pulsa para girar. El resultado lo decide el servidor.",
+      "action": "Girar ruleta"
+    },
+    "mystery_gifts": {
+      "name": "Regalos Misteriosos",
+      "hint": "El servidor elige la caja que abre el jugador del turno.",
+      "host": "Pulsa para que se abra una caja misteriosa al jugador del turno.",
+      "action": "Abrir caja misteriosa"
+    },
+    "left_right_story": {
+      "name": "Historia Izquierda-Derecha",
+      "hint": "Lee una historia y pasa los regalos al oír izquierda o derecha.",
+      "host": "Mientras lees, pulsa Izquierda o Derecha: todos los regalos abiertos se pasan un puesto.",
+      "action": ""
+    },
+    "errors": {
+      "premium": "Esta variante requiere Premium.",
+      "generic": "No se pudo cambiar la variante.",
+      "twist": "No se pudo aplicar. Vuelve a intentarlo."
+    }
+  },
+  "twist": {
+    "dice": "Dado: {{value}}.",
+    "wheel": "Segmento {{value}} de la ruleta.",
+    "left": "Izquierda",
+    "right": "Derecha",
+    "effects": {
+      "pass_left": "Todos pasan su regalo a la izquierda.",
+      "pass_right": "Todos pasan su regalo a la derecha.",
+      "lock": "El regalo del jugador del turno queda bloqueado.",
+      "mystery": "Se abrió la caja misteriosa n.º {{gift}}.",
+      "swap": "Dos regalos cambiaron de dueño al azar.",
+      "keep": "Nadie cambia: todos conservan su regalo."
+    },
+    "noDoor": "El resultado indica una caja de regalo, no una puerta."
+  },
+  "lobby": {
+    "eyebrow": "Elefante Blanco · Sala de espera",
+    "inside": "Ya estás dentro.",
+    "insideName": "Ya estás dentro, {{name}}.",
+    "hostSoon": "El anfitrión dará comienzo en un momento.",
+    "wave": "Saludar a Jolly",
+    "jollyAlt": "Jolly, el elefante de JoyGather, junto a un regalo",
+    "count": "{{n}} de {{max}} jugadores"
+  }
+}

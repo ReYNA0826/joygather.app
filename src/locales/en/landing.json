@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "title": "JoyGather — Celebrate together. Remember forever.",
+    "description": "Interactive invitations, Secret Santa, gift exchanges, games and memories for your celebrations, in English and Spanish."
+  },
+  "hero": {
+    "eyebrow": "Interactive celebrations",
+    "title": "Make Every Celebration Magical.",
+    "subtitle": "Plan parties, surprise your loved ones, exchange gifts, play and create unforgettable memories, all in one place.",
+    "create": "Create my celebration",
+    "explore": "Explore experiences",
+    "join": "Join a party",
+    "envelopeLabel": "Open the demo invitation",
+    "envelopeHint": "Tap the seal to open",
+    "letterEyebrow": "You're invited",
+    "letterTitle": "Christmas Eve Dinner",
+    "letterBody": "The Rivera family · December 24, 8:00 PM",
+    "letterNote": "Sample invitation"
+  },
+  "experiences": {
+    "eyebrow": "Experiences",
+    "title": "Everything that makes a party special",
+    "intro": "Create invitations, organize gift exchanges, play together and keep your celebration’s memories. Explore the demos or start your own.",
+    "noDemo": "Memories is available now. A demo will be added later.",
+    "invitations": {
+      "title": "Interactive invitations",
+      "body": "Envelopes that open, a countdown to the big day and effortless RSVPs.",
+      "demoTitle": "Until Christmas Eve",
+      "cta": "Create an invitation"
+    },
+    "secretSanta": {
+      "title": "Secret Santa",
+      "body": "Fair draws, wish lists and an exciting reveal for every participant.",
+      "front": "Your Secret Santa is…",
+      "frontHint": "Tap to reveal",
+      "name": "Lucía",
+      "wish": "She loves cookbooks",
+      "label": "Reveal the sample Secret Santa",
+      "cta": "Organize Secret Santa"
+    },
+    "whiteElephant": {
+      "title": "White Elephant Live",
+      "body": "The gift exchange with steals, turns and laughter, coordinated in real time.",
+      "inside": "A reindeer mug",
+      "insideHint": "Sample gift!",
+      "label": "Open the sample gift",
+      "cta": "Create a White Elephant game"
+    },
+    "cards": {
+      "title": "Magic cards",
+      "body": "Animated cards to greet anyone you love, with messages that stay forever.",
+      "message": "May this Christmas find us together.",
+      "signature": "— With love, Ana",
+      "confetti": "Throw confetti",
+      "confettiOff": "Confetti only appears with Full effects.",
+      "cta": "Create a magic card"
+    },
+    "games": {
+      "title": "Multiplayer games",
+      "body": "Trivia and challenges everyone plays at once from their phone.",
+      "question": "In which country did the Christmas tree tradition begin?",
+      "options": [
+        "Germany",
+        "Mexico",
+        "Norway"
+      ],
+      "correct": "Correct! Germany.",
+      "wrong": "Close. The answer is Germany.",
+      "cta": "Open games"
+    },
+    "partyTv": {
+      "title": "Party TV",
+      "body": "Bring live games, turns and results to the big screen.",
+      "now": "On screen",
+      "segment": "Party countdown",
+      "cta": "Open Party TV"
+    },
+    "givingTree": {
+      "title": "Wish Tree",
+      "body": "Share wishes and gratitude on a celebration’s Wish Tree.",
+      "hint": "Tap an ornament",
+      "ornament": "Ornament {{n}}",
+      "wishes": [
+        "Hand-knitted scarf",
+        "Storybook",
+        "Family board game"
+      ],
+      "cta": "Open the Wish Tree"
+    },
+    "albums": {
+      "title": "Collaborative albums",
+      "body": "Hosts and guests with linked accounts can share photos in a private celebration album.",
+      "cta": "Open Memories"
+    },
+    "jolly": {
+      "title": "Jolly, the mascot",
+      "body": "Jolly is the animated mascot in White Elephant. A conversational assistant is coming soon; these sample answers are not an AI conversation.",
+      "sample": "Sample answer, not AI-generated",
+      "questions": [
+        {
+          "q": "Gift ideas under 20",
+          "a": "A handmade candle, a paperback or a personalized mug."
+        },
+        {
+          "q": "An icebreaker game",
+          "a": "\"Two truths and a lie\", Christmas edition."
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "eyebrow": "Plans",
+    "title": "Start for free",
+    "freeName": "Free",
+    "freeBody": "Available now: everything you need to start celebrating.",
+    "features": [
+      "1 upcoming celebration at a time",
+      "4 free invitation designs and RSVP",
+      "Secret Santa and classic White Elephant",
+      "Basic multiplayer games",
+      "3 Joy AI itinerary uses per month"
+    ],
+    "premiumName": "JoyGather Premium",
+    "premiumBody": "Unlimited celebrations, all invitation designs, additional White Elephant modes, the full Party TV selector and 30 Joy AI uses per month.",
+    "startFree": "Start for free",
+    "premiumAvailability": "Premium available soon. Purchases are currently paused, including Sandbox checkout. View plans for provider-supplied prices and subscription status.",
+    "viewPlans": "View plans"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "What people usually ask",
+    "items": [
+      {
+        "q": "Do my guests need an account?",
+        "a": "Guests can RSVP through a personal invitation link and join White Elephant and games by code without an account. Secret Santa requires an account. Sharing photos in Memories requires a linked account."
+      },
+      {
+        "q": "Does it work on phone and desktop?",
+        "a": "Yes. JoyGather is designed for phones first and also works on computers and tablets. You can install it on your home screen."
+      },
+      {
+        "q": "Which languages is it available in?",
+        "a": "Spanish and English. You can switch languages anytime from the top menu."
+      },
+      {
+        "q": "Can I create a celebration yet?",
+        "a": "Yes. Select “Create my celebration”, sign in or create an account, and enter your celebration details. Then open the Invitation Studio to customize and share invitations."
+      }
+    ]
+  }
+}

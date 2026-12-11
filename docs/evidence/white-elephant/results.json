@@ -1,0 +1,434 @@
+[
+  {
+    "name": "Cuenta temporal abre el área privada",
+    "ok": true
+  },
+  {
+    "name": "classic participante sin cuenta Ana prueba",
+    "ok": true
+  },
+  {
+    "name": "classic participante sin cuenta Beto prueba",
+    "ok": true
+  },
+  {
+    "name": "classic participante sin cuenta Caro prueba",
+    "ok": true
+  },
+  {
+    "name": "classic selector Premium temporal accesible",
+    "ok": true
+  },
+  {
+    "name": "classic guardado por we_set_mode",
+    "ok": true
+  },
+  {
+    "name": "classic inicia con turno y versión",
+    "ok": true
+  },
+  {
+    "name": "classic jugador ve su turno",
+    "ok": true
+  },
+  {
+    "name": "classic rechaza turno ajeno",
+    "ok": true
+  },
+  {
+    "name": "classic rechaza versión antigua",
+    "ok": true
+  },
+  {
+    "name": "classic otro anfitrión no cambia modo",
+    "ok": true
+  },
+  {
+    "name": "classic apertura real cambia turno",
+    "ok": true
+  },
+  {
+    "name": "classic pausa",
+    "ok": true
+  },
+  {
+    "name": "classic bloqueo pausado",
+    "ok": true
+  },
+  {
+    "name": "classic reanuda",
+    "ok": true
+  },
+  {
+    "name": "classic cierra",
+    "ok": true
+  },
+  {
+    "name": "classic cierre propagado",
+    "ok": true
+  },
+  {
+    "name": "classic sin desbordamiento horizontal móvil",
+    "ok": true
+  },
+  {
+    "name": "classic TV sin desplazamiento",
+    "ok": true
+  },
+  {
+    "name": "magic_dice participante sin cuenta Ana prueba",
+    "ok": true
+  },
+  {
+    "name": "magic_dice participante sin cuenta Beto prueba",
+    "ok": true
+  },
+  {
+    "name": "magic_dice participante sin cuenta Caro prueba",
+    "ok": true
+  },
+  {
+    "name": "magic_dice selector Premium temporal accesible",
+    "ok": true
+  },
+  {
+    "name": "magic_dice guardado por we_set_mode",
+    "ok": true
+  },
+  {
+    "name": "magic_dice inicia con turno y versión",
+    "ok": true
+  },
+  {
+    "name": "magic_dice jugador ve su turno",
+    "ok": true
+  },
+  {
+    "name": "magic_dice rechaza turno ajeno",
+    "ok": true
+  },
+  {
+    "name": "magic_dice rechaza versión antigua",
+    "ok": true
+  },
+  {
+    "name": "magic_dice otro anfitrión no cambia modo",
+    "ok": true
+  },
+  {
+    "name": "magic_dice resultado del servidor y seq",
+    "ok": true
+  },
+  {
+    "name": "magic_dice reintento de jugada no repite",
+    "ok": true
+  },
+  {
+    "name": "magic_dice propagación anfitrión jugador TV",
+    "ok": true
+  },
+  {
+    "name": "magic_dice animationDone real",
+    "ok": true
+  },
+  {
+    "name": "magic_dice recarga conserva resultado",
+    "ok": true
+  },
+  {
+    "name": "magic_dice recarga no vuelve a animar",
+    "ok": true
+  },
+  {
+    "name": "magic_dice pausa",
+    "ok": true
+  },
+  {
+    "name": "magic_dice bloqueo pausado",
+    "ok": true
+  },
+  {
+    "name": "magic_dice reanuda",
+    "ok": true
+  },
+  {
+    "name": "magic_dice cierra",
+    "ok": true
+  },
+  {
+    "name": "magic_dice cierre propagado",
+    "ok": true
+  },
+  {
+    "name": "magic_dice sin desbordamiento horizontal móvil",
+    "ok": true
+  },
+  {
+    "name": "magic_dice TV sin desplazamiento",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel participante sin cuenta Ana prueba",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel participante sin cuenta Beto prueba",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel participante sin cuenta Caro prueba",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel selector Premium temporal accesible",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel guardado por we_set_mode",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel inicia con turno y versión",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel jugador ve su turno",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel rechaza turno ajeno",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel rechaza versión antigua",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel otro anfitrión no cambia modo",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel resultado del servidor y seq",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel reintento de jugada no repite",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel propagación anfitrión jugador TV",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel animationDone real",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel recarga conserva resultado",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel recarga no vuelve a animar",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel pausa",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel bloqueo pausado",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel reanuda",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel cierra",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel cierre propagado",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel sin desbordamiento horizontal móvil",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel TV sin desplazamiento",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts participante sin cuenta Ana prueba",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts participante sin cuenta Beto prueba",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts participante sin cuenta Caro prueba",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts selector Premium temporal accesible",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts guardado por we_set_mode",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts inicia con turno y versión",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts jugador ve su turno",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts rechaza turno ajeno",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts rechaza versión antigua",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts otro anfitrión no cambia modo",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts resultado del servidor y seq",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts reintento de jugada no repite",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts propagación anfitrión jugador TV",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts recarga conserva resultado",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts pausa",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts bloqueo pausado",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts reanuda",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts cierra",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts cierre propagado",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts sin desbordamiento horizontal móvil",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts TV sin desplazamiento",
+    "ok": true
+  },
+  {
+    "name": "left_right_story participante sin cuenta Ana prueba",
+    "ok": true
+  },
+  {
+    "name": "left_right_story participante sin cuenta Beto prueba",
+    "ok": true
+  },
+  {
+    "name": "left_right_story participante sin cuenta Caro prueba",
+    "ok": true
+  },
+  {
+    "name": "left_right_story selector Premium temporal accesible",
+    "ok": true
+  },
+  {
+    "name": "left_right_story guardado por we_set_mode",
+    "ok": true
+  },
+  {
+    "name": "left_right_story inicia con turno y versión",
+    "ok": true
+  },
+  {
+    "name": "left_right_story jugador ve su turno",
+    "ok": true
+  },
+  {
+    "name": "left_right_story rechaza turno ajeno",
+    "ok": true
+  },
+  {
+    "name": "left_right_story rechaza versión antigua",
+    "ok": true
+  },
+  {
+    "name": "left_right_story otro anfitrión no cambia modo",
+    "ok": true
+  },
+  {
+    "name": "left_right_story resultado del servidor y seq",
+    "ok": true
+  },
+  {
+    "name": "left_right_story reintento de jugada no repite",
+    "ok": true
+  },
+  {
+    "name": "left_right_story propagación anfitrión jugador TV",
+    "ok": true
+  },
+  {
+    "name": "left_right_story recarga conserva resultado",
+    "ok": true
+  },
+  {
+    "name": "left_right_story pausa",
+    "ok": true
+  },
+  {
+    "name": "left_right_story bloqueo pausado",
+    "ok": true
+  },
+  {
+    "name": "left_right_story reanuda",
+    "ok": true
+  },
+  {
+    "name": "left_right_story cierra",
+    "ok": true
+  },
+  {
+    "name": "left_right_story cierre propagado",
+    "ok": true
+  },
+  {
+    "name": "left_right_story sin desbordamiento horizontal móvil",
+    "ok": true
+  },
+  {
+    "name": "left_right_story TV sin desplazamiento",
+    "ok": true
+  },
+  {
+    "name": "Sin errores de ejecución en los tres recorridos",
+    "ok": true
+  }
+]

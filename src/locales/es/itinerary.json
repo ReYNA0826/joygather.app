@@ -1,0 +1,29 @@
+{
+  "title": "Itinerario con IA",
+  "description": "Describe tu celebración",
+  "placeholder": "Cena navideña para 12 personas, de 8 a 70 años. Queremos juegos tranquilos, una pausa para cenar y un intercambio de regalos; sin alcohol.",
+  "privacy": "Comparte gustos y necesidades, no nombres, teléfonos ni información privada.",
+  "duration": "Duración (minutos)",
+  "generate": "Generar itinerario",
+  "regenerate": "Generar otra propuesta",
+  "loading": "Preparando tu itinerario personalizado…",
+  "review": "Propuesta generada con IA · Revisa las actividades antes de guardarlas.",
+  "minutes": "{{count}} min",
+  "materials": "Materiales",
+  "add": "Añadir a la agenda",
+  "adding": "Guardando…",
+  "added": "Añadido a la agenda",
+  "append": "Se añadirá desde el inicio de la celebración, sin borrar tu agenda actual.",
+  "invalid": "Describe tu celebración con al menos 15 caracteres y elige entre 30 y 480 minutos.",
+  "saveError": "No se pudo guardar. Tu propuesta sigue aquí; revisa tu conexión e inténtalo de nuevo.",
+  "errors": {
+    "forbidden": "Solo los anfitriones de esta celebración pueden generar el itinerario.",
+    "credits": "La generación no está disponible por falta de créditos de IA del proyecto.",
+    "busy": "El servicio está ocupado. Espera un momento antes de volver a generar.",
+    "refused": "No se pudo crear una propuesta con esa descripción. Modifica los detalles y vuelve a generar.",
+    "unavailable": "No se pudo completar la propuesta. Conservamos tu descripción; puedes intentarlo de nuevo.",
+    "no_credits": "Ya usaste todos tus créditos de Joy AI de este mes. Premium incluye 30 al mes."
+  },
+  "credits": "Créditos de Joy AI: te quedan {{left}} de {{limit}} este mes · se renuevan el {{date}}.",
+  "creditUse": "Cada generación usa 1 crédito; si falla, se devuelve."
+}

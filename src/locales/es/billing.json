@@ -1,0 +1,53 @@
+{
+  "eyebrow": "JoyGather Premium",
+  "title": "Planes",
+  "intro": "Consulta tus planes y restaura el estado confirmado de tu suscripción. Las compras reales siguen desactivadas.",
+  "loading": "Cargando planes…",
+  "notConfigured": "Los pagos aún no están configurados. Próximamente.",
+  "loadError": "No pudimos cargar los planes en este momento.",
+  "retry": "Reintentar",
+  "free": {
+    "name": "Gratis",
+    "price": "$0",
+    "features": [
+      "1 celebración activa a la vez",
+      "Invitaciones interactivas y respuestas",
+      "Amigo Secreto",
+      "Elefante Blanco clásico",
+      "Juegos básicos"
+    ]
+  },
+  "monthly": "Premium mensual",
+  "annual": "Premium anual",
+  "perMonth": "/ mes",
+  "perYear": "/ año",
+  "premiumFeatures": [
+    "Celebraciones ilimitadas",
+    "Todos los diseños de invitación",
+    "Selector completo de Party TV"
+  ],
+  "subscribe": "Suscribirme",
+  "sandboxNotice": "El proveedor está configurado en modo de prueba (Sandbox). Las compras están pausadas y no se harán cobros.",
+  "sandboxOnly": "Las compras reales están desactivadas. Sandbox también está pausado hasta disponer de un entorno de prueba separado.",
+  "alreadyPremium": "Ya eres Premium",
+  "currentPlan": "Tu plan actual",
+  "activeTitle": "Premium activo",
+  "activeBody": "Tu suscripción Premium está activa.",
+  "activeUntil": "Tu suscripción Premium está activa hasta el {{date}}.",
+  "success": "¡Listo! Ya tienes JoyGather Premium.",
+  "purchaseError": "No pudimos confirmar el resultado del pago. Revisa tu suscripción antes de intentarlo otra vez.",
+  "noPackages": "No hay planes disponibles ahora mismo.",
+  "fineprint": "Las suscripciones se renuevan automáticamente hasta que las canceles. Los precios se muestran tal como los tiene configurados la tienda.",
+  "settingsBody": "Consulta tu plan o hazte Premium.",
+  "verificationError": "No pudimos verificar tu suscripción. Reintenta antes de comprar o usar Premium.",
+  "premiumRequired": "Necesitas Premium para esta opción. Gratis permite una celebración futura a la vez y los cuatro diseños originales.",
+  "pendingVerification": "El pago terminó, pero aún no pudimos confirmar Premium. Actualiza el estado; no compres otra vez.",
+  "refreshStatus": "Actualizar mi suscripción",
+  "manage": "Administrar o cancelar suscripción",
+  "restoring": "Consultando tu suscripción en RevenueCat…",
+  "restorePremium": "RevenueCat confirmó tu Premium de producción.",
+  "restoreFree": "RevenueCat confirmó que no hay una suscripción Premium activa de producción.",
+  "environmentMismatch": "RevenueCat devuelve una suscripción de prueba, pero no confirma Premium de producción. No se ha concedido acceso Premium ni cambiado tu suscripción.",
+  "managementUnavailable": "Si ya tienes una suscripción, abre el enlace de gestión del correo original de RevenueCat. Aquí solo mostraremos un enlace cuando RevenueCat lo proporcione. Actualizar el estado no cancela la suscripción.",
+  "checkoutPaused": "Las compras están pausadas: Sandbox necesita un entorno de prueba separado y autorizado. No se harán cobros desde esta pantalla."
+}

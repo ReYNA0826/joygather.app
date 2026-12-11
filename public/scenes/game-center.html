@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>JoyGather Game Center scene</title>
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100%!important;height:100%!important;outline:none}</style>
+</head>
+<body>
+<canvas id="canvas3d"></canvas>
+<script type="module">
+/*
+ * JoyGather Game Center controller (self-hosted, written by JoyGather).
+ * Loads the exported Spline scene with @splinetool/runtime and implements protocol 1.1:
+ *   in : { channel:'joygather', type, seq, id, payload }   (from window.parent, same origin only)
+ *   out: ready / animationDone / rejected                     (to window.parent, same origin only)
+ * The scene never decides results: it only animates values the app already got from the server.
+ */
+import { Application } from "https://cdn.jsdelivr.net/npm/@splinetool/runtime@1.9.98/build/runtime.js";
+
+const SCENE = "https://prod.spline.design/ZCWUUH17ZpC6mvp2/scene.splinecode";
+const ORIGIN = location.origin;
+const params = new URLSearchParams(location.search);
+const REDUCED = params.get("rm") === "1";
+const VERSION = "1.1";
+const COMPONENTS = ["MagicGiftBox","JollyElephant","MagicDice","MagicWheel","MagicPowerCards","GoldenShield","MysteryDoors","MagicBuzzer","GoldenGift","FrozenGift","JoyTrophy","JoyCoins"];
+const SIMPLE = ["giftbox","buzzer","shield","trophy","coins","elephant","cards","goldengift","frozen"];
+const TYPES = ["dice","wheel","doors",...SIMPLE,"show","overview","reset"];
+const TAU = Math.PI * 2;
+// Wheel: segment s sits under the pointer when the disc's z-rotation equals WHEEL_BASE + s * WHEEL_STEP (mod 2π).
+const WHEEL_BASE = 3 * Math.PI / 8;
+const WHEEL_STEP = -Math.PI / 4;
+// Dice: rotation that puts face n on top (+Y). Faces: 1:+z 2:+x 3:+y 4:-y 5:-x 6:-z.
+const DICE_UP = { 1: [-Math.PI/2,0,0], 2: [0,0,Math.PI/2], 3: [0,0,0], 4: [Math.PI,0,0], 5: [0,0,-Math.PI/2], 6: [Math.PI/2,0,0] };
+const FRAME_DIST = { MagicWheel: 1000, MysteryDoors: 900, MagicDice: 650 };
+
+const send = (msg) => { if (window.parent !== window) window.parent.postMessage({ channel: "joygather", ...msg }, ORIGIN); };
+
+const app = new Application(document.getElementById("canvas3d"));
+let objs = {};
+const byName = (n) => objs[n] || (objs[n] = app.findObjectByName(n));
+const poses = new Map();
+const snap = (o) => ({ p: { x:o.position.x, y:o.position.y, z:o.position.z }, r: { x:o.rotation.x, y:o.rotation.y, z:o.rotation.z }, s: { x:o.scale.x, y:o.scale.y, z:o.scale.z } });
+const remember = (o) => { if (o && !poses.has(o)) poses.set(o, snap(o)); return o; };
+const put = (o, s) => { Object.assign(o.position, s.p); Object.assign(o.rotation, s.r); Object.assign(o.scale, s.s); };
+
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+const easeInOut = (t) => (t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2);
+function tween(ms, step) {
+  const dur = REDUCED ? Math.min(ms, 120) : ms;
+  return new Promise((res) => {
+    const t0 = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - t0) / dur);
+      step(t);
+      if (t < 1) requestAnimationFrame(tick); else res();
+    };
+    requestAnimationFrame(tick);
+  });
+}
+const lerp = (a, b, t) => a + (b - a) * t;
+const children = (prefixes) => app.getAllObjects().filter((o) => prefixes.some((p) => o.name.startsWith(p)));
+
+// ---- animations ----
+async function dice(value) {
+  const o = remember(byName("MagicDice")); const base = poses.get(o);
+  const [tx, ty, tz] = DICE_UP[value];
+  const from = { x: o.rotation.x, y: o.rotation.y, z: o.rotation.z };
+  const to = { x: tx + TAU * 3, y: ty + TAU, z: tz + TAU * 2 };
+  await tween(2200, (t) => {
+    const e = ease(t);
+    o.rotation.x = lerp(from.x, to.x, e); o.rotation.y = lerp(from.y, to.y, e); o.rotation.z = lerp(from.z, to.z, e);
+    o.position.y = base.p.y + Math.abs(Math.sin(t * Math.PI * 3)) * 140 * (1 - t);
+  });
+  o.rotation.x = tx; o.rotation.y = ty; o.rotation.z = tz; o.position.y = base.p.y;
+}
+async function wheel(segment) {
+  const o = remember(byName("MagicWheel Disc Pivot"));
+  const target = WHEEL_BASE + segment * WHEEL_STEP;
+  const from = o.rotation.z;
+  let delta = ((target - from) % TAU + TAU) % TAU; // forward distance
+  const to = from + delta + TAU * 5;
+  await tween(5200, (t) => { o.rotation.z = lerp(from, to, ease(t)); });
+  o.rotation.z = ((target % TAU) + TAU) % TAU;
+}
+async function lift(prefixes, dy, ms, stay) {
+  const list = children(prefixes).map(remember);
+  const start = list.map((o) => o.position.y);
+  await tween(ms, (t) => {
+    const k = stay ? easeInOut(t) : Math.sin(t * Math.PI);
+    list.forEach((o, i) => { o.position.y = start[i] + dy * k; });
+  });
+}
+async function spin(name, pulse) {
+  const o = remember(byName(name)); const base = poses.get(o); const from = o.rotation.y;
+  await tween(1400, (t) => {
+    o.rotation.y = from + TAU * easeInOut(t);
+    if (pulse) { const k = 1 + Math.sin(t * Math.PI) * 0.12; o.scale.x = base.s.x * k; o.scale.y = base.s.y * k; o.scale.z = base.s.z * k; }
+  });
+  o.rotation.y = from;
+  if (pulse) Object.assign(o.scale, base.s);
+}
+async function bounce(name, h, n, sway) {
+  const o = remember(byName(name)); const base = poses.get(o);
+  await tween(1300, (t) => {
+    o.position.y = base.p.y + Math.abs(Math.sin(t * Math.PI * n)) * h * (1 - t * 0.5);
+    if (sway) o.rotation.z = base.r.z + Math.sin(t * TAU * 2) * 0.18 * (1 - t);
+  });
+  o.position.y = base.p.y; if (sway) o.rotation.z = base.r.z;
+}
+async function shake(name) {
+  const o = remember(byName(name)); const base = poses.get(o);
+  await tween(900, (t) => { o.position.x = base.p.x + Math.sin(t * TAU * 9) * 9 * (1 - t); });
+  o.position.x = base.p.x;
+}
+async function shield() {
+  const o = remember(byName("GoldenShield")); const base = poses.get(o); const from = o.rotation.y;
+  await tween(1500, (t) => {
+    o.rotation.y = from + TAU * easeInOut(t);
+    const k = 1 + Math.sin(t * Math.PI * 4) * 0.06; o.scale.x = base.s.x * k; o.scale.y = base.s.y * k; o.scale.z = base.s.z * k;
+  });
+  o.rotation.y = from; Object.assign(o.scale, base.s);
+}
+async function buzzer() {
+  const b = remember(byName("Buzzer Button")); const y = poses.get(b).p.y;
+  await tween(250, (t) => { b.position.y = y - 14 * t; });
+  const bulbs = children(["Buzzer Bulb"]).map(remember);
+  await tween(500, (t) => { const k = 1 + Math.abs(Math.sin(t * Math.PI * 3)) * 0.5; bulbs.forEach((o) => { const s = poses.get(o).s; o.scale.x = s.x*k; o.scale.y = s.y*k; o.scale.z = s.z*k; }); });
+  bulbs.forEach((o) => Object.assign(o.scale, poses.get(o).s));
+  await tween(250, (t) => { b.position.y = y - 14 * (1 - t); });
+}
+
+// ---- camera / visibility ----
+const cam = () => byName("JoyGather Camera");
+let camHome = null;
+function lookFrom(target, dist) {
+  const tilt = -camHome.r.x; // camera pitch (radians, looking down)
+  return { x: target.x, y: target.y + Math.sin(tilt) * dist, z: target.z + Math.cos(tilt) * dist };
+}
+async function moveCam(to) {
+  const c = cam(); if (!c) return;
+  const from = { x: c.position.x, y: c.position.y, z: c.position.z };
+  await tween(900, (t) => { const e = easeInOut(t); c.position.x = lerp(from.x, to.x, e); c.position.y = lerp(from.y, to.y, e); c.position.z = lerp(from.z, to.z, e); });
+}
+function setVisible(name, v) {
+  for (const n of [name, `Label ${name}`, `Plinth ${name}`]) { const o = byName(n); if (o) o.visible = v; }
+}
+async function show(component) {
+  COMPONENTS.forEach((c) => setVisible(c, c === component));
+  const g = byName(component);
+  const target = { x: g.position.x, y: g.position.y + 120, z: g.position.z };
+  await moveCam(lookFrom(target, FRAME_DIST[component] ?? 750));
+}
+// Portrait frames need the camera further back so the whole 4x3 grid fits.
+function homePos() {
+  const aspect = innerWidth / Math.max(1, innerHeight);
+  const f = Math.max(1, 0.95 / aspect);
+  return { x: camHome.p.x * f, y: camHome.p.y * f, z: camHome.p.z * f };
+}
+async function overview() {
+  COMPONENTS.forEach((c) => setVisible(c, true));
+  await moveCam(homePos());
+}
+function reset() { for (const [o, s] of poses) put(o, s); }
+
+// ---- protocol ----
+let lastSeq = 0;
+let queue = Promise.resolve();
+const isInt = (v, lo, hi) => Number.isInteger(v) && v >= lo && v <= hi;
+function check(type, p) {
+  if (!TYPES.includes(type)) return "unknown type";
+  if (type === "dice" && !isInt(p.value, 1, 6)) return "dice value must be 1..6";
+  if (type === "wheel" && !isInt(p.segment, 0, 7)) return "wheel segment must be 0..7";
+  if (type === "doors" && !isInt(p.door, 1, 3)) return "door must be 1..3";
+  if (type === "show" && !COMPONENTS.includes(p.component)) return "unknown component";
+  return null;
+}
+function run(type, p) {
+  switch (type) {
+    case "dice": return dice(p.value);
+    case "wheel": return wheel(p.segment);
+    case "doors": return lift([`Door ${p.door} Panel`, `Door ${p.door} Knob`, `Door ${p.door} Inset`, `Door ${p.door} Number`], 200, 900, true);
+    case "giftbox": return lift(["GiftBox Lid", "GiftBox Bow", "GiftBox Question"], 70, 1100, false);
+    case "buzzer": return buzzer();
+    case "shield": return shield();
+    case "trophy": return spin("JoyTrophy", true);
+    case "coins": return bounce("JoyCoins", 60, 3, false);
+    case "elephant": return bounce("JollyElephant", 80, 2, true);
+    case "cards": return spin("MagicPowerCards", false);
+    case "goldengift": return spin("GoldenGift", true);
+    case "frozen": return shake("FrozenGift");
+    case "show": return show(p.component);
+    case "overview": return overview();
+    case "reset": reset(); return Promise.resolve();
+  }
+}
+let readyMsg = null;
+window.addEventListener("message", (e) => {
+  if (e.source !== window.parent || e.origin !== ORIGIN) return;
+  const d = e.data;
+  if (!d || typeof d !== "object" || d.channel !== "joygather" || typeof d.type !== "string") return;
+  if (d.event) return; // our own notices
+  const id = typeof d.id === "string" || typeof d.id === "number" ? d.id : null;
+  if (d.type === "hello") { if (readyMsg) send(readyMsg); return; }
+  const seq = d.seq;
+  if (typeof seq !== "number" || !(seq > lastSeq)) { send({ event: "rejected", id, seq: typeof seq === "number" ? seq : null, reason: "seq must increase" }); return; }
+  const p = d.payload && typeof d.payload === "object" ? d.payload : {};
+  const bad = check(d.type, p);
+  if (bad) { send({ event: "rejected", id, seq, reason: bad }); return; }
+  if (!readyMsg) { send({ event: "rejected", id, seq, reason: "not ready" }); return; }
+  lastSeq = seq;
+  queue = queue.then(() => run(d.type, p)).catch(() => {}).then(() => send({ event: "animationDone", id, seq, type: d.type }));
+});
+
+await app.load(SCENE);
+const c = cam();
+if (c) { camHome = snap(c); Object.assign(c.position, homePos()); }
+COMPONENTS.forEach((n) => remember(byName(n)));
+readyMsg = { event: "ready", version: VERSION, components: COMPONENTS, types: TYPES };
+send(readyMsg);
+</script>
+</body>
+</html>

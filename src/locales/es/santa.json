@@ -1,0 +1,237 @@
+{
+  "title": "Amigo Secreto",
+  "intro": "Crea un grupo, invita con un enlace y haz el sorteo de forma segura: cada persona solo ve a quién le regala.",
+  "loading": "Cargando…",
+  "cancel": "Cancelar",
+  "notFound": "No encontramos este grupo o no tienes acceso.",
+  "waiting": "Ya estás dentro. Cuando el organizador haga el sorteo, aquí podrás descubrir a quién le regalas.",
+  "status": {
+    "open": "Inscripciones abiertas",
+    "drawn": "Sorteo realizado"
+  },
+  "role": {
+    "organizer": "Organizas tú",
+    "participant": "Participas"
+  },
+  "empty": {
+    "title": "Aún no tienes grupos de Amigo Secreto",
+    "body": "Crea uno o abre el enlace que te envió un organizador."
+  },
+  "facts": {
+    "budget": "Presupuesto",
+    "exchange": "Intercambio",
+    "deadline": "Inscripción hasta",
+    "none": "Sin definir"
+  },
+  "create": {
+    "open": "Nuevo grupo",
+    "title": "Nuevo Amigo Secreto",
+    "name": "Nombre del grupo",
+    "celebration": "Celebración",
+    "noCelebration": "Ninguna",
+    "optional": "Opcional",
+    "budgetMin": "Presupuesto mínimo",
+    "budgetMax": "Presupuesto máximo",
+    "currency": "Moneda",
+    "exchangeDate": "Fecha del intercambio",
+    "exchangeTime": "Hora",
+    "deadlineDate": "Inscripción hasta",
+    "deadlineTime": "Hora límite",
+    "timezone": "Zona horaria",
+    "submit": "Crear grupo"
+  },
+  "invite": {
+    "title": "Invita a los participantes",
+    "body": "Comparte este enlace. Cada persona entra con su cuenta y elige el nombre que verán los demás.",
+    "label": "Enlace para unirse",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "joinMyself": "Participar yo también"
+  },
+  "participants": {
+    "title": "Participantes ({{count}})",
+    "empty": "Todavía nadie se ha unido.",
+    "remove": "Quitar",
+    "removeTitle": "¿Quitar participante?",
+    "removeBody": "{{name}} saldrá del grupo y se borrará su lista de deseos."
+  },
+  "exclusions": {
+    "title": "Exclusiones",
+    "body": "Parejas que no pueden regalarse entre sí (por ejemplo, una pareja que vive junta). Se aplica en ambos sentidos.",
+    "person": "Persona",
+    "cannotPair": "No puede tocarle con",
+    "add": "Añadir",
+    "remove": "Quitar exclusión",
+    "pick": "Elige dos personas distintas.",
+    "duplicate": "Esa exclusión ya existe o no se pudo guardar.",
+    "needTwo": "Necesitas al menos dos participantes para añadir exclusiones."
+  },
+  "draw": {
+    "title": "Sorteo",
+    "body": "Nadie se toca a sí mismo; todos dan y reciben un regalo y se respetan las exclusiones. Tras el sorteo, los participantes y las exclusiones quedan bloqueados hasta que el organizador confirme la reapertura.",
+    "too_few": "Se necesitan al menos 3 participantes.",
+    "check": "Comprobar si es posible",
+    "run": "Hacer el sorteo",
+    "confirmTitle": "¿Hacer el sorteo ahora?",
+    "confirmBody": "Se asignarán los {{count}} participantes. Solo cada persona verá a quién le regala; el organizador no ve las parejas. Reabrir después borrará todas las asignaciones actuales y tendrás que sortear de nuevo.",
+    "result": {
+      "ok": "Todo listo: el sorteo es posible.",
+      "too_few": "Se necesitan al menos 3 participantes.",
+      "impossible": "Con estas exclusiones no hay forma de que todos den y reciban un regalo. Quita alguna exclusión o suma participantes.",
+      "drawn": "Este grupo ya tiene sorteo."
+    }
+  },
+  "drawn": {
+    "title": "Sorteo realizado",
+    "summary": "{{assigned}} de {{participants}} participantes tienen asignación.",
+    "private": "Ni siquiera tú como organizador puedes ver quién le regala a quién. Cada persona lo descubre en su cuenta."
+  },
+  "reveal": {
+    "title": "Tu Amigo Secreto",
+    "tap": "Toca el regalo para descubrir a quién le regalas.",
+    "open": "Abrir mi Amigo Secreto",
+    "secret": "¡Shh! Es un secreto.",
+    "youGive": "Le regalas a {{name}}."
+  },
+  "wishlist": {
+    "mine": "Mi lista de deseos",
+    "mineBody": "Solo la verá la persona que te regale.",
+    "title": "Deseo",
+    "url": "Enlace (https://)",
+    "note": "Nota",
+    "add": "Añadir deseo",
+    "remove": "Quitar",
+    "theirs": "Lista de deseos de {{name}}",
+    "theirsEmpty": "Todavía no ha añadido deseos.",
+    "mineEmpty": "Todavía no has añadido deseos."
+  },
+  "leave": {
+    "action": "Salir del grupo",
+    "title": "¿Salir del grupo?",
+    "body": "Se borrará tu lista de deseos de este grupo."
+  },
+  "delete": {
+    "action": "Eliminar grupo",
+    "title": "¿Eliminar este grupo?",
+    "body": "Se borran participantes, exclusiones, listas y el sorteo. No se puede deshacer."
+  },
+  "join": {
+    "title": "Unirme al Amigo Secreto",
+    "eyebrow": "Te invitaron a un Amigo Secreto",
+    "name": "Tu nombre en el grupo",
+    "nameHint": "Así te verán los demás participantes.",
+    "submit": "Unirme",
+    "invalid": "Este enlace no es válido",
+    "invalidBody": "Pide al organizador un enlace nuevo.",
+    "already": "Ya participas en {{name}}",
+    "openGroup": "Abrir el grupo",
+    "errors": {
+      "auth": "Necesitas una cuenta para participar.",
+      "name": "Escribe tu nombre.",
+      "invalid": "Este enlace no es válido.",
+      "drawn": "El sorteo ya se hizo; no se admiten más participantes.",
+      "closed": "La inscripción ya cerró.",
+      "full": "El grupo está completo (100 personas)."
+    }
+  },
+  "errors": {
+    "load": "No pudimos cargar tus grupos.",
+    "save": "No se pudo guardar. Inténtalo de nuevo.",
+    "assignment": "No pudimos cargar tu asignación.",
+    "tooLong": "Es demasiado largo."
+  },
+  "entry": {
+    "title": "Amigo Secreto",
+    "body": "Organiza un intercambio con sorteo seguro, exclusiones y listas de deseos.",
+    "open": "Abrir Amigo Secreto"
+  },
+  "share": {
+    "title": "Compartir / invitar",
+    "subject": "Únete a nuestro Amigo Secreto: {{name}}",
+    "intro": "Te invito al Amigo Secreto “{{name}}” en JoyGather.",
+    "budget": "Presupuesto: {{value}}",
+    "exchange": "Intercambio de regalos: {{value}}",
+    "deadline": "Inscríbete antes de: {{value}}",
+    "cta": "Únete aquí:",
+    "drawnTitle": "Avisa que el sorteo está hecho",
+    "drawnBody": "Este mensaje solo lleva el enlace, nunca el nombre de nadie.",
+    "drawnSubject": "Amigo Secreto {{name}}: el sorteo está hecho",
+    "drawnMessage": "¡El sorteo del Amigo Secreto “{{name}}” ya está hecho! 🎁 Abre JoyGather para descubrir a tu Amigo Secreto."
+  },
+  "edit": {
+    "open": "Editar grupo",
+    "title": "Editar grupo",
+    "drawnNote": "El sorteo se mantiene. Si cambias fecha o presupuesto, los participantes recibirán un aviso.",
+    "save": "Guardar cambios",
+    "saved": "Cambios guardados.",
+    "retry": "Reintentar guardado",
+    "locked": "",
+    "linkedCelebration": "Celebración vinculada"
+  },
+  "redraw": {
+    "title": "Repetir el sorteo",
+    "body": "Reabre el grupo para añadir o quitar personas y exclusiones, y vuelve a sortear. Los emparejamientos actuales se borran.",
+    "confirmTitle": "¿Reabrir y borrar el sorteo actual?",
+    "confirmBody": "Se borrarán todas las asignaciones actuales y dejarán de mostrarse en JoyGather; no se puede borrar lo que alguien ya haya visto o guardado. El grupo vuelve a inscripciones abiertas, respetando su plazo. Al repetir el sorteo, los participantes reciben un aviso dentro de la app, no un correo.",
+    "action": "Reabrir para repetir sorteo"
+  },
+  "guide": {
+    "title": "Invitar y empezar: cuentas y QR",
+    "santa": "Amigo Secreto: el organizador crea el grupo, define presupuesto, fechas y plazo, y comparte el enlace por WhatsApp o QR. Cada participante necesita su cuenta JoyGather para ver su asignación privada y su lista de deseos. El organizador configura exclusiones y hace el sorteo cuando están todos (mínimo 3).",
+    "elephant": "Elefante Blanco: el anfitrión crea la partida con su cuenta y pulsa Empezar cuando los invitados están dentro. Los invitados entran por QR con su nombre, sin crear cuenta JoyGather. Cada teléfono conserva su plaza; varias pestañas del mismo navegador no son participantes distintos.",
+    "public": "El enlace público para invitados es https://joygather.app/we/join?code= seguido del código de la partida. No requiere iniciar sesión en Lovable; un QR de vista previa privada no es el enlace para enviar al equipo.",
+    "draft": "Los datos de este borrador están separados de tu app y no se publican al aceptarlo. No envíes QR de partidas de ejemplo como invitaciones reales."
+  },
+  "messages": {
+    "title": "Mensajes anónimos",
+    "intro": "Escribe a la persona que te tocó sin revelar quién eres. Un moderador de JoyGather revisa cada mensaje antes de entregarlo.",
+    "label": "Tu mensaje",
+    "send": "Enviar a revisión",
+    "sentOk": "Enviado. Llegará cuando un moderador lo apruebe.",
+    "mine": "Mis mensajes",
+    "inbox": "Mensajes para ti",
+    "inboxEmpty": "Aún no tienes mensajes aprobados.",
+    "report": "Denunciar",
+    "status": {
+      "pending": "En revisión",
+      "approved": "Entregado",
+      "rejected": "No aprobado",
+      "hidden": "Retirado"
+    },
+    "errors": {
+      "not_participant": "Solo los participantes pueden enviar mensajes.",
+      "invalid": "No se pudo enviar. Inténtalo de nuevo.",
+      "not_drawn": "Los mensajes se abren cuando se hace el sorteo.",
+      "empty": "Escribe un mensaje.",
+      "too_long": "Máximo 1000 caracteres.",
+      "html": "No se permiten etiquetas ni código.",
+      "pending_limit": "Tienes 3 mensajes en revisión. Espera a que se revisen.",
+      "daily_limit": "Has llegado al límite de 10 mensajes en 24 horas.",
+      "stale": "El sorteo cambió. Tu mensaje no se envió a tu nueva pareja; escríbelo de nuevo.",
+      "network": "No se pudo conectar. Inténtalo de nuevo."
+    }
+  },
+  "moderation": {
+    "title": "Moderación de Amigo Secreto",
+    "intro": "Mensajes pendientes y denunciados. No ves nombres ni parejas, ni mensajes tuyos o dirigidos a ti.",
+    "empty": "No hay mensajes por revisar.",
+    "approve": "Aprobar",
+    "reject": "Rechazar",
+    "hide": "Ocultar",
+    "first": "Volver al inicio",
+    "next": "Siguientes",
+    "kind": {
+      "pending": "Pendiente",
+      "reported": "Denunciado"
+    },
+    "result": {
+      "ok": "Hecho.",
+      "conflict": "Otro moderador ya lo revisó.",
+      "stale": "Ese sorteo ya no está vigente.",
+      "own": "No puedes revisar mensajes tuyos o dirigidos a ti.",
+      "not_found": "Ya no existe.",
+      "invalid": "Acción no válida.",
+      "error": "No se pudo guardar."
+    }
+  }
+}

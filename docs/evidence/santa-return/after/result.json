@@ -1,0 +1,19 @@
+{
+ "lang": "es",
+ "A_login_url": "/auth/login?next=%2Fapp%2Fsecret-santa%2Fjoin%2F<code>",
+ "A_after_login": "/app/secret-santa/join/<code>",
+ "B_signup_url": "/auth/signup?next=%2Fapp%2Fsecret-santa%2Fjoin%2F<code>",
+ "B_email_redirect": "/auth/login?next=%2Fapp%2Fsecret-santa%2Fjoin%2F<code>",
+ "B_after_confirm_new_context": "/app/secret-santa/join/<code>",
+ "B_heading": "Fixture d80eb038",
+ "C_plain_login": "/app",
+ "D_hostile": {
+  "//evil.example/app": "<app>/app",
+  "https://evil.example/app": "<app>/app",
+  "/app/..%2F..%2Fevil": "<app>/app",
+  "/%2F%2Fevil.example": "<app>/app",
+  "/app\\\\evil.example": "<app>/app",
+  "javascript:alert(1)": "<app>/app"
+ },
+ "E_signed_in_with_next": "/app/secret-santa/join/<code>"
+}

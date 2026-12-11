@@ -1,0 +1,237 @@
+{
+  "title": "Secret Santa",
+  "intro": "Create a group, invite with a link and run a safe draw: each person only sees who they give to.",
+  "loading": "Loading…",
+  "cancel": "Cancel",
+  "notFound": "We couldn't find this group, or you don't have access.",
+  "waiting": "You're in. When the organizer runs the draw, you'll discover who you give to here.",
+  "status": {
+    "open": "Sign-ups open",
+    "drawn": "Draw done"
+  },
+  "role": {
+    "organizer": "You organize",
+    "participant": "You take part"
+  },
+  "empty": {
+    "title": "No Secret Santa groups yet",
+    "body": "Create one, or open the link an organizer sent you."
+  },
+  "facts": {
+    "budget": "Budget",
+    "exchange": "Exchange",
+    "deadline": "Sign up by",
+    "none": "Not set"
+  },
+  "create": {
+    "open": "New group",
+    "title": "New Secret Santa",
+    "name": "Group name",
+    "celebration": "Celebration",
+    "noCelebration": "None",
+    "optional": "Optional",
+    "budgetMin": "Minimum budget",
+    "budgetMax": "Maximum budget",
+    "currency": "Currency",
+    "exchangeDate": "Exchange date",
+    "exchangeTime": "Time",
+    "deadlineDate": "Sign up by",
+    "deadlineTime": "Deadline time",
+    "timezone": "Time zone",
+    "submit": "Create group"
+  },
+  "invite": {
+    "title": "Invite participants",
+    "body": "Share this link. Each person joins with their account and picks the name others will see.",
+    "label": "Join link",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "joinMyself": "Take part myself"
+  },
+  "participants": {
+    "title": "Participants ({{count}})",
+    "empty": "Nobody has joined yet.",
+    "remove": "Remove",
+    "removeTitle": "Remove participant?",
+    "removeBody": "{{name}} will leave the group and their wishlist will be deleted."
+  },
+  "exclusions": {
+    "title": "Exclusions",
+    "body": "Pairs who can't give to each other (for example, a couple living together). Applies both ways.",
+    "person": "Person",
+    "cannotPair": "Can't be matched with",
+    "add": "Add",
+    "remove": "Remove exclusion",
+    "pick": "Pick two different people.",
+    "duplicate": "That exclusion already exists or couldn't be saved.",
+    "needTwo": "You need at least two participants to add exclusions."
+  },
+  "draw": {
+    "title": "Draw",
+    "body": "Nobody draws themselves; everyone gives and receives a gift, and exclusions are respected. After the draw, participants and exclusions are locked until the organizer confirms reopening.",
+    "too_few": "At least 3 participants are needed.",
+    "check": "Check if it's possible",
+    "run": "Run the draw",
+    "confirmTitle": "Run the draw now?",
+    "confirmBody": "All {{count}} participants will be assigned. Each person sees only who they give to; the organizer cannot see pairs. Reopening later deletes all current assignments and requires a new draw.",
+    "result": {
+      "ok": "All set: the draw is possible.",
+      "too_few": "At least 3 participants are needed.",
+      "impossible": "With these exclusions there's no way for everyone to give and receive a gift. Remove an exclusion or add participants.",
+      "drawn": "This group has already been drawn."
+    }
+  },
+  "drawn": {
+    "title": "Draw done",
+    "summary": "{{assigned}} of {{participants}} participants have an assignment.",
+    "private": "Not even you as organizer can see who gives to whom. Each person discovers it in their account."
+  },
+  "reveal": {
+    "title": "Your Secret Santa",
+    "tap": "Tap the gift to discover who you give to.",
+    "open": "Open my Secret Santa",
+    "secret": "Shh! It's a secret.",
+    "youGive": "You're giving to {{name}}."
+  },
+  "wishlist": {
+    "mine": "My wishlist",
+    "mineBody": "Only the person giving to you will see it.",
+    "title": "Wish",
+    "url": "Link (https://)",
+    "note": "Note",
+    "add": "Add wish",
+    "remove": "Remove",
+    "theirs": "{{name}}'s wishlist",
+    "theirsEmpty": "No wishes added yet.",
+    "mineEmpty": "You have not added any wishes yet."
+  },
+  "leave": {
+    "action": "Leave group",
+    "title": "Leave the group?",
+    "body": "Your wishlist for this group will be deleted."
+  },
+  "delete": {
+    "action": "Delete group",
+    "title": "Delete this group?",
+    "body": "Participants, exclusions, wishlists and the draw are deleted. This can't be undone."
+  },
+  "join": {
+    "title": "Join Secret Santa",
+    "eyebrow": "You're invited to a Secret Santa",
+    "name": "Your name in the group",
+    "nameHint": "This is how other participants will see you.",
+    "submit": "Join",
+    "invalid": "This link isn't valid",
+    "invalidBody": "Ask the organizer for a new link.",
+    "already": "You're already in {{name}}",
+    "openGroup": "Open the group",
+    "errors": {
+      "auth": "You need an account to take part.",
+      "name": "Enter your name.",
+      "invalid": "This link isn't valid.",
+      "drawn": "The draw has happened; no more participants can join.",
+      "closed": "Sign-ups have closed.",
+      "full": "The group is full (100 people)."
+    }
+  },
+  "errors": {
+    "load": "We couldn't load your groups.",
+    "save": "Couldn't save. Please try again.",
+    "assignment": "We couldn't load your assignment.",
+    "tooLong": "It's too long."
+  },
+  "entry": {
+    "title": "Secret Santa",
+    "body": "Run a gift exchange with a safe draw, exclusions and wishlists.",
+    "open": "Open Secret Santa"
+  },
+  "share": {
+    "title": "Share / invite",
+    "subject": "Join our Secret Santa: {{name}}",
+    "intro": "You're invited to the Secret Santa “{{name}}” on JoyGather.",
+    "budget": "Budget: {{value}}",
+    "exchange": "Gift exchange: {{value}}",
+    "deadline": "Join before: {{value}}",
+    "cta": "Join here:",
+    "drawnTitle": "Tell everyone the draw is done",
+    "drawnBody": "This message contains only the link — never anyone's name.",
+    "drawnSubject": "Secret Santa {{name}}: the draw is done",
+    "drawnMessage": "The Secret Santa “{{name}}” draw is done 🎁 Open JoyGather to discover your Secret Santa."
+  },
+  "edit": {
+    "open": "Edit group",
+    "title": "Edit group",
+    "drawnNote": "The draw stays. If you change the date or budget, participants get a notice.",
+    "save": "Save changes",
+    "saved": "Changes saved.",
+    "retry": "Retry saving",
+    "locked": "",
+    "linkedCelebration": "Linked celebration"
+  },
+  "redraw": {
+    "title": "Redo the draw",
+    "body": "Reopen the group to add or remove people and exclusions, then draw again. Current pairs are deleted.",
+    "confirmTitle": "Reopen and delete the current draw?",
+    "confirmBody": "All current assignments will be deleted and no longer displayed in JoyGather; anything someone already saw or saved cannot be erased. Sign-ups reopen, still subject to the deadline. When you draw again, participants receive an in-app notice, not an email.",
+    "action": "Reopen to redraw"
+  },
+  "guide": {
+    "title": "Invite and start: accounts and QR",
+    "santa": "Secret Santa: the organizer creates the group, sets budget, dates and deadline, then shares the link through WhatsApp or QR. Each participant needs a JoyGather account for their private assignment and wishlist. The organizer sets exclusions and runs the draw when everyone is in (at least 3).",
+    "elephant": "White Elephant: the host creates the game with their account and presses Start when guests are in. Guests join through QR with their name, without a JoyGather account. Each phone keeps its seat; multiple tabs in the same browser are not separate participants.",
+    "public": "The public guest link is https://joygather.app/we/join?code= followed by the game code. It does not require a Lovable login; a private preview QR is not the link to send your team.",
+    "draft": "This draft’s data is separate from your app and is not published when accepted. Do not send example-game QR codes as real invitations."
+  },
+  "messages": {
+    "title": "Anonymous messages",
+    "intro": "Write to the person you drew without revealing who you are. A JoyGather moderator reviews every message before delivery.",
+    "label": "Your message",
+    "send": "Send for review",
+    "sentOk": "Sent. It will arrive once a moderator approves it.",
+    "mine": "My messages",
+    "inbox": "Messages for you",
+    "inboxEmpty": "No approved messages yet.",
+    "report": "Report",
+    "status": {
+      "pending": "In review",
+      "approved": "Delivered",
+      "rejected": "Not approved",
+      "hidden": "Removed"
+    },
+    "errors": {
+      "not_participant": "Only participants can send messages.",
+      "invalid": "Could not send. Try again.",
+      "not_drawn": "Messages open once the draw is done.",
+      "empty": "Write a message.",
+      "too_long": "1000 characters maximum.",
+      "html": "Tags or code are not allowed.",
+      "pending_limit": "You have 3 messages in review. Wait until they are reviewed.",
+      "daily_limit": "You reached the limit of 10 messages in 24 hours.",
+      "stale": "The draw changed. Your message was not sent to your new pair; write it again.",
+      "network": "Could not connect. Try again."
+    }
+  },
+  "moderation": {
+    "title": "Secret Santa moderation",
+    "intro": "Pending and reported messages. You never see names or pairs, nor messages from or to you.",
+    "empty": "Nothing to review.",
+    "approve": "Approve",
+    "reject": "Reject",
+    "hide": "Hide",
+    "first": "Back to start",
+    "next": "Next",
+    "kind": {
+      "pending": "Pending",
+      "reported": "Reported"
+    },
+    "result": {
+      "ok": "Done.",
+      "conflict": "Another moderator already reviewed it.",
+      "stale": "That draw is no longer current.",
+      "own": "You cannot review messages from or to you.",
+      "not_found": "It no longer exists.",
+      "invalid": "Invalid action.",
+      "error": "Could not save."
+    }
+  }
+}

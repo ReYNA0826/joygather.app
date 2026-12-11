@@ -1,0 +1,75 @@
+{
+  "title": "Juegos",
+  "intro": "Juega con tu gente desde el teléfono. Cada partida se abre en su propio enlace y una pantalla grande puede mostrar el tablero.",
+  "loading": "Cargando tus juegos…",
+  "error": "No pudimos cargar tus juegos. Inténtalo de nuevo.",
+  "rooms": {
+    "title": "Tus salas de Elefante Blanco",
+    "open": "Abrir sala",
+    "code": "Código",
+    "gifts": "{{count}} regalos"
+  },
+  "groups": {
+    "title": "Grupos de Amigo Secreto",
+    "open": "Abrir grupo",
+    "exchange": "Intercambio: {{date}}",
+    "noExchange": "Sin fecha de intercambio"
+  },
+  "empty": {
+    "title": "Aún no tienes partidas",
+    "body": "Crea una sala de Elefante Blanco o un grupo de Amigo Secreto y comparte el enlace. Si te han invitado a jugar, entra con el código del anfitrión.",
+    "we": "Crear sala de Elefante Blanco",
+    "santa": "Crear grupo de Amigo Secreto"
+  },
+  "join": {
+    "title": "¿Te han invitado a jugar?",
+    "body": "No necesitas cuenta: escribe el código de seis caracteres que te ha pasado el anfitrión y juega desde tu teléfono.",
+    "cta": "Entrar con un código"
+  },
+  "more": {
+    "title": "Más juegos",
+    "body": "Estas modalidades todavía no están terminadas. Se activarán cuando estén construidas y probadas."
+  },
+  "modes": {
+    "white-elephant": {
+      "name": "Elefante Blanco en vivo",
+      "body": "Turnos, robos y cambio final con tablero para la TV."
+    },
+    "secret-santa": {
+      "name": "Amigo Secreto",
+      "body": "Sorteo seguro, exclusiones y listas de deseos."
+    },
+    "trivia": {
+      "name": "Trivia",
+      "body": "Preguntas preparadas por ti, con clasificación en vivo."
+    },
+    "bingo": {
+      "name": "Bingo",
+      "body": "Cartones de figuras, sorteos en vivo y bingos verificados."
+    },
+    "challenge-wheel": {
+      "name": "Ruleta de desafíos",
+      "body": "Una ruleta que elige el reto de cada ronda."
+    },
+    "voting": {
+      "name": "Votaciones",
+      "body": "Vota en directo el mejor regalo, la mejor foto o el siguiente juego."
+    },
+    "leaderboards": {
+      "name": "Clasificaciones",
+      "body": "Puntuaciones de tus juegos guardadas por celebración."
+    },
+    "party-tv": {
+      "name": "Party TV",
+      "body": "Una pantalla grande con turnos, tiempos y tableros."
+    }
+  },
+  "live": {
+    "title": "Juegos en vivo",
+    "joinTrivia": "Unirme a Trivia",
+    "joinBingo": "Unirme a Bingo"
+  },
+  "catalog": {
+    "open": "Crear partida"
+  }
+}

@@ -1,0 +1,30 @@
+CREATE FUNCTION public.account_erase_data(_user uuid) RETURNS void LANGUAGE plpgsql SECURITY DEFINER SET search_path=public AS $$ DECLARE gid uuid; BEGIN
+ IF _user IS NULL THEN RAISE EXCEPTION 'invalid_user'; END IF;
+ FOR gid IN SELECT group_id FROM public.ss_participants WHERE user_id=_user AND group_id IN (SELECT id FROM public.ss_groups WHERE owner_id<>_user AND status='drawn') LOOP
+ DELETE FROM public.ss_assignments WHERE group_id=gid;
+ UPDATE public.ss_groups SET status='open',drawn_at=NULL WHERE id=gid;
+ END LOOP;
+ DELETE FROM public.celebrations WHERE owner_id=_user;
+ DELETE FROM public.ss_groups WHERE owner_id=_user;
+ DELETE FROM public.we_games WHERE owner_id=_user;
+ DELETE FROM public.tq_games WHERE owner_id=_user;
+ DELETE FROM public.bg_games WHERE owner_id=_user;
+ DELETE FROM public.pg_games WHERE owner_id=_user;
+ DELETE FROM public.magic_cards WHERE owner_id=_user;
+ DELETE FROM public.celebration_memories WHERE author_id=_user;
+ DELETE FROM public.jg_wishes WHERE author_id=_user;
+ DELETE FROM public.jg_capsule_entries WHERE author_id=_user;
+ DELETE FROM public.jg_capsules WHERE creator_id=_user;
+ DELETE FROM public.jg_advent_calendars WHERE creator_id=_user;
+ DELETE FROM public.jg_advent_openings WHERE user_id=_user;
+ DELETE FROM public.ss_participants WHERE user_id=_user;
+ UPDATE public.celebration_guests SET user_id=NULL WHERE user_id=_user;
+ DELETE FROM public.celebration_members WHERE user_id=_user;
+ DELETE FROM public.notifications WHERE user_id=_user;
+ DELETE FROM public.billing_entitlements WHERE user_id=_user;
+ DELETE FROM public.photo_cleanup_jobs WHERE owner_id=_user;
+ DELETE FROM public.user_roles WHERE user_id=_user;
+ DELETE FROM public.profiles WHERE id=_user;
+END $$;
+REVOKE ALL ON FUNCTION public.account_erase_data(uuid) FROM public,anon,authenticated;
+GRANT EXECUTE ON FUNCTION public.account_erase_data(uuid) TO service_role;

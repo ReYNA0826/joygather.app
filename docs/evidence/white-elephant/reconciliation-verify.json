@@ -1,0 +1,125 @@
+{
+  "status": "dropped",
+  "clean": false,
+  "checked": 49,
+  "dropped": [
+    {
+      "path": "drizzle/migrations/0014_phase1_minimal_admin.sql",
+      "reason": "differs from the pre-refresh content"
+    },
+    {
+      "path": "drizzle/migrations/0026_retry_pending_draft_migrations.sql",
+      "reason": "missing from the worktree"
+    },
+    {
+      "path": "src/locales/en/app.json",
+      "reason": "differs from the pre-refresh content"
+    },
+    {
+      "path": "src/locales/es/app.json",
+      "reason": "differs from the pre-refresh content"
+    },
+    {
+      "path": "src/test/santa-edit.test.tsx",
+      "reason": "differs from the pre-refresh content"
+    },
+    {
+      "path": "src/test/we-screen-link.test.tsx",
+      "reason": "differs from the pre-refresh content"
+    },
+    {
+      "path": "drizzle/migrations/meta/0026_snapshot.json",
+      "reason": "changed on both sides and the draft's changes are not incorporated; content still matches the refreshed side"
+    },
+    {
+      "path": "drizzle/migrations/meta/_journal.json",
+      "reason": "changed on both sides and the draft's changes are not incorporated; content still matches the refreshed side"
+    },
+    {
+      "path": "src/integrations/supabase/types.ts",
+      "reason": "changed on both sides and the draft's changes are not incorporated; content still matches the refreshed side"
+    }
+  ],
+  "needs_review": [
+    {
+      "path": "AGENTS.md",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "docs/CHANGELOG.md",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "docs/DEVELOPMENT_STATUS.md",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "docs/NEXT_SESSION.md",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "docs/TESTING_REPORT.md",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "roadmap.md",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "src/features/elephant/HostPages.tsx",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "src/features/elephant/ScreenPage.tsx",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "src/features/santa/SantaPages.tsx",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "src/features/santa/api.ts",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "src/features/trivia/TriviaPages.tsx",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "src/locales/en/elephant.json",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "src/locales/en/santa.json",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "src/locales/es/elephant.json",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    },
+    {
+      "path": "src/locales/es/santa.json",
+      "reason": "changed on both sides and hand-merged; confirm the draft's changes survived"
+    }
+  ],
+  "merge_paths": [
+    "AGENTS.md",
+    "docs/CHANGELOG.md",
+    "docs/DEVELOPMENT_STATUS.md",
+    "docs/NEXT_SESSION.md",
+    "docs/TESTING_REPORT.md",
+    "drizzle/migrations/meta/0026_snapshot.json",
+    "drizzle/migrations/meta/_journal.json",
+    "roadmap.md",
+    "src/features/elephant/HostPages.tsx",
+    "src/features/elephant/ScreenPage.tsx",
+    "src/features/santa/SantaPages.tsx",
+    "src/features/santa/api.ts",
+    "src/features/trivia/TriviaPages.tsx",
+    "src/integrations/supabase/types.ts",
+    "src/locales/en/elephant.json",
+    "src/locales/en/santa.json",
+    "src/locales/es/elephant.json",
+    "src/locales/es/santa.json"
+  ]
+}

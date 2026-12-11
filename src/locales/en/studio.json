@@ -1,0 +1,97 @@
+{
+  "loading": "Loading the studio…",
+  "template": "Template",
+  "templates": {
+    "magic_envelope": {
+      "name": "Magic Envelope",
+      "body": "A wax seal that breaks"
+    },
+    "gift_box": {
+      "name": "Christmas Gift Box",
+      "body": "A gift that opens"
+    },
+    "golden_ticket": {
+      "name": "Golden Ticket",
+      "body": "An exclusive pass"
+    },
+    "luxury": {
+      "name": "Luxury Christmas",
+      "body": "Double frame, very elegant"
+    },
+    "winter_wreath": {
+      "name": "Winter Wreath",
+      "body": "Leaves and a star in a round frame"
+    },
+    "candlelight": {
+      "name": "Candlelight",
+      "body": "Three candles beneath a warm arch"
+    },
+    "snowflakes": {
+      "name": "Snowflakes",
+      "body": "Clear, serene winter details"
+    },
+    "starlight": {
+      "name": "Starlight Night",
+      "body": "A central star with a classic frame"
+    }
+  },
+  "fields": {
+    "headline": "Headline",
+    "headlineHint": "Leave empty to use the celebration's name.",
+    "message": "Message",
+    "closing": "Closing line",
+    "background": "Background colour",
+    "accent": "Accent colour",
+    "accentHint": "Only readable combinations are offered."
+  },
+  "colors": {
+    "emerald": "Emerald",
+    "burgundy": "Burgundy",
+    "midnight": "Midnight",
+    "ivory": "Ivory",
+    "champagne": "Champagne",
+    "snow": "Snow"
+  },
+  "save": {
+    "saving": "Saving draft…",
+    "saved": "Draft saved",
+    "error": "Couldn't save the draft. Check your connection."
+  },
+  "publish": {
+    "action": "Publish invitation",
+    "published": "Published",
+    "never": "Not published yet: your guests see the classic invitation.",
+    "changes": "You have unpublished changes. Guests still see the previous version.",
+    "live": "Published on {{date}}. Guests see it on their personal link.",
+    "note": "Changes save automatically as a draft. Only the published version reaches guests."
+  },
+  "preview": {
+    "title": "Preview",
+    "device": "Preview size",
+    "mobile": "Mobile",
+    "desktop": "Desktop",
+    "sampleGuest": "Guest name",
+    "note": "Preview uses the celebration's real details; each link shows that guest's name."
+  },
+  "card": {
+    "for": "For {{name}}",
+    "online": "Online",
+    "dress": "Dress code",
+    "admit": "Admit one",
+    "luxuryEyebrow": "Invitation"
+  },
+  "guest": {
+    "openGift": "Open the gift",
+    "tapGift": "Tap the gift to open",
+    "details": "See details"
+  },
+  "errors": {
+    "load": "Couldn't load the design.",
+    "publish": "Couldn't publish. Please try again."
+  },
+  "welcome": {
+    "greeting": "Welcome, {{guest}}",
+    "tap": "Tap the gift to open your invitation",
+    "skip": "Skip"
+  }
+}

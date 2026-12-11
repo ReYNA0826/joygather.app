@@ -1,0 +1,260 @@
+{
+  "title": "White Elephant Live",
+  "intro": "A live gift exchange: everyone plays from their phone, open mystery boxes or steal, and a big screen shows the board.",
+  "entry": {
+    "title": "White Elephant Live",
+    "body": "Run a live gift exchange with turns, steals and a TV view.",
+    "open": "Open White Elephant"
+  },
+  "loading": "Loading…",
+  "retry": "Try again",
+  "cancel": "Cancel",
+  "back": "Back",
+  "empty": {
+    "title": "No games yet",
+    "body": "Create a room and players join from their phones with the code."
+  },
+  "status": {
+    "lobby": "Players joining",
+    "playing": "Playing",
+    "final_swap": "Final swap",
+    "paused": "Paused",
+    "finished": "Finished"
+  },
+  "create": {
+    "open": "Create game",
+    "title": "New White Elephant game",
+    "name": "Game name",
+    "namePh": "Family exchange 2026",
+    "budgetMin": "Budget from (optional)",
+    "budgetMax": "Budget up to (optional)",
+    "currency": "Currency",
+    "players": "Number of players",
+    "gifts": "Number of gifts",
+    "giftsHint": "Boxes are numbered automatically. Must be at least the number of players.",
+    "rules": "Rules",
+    "steals": "Steals per gift before it locks",
+    "timer": "Seconds per turn",
+    "finalSwap": "Player 1 gets a final swap at the end",
+    "order": "Order of play",
+    "orderRandom": "Random",
+    "orderManual": "I'll set it",
+    "submit": "Create room",
+    "errors": {
+      "name": "Give the game a name (up to 100 characters).",
+      "range": "Check the numbers: players 2–40, gifts 2–60, steals 0–10, seconds 15–600.",
+      "gifts": "There must be at least as many gifts as players.",
+      "budget": "The minimum budget can't be higher than the maximum.",
+      "save": "We couldn't create the game. Try again."
+    }
+  },
+  "host": {
+    "notFound": "We couldn't find this game, or you don't host it.",
+    "code": "Game code",
+    "joinLink": "Join link",
+    "screen": "Big screen",
+    "screenHint": "Open this link on a TV or projector. It shows the turn, the timer and the board only.",
+    "openScreen": "Open big screen",
+    "players": "Players ({{count}}/{{max}})",
+    "noPlayers": "No one has joined yet. Share the code or the QR.",
+    "online": "Online",
+    "offline": "Disconnected",
+    "remove": "Remove {{name}}",
+    "seatLink": "New link for {{name}}",
+    "seatLinkTitle": "Rejoin link for {{name}}",
+    "seatLinkBody": "Send this to {{name}} only. It returns them to their seat; their old link stops working. It's shown only once.",
+    "order": "Order of play",
+    "orderRandomNote": "Order will be random when you start.",
+    "orderSet": "Save this order",
+    "orderSaved": "Order saved.",
+    "up": "Move {{name}} up",
+    "down": "Move {{name}} down",
+    "start": "Start game",
+    "pause": "Pause",
+    "resume": "Resume",
+    "skip": "Skip {{name}}",
+    "skipHint": "Skipping opens a random box for them (in the final swap, they keep their gift).",
+    "end": "End game",
+    "endConfirm": "End the game now? Players keep the gifts they hold.",
+    "delete": "Delete game",
+    "deleteConfirm": "Delete this game and its results for everyone?",
+    "rulesSummary": "{{steals}} steals per gift · {{seconds}} s per turn · final swap {{swap}}",
+    "yes": "on",
+    "no": "off",
+    "errors": {
+      "too_few": "At least 2 players are needed.",
+      "too_many": "There are more players than gifts.",
+      "started": "The game already started.",
+      "stale": "The game just changed. Try again.",
+      "generic": "That didn't work. Try again."
+    },
+    "share": "Invite players",
+    "shareMsg": "Join our White Elephant game “{{name}}” on JoyGather. Code: {{code}}"
+  },
+  "join": {
+    "title": "Join a White Elephant game",
+    "intro": "No account needed: enter the code from the host and your name.",
+    "code": "Game code",
+    "name": "Your name",
+    "submit": "Join",
+    "continue": "Continue as your saved seat",
+    "errors": {
+      "not_found": "No game with that code.",
+      "started": "This game already started. If you were playing, ask the host for your rejoin link.",
+      "full": "The game is full.",
+      "name_taken": "Someone already uses that name. Add an initial.",
+      "name": "Write your name (up to 40 characters).",
+      "code": "Enter the 6-character code.",
+      "generic": "We couldn't join. Try again."
+    }
+  },
+  "rejoin": {
+    "working": "Returning you to your seat…",
+    "invalid": "This rejoin link is no longer valid. Ask the host for a new one."
+  },
+  "play": {
+    "noSeat": "This device doesn't have a seat in this game.",
+    "noSeatBody": "Join with the code while players are arriving, or ask the host for your rejoin link.",
+    "you": "You",
+    "seat": "Seat {{n}}",
+    "yourTurn": "Your turn!",
+    "turnOf": "{{name}}'s turn",
+    "waitingStart": "Waiting for the host to start…",
+    "finalYou": "Final swap: you can swap your gift for any unlocked gift, or keep it.",
+    "finalOf": "Final swap: {{name}} decides.",
+    "keep": "Keep my gift",
+    "swap": "Swap",
+    "open": "Open",
+    "steal": "Steal",
+    "paused": "Paused by the host",
+    "finished": "Game over",
+    "summary": "Who takes what",
+    "nothing": "No gift",
+    "unopened": "Unopened",
+    "board": "Gift board",
+    "history": "Steal history",
+    "noHistory": "No steals yet.",
+    "describe": "What's inside box {{n}}?",
+    "describePh": "e.g. Scented candle",
+    "save": "Save",
+    "photo": "Add photo (optional)",
+    "photoSaved": "Photo saved.",
+    "photoError": "We couldn't save the photo.",
+    "reconnecting": "Reconnecting…",
+    "players": "Players",
+    "results": {
+      "stale": "The board changed just now — check again.",
+      "not_your_turn": "It's not your turn.",
+      "locked": "That gift is locked.",
+      "no_steal_back": "You can't steal that gift straight back.",
+      "already_open": "That box is already open.",
+      "paused": "The game is paused.",
+      "generic": "That move wasn't accepted."
+    }
+  },
+  "reason": {
+    "paused": "Game paused",
+    "not_running": "Not available now",
+    "not_your_turn": "Wait for your turn",
+    "already_open": "Already open",
+    "closed": "Still wrapped",
+    "locked": "Locked",
+    "own_gift": "It's yours",
+    "no_steal_back": "Can't steal back right away",
+    "no_owner": "No owner"
+  },
+  "gift": {
+    "box": "Box {{n}}",
+    "closed": "Wrapped",
+    "open": "Opened",
+    "locked": "Locked",
+    "owner": "With {{name}}",
+    "stealsLeft_one": "{{count}} steal left",
+    "stealsLeft_other": "{{count}} steals left",
+    "mystery": "Mystery gift"
+  },
+  "event": {
+    "start": "The game started",
+    "open": "{{actor}} opened box {{n}}",
+    "timeout_open": "Time ran out: box {{n}} opened for {{actor}}",
+    "skip_open": "Host skipped {{actor}}: box {{n}} opened",
+    "steal": "{{actor}} stole box {{n}} from {{from}}",
+    "final_swap": "{{actor}} swapped for box {{n}} with {{from}}",
+    "final_keep": "{{actor}} kept their gift",
+    "final_timeout": "Time ran out on the final swap",
+    "skip_final": "Host skipped the final swap",
+    "pause": "Paused",
+    "resume": "Resumed",
+    "end": "The host ended the game"
+  },
+  "screen": {
+    "invalid": "This big-screen link isn't valid.",
+    "join": "Join from your phone",
+    "code": "Code",
+    "waiting": "{{count}} players in",
+    "timer": "Time left",
+    "loadError": "We couldn't load the big screen. Check the connection and try again.",
+    "stale": "Connection lost: this is the last update we received and may be out of date.",
+    "retry": "Retry"
+  },
+  "modes": {
+    "title": "Game variant",
+    "classic": {
+      "name": "Classic",
+      "hint": "Open or steal in turns."
+    },
+    "magic_dice": {
+      "name": "Magic Dice",
+      "hint": "A die decides to pass, lock or swap gifts.",
+      "host": "Press to roll. The server decides the result.",
+      "action": "Roll die"
+    },
+    "magic_wheel": {
+      "name": "Magic Wheel",
+      "hint": "The wheel decides what happens to the gifts.",
+      "host": "Press to spin. The server decides the result.",
+      "action": "Spin wheel"
+    },
+    "mystery_gifts": {
+      "name": "Mystery Gifts",
+      "hint": "The server picks the box the current player opens.",
+      "host": "Press to open a mystery box for the current player.",
+      "action": "Open mystery box"
+    },
+    "left_right_story": {
+      "name": "Left Right Story",
+      "hint": "Read a story and pass gifts when you hear left or right.",
+      "host": "While reading, press Left or Right: every open gift moves one seat.",
+      "action": ""
+    },
+    "errors": {
+      "premium": "This variant requires Premium.",
+      "generic": "The variant could not be changed.",
+      "twist": "Could not apply. Try again."
+    }
+  },
+  "twist": {
+    "dice": "Die: {{value}}.",
+    "wheel": "Wheel segment {{value}}.",
+    "left": "Left",
+    "right": "Right",
+    "effects": {
+      "pass_left": "Everyone passes their gift to the left.",
+      "pass_right": "Everyone passes their gift to the right.",
+      "lock": "The current player's gift is now locked.",
+      "mystery": "Mystery box #{{gift}} was opened.",
+      "swap": "Two gifts swapped owners at random.",
+      "keep": "No change: everyone keeps their gift."
+    },
+    "noDoor": "The result identifies a gift box, not a door."
+  },
+  "lobby": {
+    "eyebrow": "White Elephant · Waiting room",
+    "inside": "You're in.",
+    "insideName": "You're in, {{name}}.",
+    "hostSoon": "The host will start in a moment.",
+    "wave": "Wave to Jolly",
+    "jollyAlt": "Jolly, the JoyGather elephant, next to a gift",
+    "count": "{{n}} of {{max}} players"
+  }
+}

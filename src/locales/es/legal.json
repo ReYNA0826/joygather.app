@@ -1,0 +1,158 @@
+{
+  "draft": "Borrador pendiente de revisión legal",
+  "updated": "Última actualización: {{date}}",
+  "privacyLink": "Política de privacidad",
+  "termsLink": "Términos del servicio",
+  "lovablePrivacyLink": "Política de privacidad de Lovable",
+  "privacy": {
+    "title": "Política de privacidad",
+    "description": "Borrador de privacidad de JoyGather para cuentas, celebraciones, juegos y contenido compartido.",
+    "intro": "Este borrador describe las funciones actuales de la web de JoyGather. [NOMBRE LEGAL DE LA EMPRESA] es responsable del servicio. Contacto: [EMAIL DE CONTACTO]. Debe revisarse y completarse antes de considerarse una política definitiva.",
+    "sections": [
+      {
+        "id": "data",
+        "title": "1. Información que proporcionas",
+        "paragraphs": [
+          "Recopilamos el correo de la cuenta, nombre visible y preferencias como idioma y efectos. Los anfitriones o invitados pueden introducir nombres, correos, teléfonos, notas alimentarias, acompañantes, mensajes y respuestas de asistencia, además de fechas, lugares, presupuestos, tareas y agendas de celebraciones. Las notas alimentarias pueden revelar información sensible; proporciona solo lo necesario y comparte datos ajenos únicamente con permiso.",
+          "El contenido incluye textos de invitaciones y tarjetas mágicas, fotos de portada y regalos, álbumes privados de Recuerdos, deseos, aportes a cápsulas, sorpresas de Adviento y listas de deseos de Amigo Secreto. Solo quien regala puede consultar su asignación. Los mensajes anónimos de Amigo Secreto son revisados por moderadores humanos autorizados antes de entregarse; el destinatario no ve la identidad del remitente y el organizador no tiene acceso a parejas privadas ni mensajes. Anónimo no significa imposible de rastrear por el servicio.",
+          "Elefante Blanco y otros juegos por código se pueden jugar sin cuenta. Guardamos nombres de jugadores y acciones de la partida. Una clave de plaza guardada en tu navegador permite volver a tu posición; protege los dispositivos compartidos y enlaces de juego."
+        ]
+      },
+      {
+        "id": "purposes",
+        "title": "2. Para qué usamos la información",
+        "paragraphs": [
+          "Usamos la información para crear y proteger cuentas, organizar celebraciones, facilitar invitaciones y RSVP, guardar contenido y partidas, realizar sorteos privados, moderar mensajes, mostrar notificaciones en la app, verificar suscripciones y responder solicitudes. Los enlaces, códigos QR y pantallas públicas de juegos muestran el contenido previsto para su audiencia; quien tenga un enlace válido puede verlo. No reenvíes enlaces privados por accidente."
+        ]
+      },
+      {
+        "id": "providers",
+        "title": "3. Alojamiento y proveedores",
+        "paragraphs": [
+          "Los datos y fotos privadas se alojan con Supabase mediante Lovable Cloud. El acceso se restringe según la función y tu participación. Las fotos destinadas a un destinatario o participante pueden mostrarse mediante enlaces temporales de acceso. Los proveedores autorizados procesan información para operar estos servicios.",
+          "Joy AI envía la descripción de la celebración y datos relevantes, como duración, tipo, número de invitados y lugar, mediante Lovable AI Gateway a un proveedor de modelos de IA para generar un itinerario. Evita incluir información sensible o datos personales innecesarios. Actualmente el modelo usa OpenAI; no hemos verificado un plazo independiente de conservación del proveedor para estas solicitudes.",
+          "RevenueCat y Stripe gestionan las suscripciones y los datos de pago. JoyGather no guarda números de tarjetas bancarias; utiliza identificadores de cuenta, estado de suscripción y registros de avisos de facturación para verificar el acceso. Las compras están pausadas, también en Sandbox. Si ya tienes una suscripción, usa el enlace de gestión del proveedor para administrarla o cancelarla.",
+          "El sitio carga fuentes de Google Fonts y puede cargar recursos de escenas 3D de Spline y su CDN. Tu navegador se conecta a esos proveedores y envía la información de red necesaria para descargar recursos, incluida su dirección IP. Nuestros controles de escenas no envían nombres de invitados ni textos de la celebración a las escenas 3D. Compartir por WhatsApp, correo, SMS o el menú de tu dispositivo envía el contenido que elijas mediante ese servicio; se aplican sus propias condiciones de privacidad."
+        ]
+      },
+      {
+        "id": "analytics",
+        "title": "4. Estadísticas de visitas",
+        "paragraphs": [
+          "Las estadísticas de Lovable no usan cookies, no guardan nada en tu dispositivo, no conservan direcciones IP y no identifican visitantes. Registran páginas visitadas, procedencia, país, navegador, sistema operativo y tipo de dispositivo, tiempo de visita, velocidad de carga, errores y clics en botones y enlaces. Los datos detallados se conservan 90 días y los resúmenes diarios durante un año.",
+          "Registramos clics y otras acciones de todos los visitantes, salvo que su navegador envíe una señal de Control Global de Privacidad. Contamos las estadísticas básicas de todos los visitantes: páginas visitadas, tiempo en la página, velocidad y errores. Esto no usa cookies ni te identifica.",
+          "Lovable recopila estos datos para nosotros. La política de privacidad de Lovable explica cómo los gestiona."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "5. Cookies y almacenamiento del navegador",
+        "paragraphs": [
+          "Nuestro proveedor de alojamiento establece una cookie estrictamente necesaria. Garantiza que cada página que cargues proceda de la misma versión del sitio. No contiene información sobre ti y caduca en un máximo de 7 días.",
+          "JoyGather también usa almacenamiento del navegador para sesiones de inicio de sesión, preferencias de idioma y efectos, claves de plaza de juegos y recuperación local de borradores de invitaciones y tarjetas. Parte del estado temporal de navegación y animaciones se guarda para la pestaña actual. Cerrar sesión o borrar el almacenamiento no elimina el contenido compartido del servicio; borrar claves de plaza puede impedir el reingreso desde ese dispositivo."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "6. Conservación, exportación y eliminación",
+        "paragraphs": [
+          "En Ajustes, usa «Exportar mis datos» para descargar los datos de cuenta incluidos en esa herramienta o «Eliminar mi cuenta» para solicitar la eliminación permanente. La exportación no es un archivo de todas las fotos, asignaciones privadas o mensajes moderados. La eliminación borra datos asociados a la cuenta e intenta eliminar los archivos privados relacionados. Eliminar una celebración o foto también activa su limpieza; una limpieza fallida puede requerir reintentos. No prometemos que todos los archivos o copias desaparezcan inmediatamente.",
+          "Conservamos contenido y registros operativos necesarios mientras hagan falta para el servicio, seguridad, moderación y obligaciones legales. La revisión legal debe definir el calendario definitivo, el tratamiento de copias de seguridad y excepciones legales; este borrador no promete otro plazo fijo. Contacta con [EMAIL DE CONTACTO] para solicitar acceso, corrección o eliminación, incluidos datos de invitados introducidos por un anfitrión. Eliminar tu cuenta no cancela una suscripción de RevenueCat; cancélala por separado con el proveedor."
+        ]
+      },
+      {
+        "id": "children",
+        "title": "7. Menores y derechos de privacidad",
+        "paragraphs": [
+          "JoyGather no está dirigido a menores de 13 años. No crees una cuenta para un menor de 13 años ni introduzcas a sabiendas sus datos personales sin la autoridad apropiada. Si crees que se han proporcionado esos datos, contacta con [EMAIL DE CONTACTO].",
+          "Según tu lugar de residencia, puedes tener derechos de acceso, corrección, eliminación o limitación del uso de tus datos. Contacta con [EMAIL DE CONTACTO]. Puede ser necesario verificar tu identidad para proteger a otros usuarios. Los derechos aplicables y detalles de transferencias internacionales requieren revisión legal."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "8. Cambios y contacto",
+        "paragraphs": [
+          "Podemos actualizar esta política cuando cambie el servicio e indicaremos aquí la nueva fecha. Empresa responsable: [NOMBRE LEGAL DE LA EMPRESA]. Contacto: [EMAIL DE CONTACTO]. Jurisdicción para revisión legal: [ESTADO/PAÍS]."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Términos del servicio",
+    "description": "Borrador de condiciones de JoyGather para celebraciones, juegos, contenido y suscripciones.",
+    "intro": "Estos términos en borrador se aplican a la web de JoyGather, operada por [NOMBRE LEGAL DE LA EMPRESA]. Están pendientes de revisión legal y de completar. Contacto: [EMAIL DE CONTACTO].",
+    "sections": [
+      {
+        "id": "service",
+        "title": "1. Servicio y cuentas",
+        "paragraphs": [
+          "JoyGather ofrece herramientas para celebraciones, invitaciones, contenido compartido y juegos. Los anfitriones y participantes de Amigo Secreto necesitan una cuenta; las invitaciones y juegos compatibles pueden abrirse con un enlace o código válido sin cuenta. Protege las credenciales y enlaces privados y proporciona información correcta. El servicio no está dirigido a menores de 13 años."
+        ]
+      },
+      {
+        "id": "use",
+        "title": "2. Uso aceptable",
+        "paragraphs": [
+          "No uses JoyGather para actividades ilegales, acoso, amenazas, abuso discriminatorio, fraude, spam, explotación sexual, vulneración de privacidad o infracción de derechos ajenos. No subas código dañino, eludas controles de acceso, suplantes identidades ni intentes ver asignaciones privadas. Podemos restringir contenido o acceso abusivo según la ley aplicable. Los mensajes anónimos de Amigo Secreto son revisados por moderadores humanos autorizados antes de entregarse y se pueden denunciar; la moderación no garantiza detectar todos los mensajes dañinos."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "3. Tu contenido y fotos",
+        "paragraphs": [
+          "Conservas tus derechos sobre el contenido que envías. Concedes al servicio los permisos necesarios para alojarlo, procesarlo y mostrarlo a la audiencia que elijas. Sube solo fotos y contenido que tengas derecho a usar y con permiso de las personas cuyos datos o imagen compartas. No asumas que un enlace reenviado de invitación, tarjeta o pantalla sigue siendo privado. Eres responsable del contenido que envías y de conservar tus propias copias."
+        ]
+      },
+      {
+        "id": "games",
+        "title": "4. Intercambios de regalos y juegos",
+        "paragraphs": [
+          "Amigo Secreto y Elefante Blanco son juegos entre usuarios. JoyGather no compra, proporciona, envía ni garantiza regalos y no gestiona dinero entre participantes. Los usuarios organizan sus presupuestos, regalos e intercambios y resuelven sus disputas. Los sorteos, exclusiones, robos y reinicios siguen las reglas configuradas. Repetir el sorteo de Amigo Secreto cambia las asignaciones y deja de mostrar los mensajes del sorteo anterior. El organizador no tiene derecho a ver las parejas privadas de todos."
+        ]
+      },
+      {
+        "id": "subscriptions",
+        "title": "5. Planes y suscripciones",
+        "paragraphs": [
+          "El plan Gratis permite actualmente 1 celebración próxima a la vez, 4 diseños de invitación gratuitos y 3 usos de Joy AI al mes. Premium incluye celebraciones ilimitadas, todos los diseños, modalidades adicionales de Elefante Blanco, el selector completo de Party TV y 30 usos de Joy AI al mes. El acceso Premium requiere verificación del servidor.",
+          "Los precios y monedas, cuando se muestran, proceden de la oferta de RevenueCat, no de un precio fijo en estos términos. Las compras están pausadas, también en Sandbox; esta página no es una oferta de cobro. Si se habilitan después, RevenueCat Web Billing y Stripe las procesarán según las condiciones del pago. Las suscripciones pueden renovarse automáticamente hasta cancelarse. Administra o cancela una suscripción existente con el enlace de gestión disponible del proveedor o el correo original de suscripción. Actualizar el estado o eliminar la cuenta de JoyGather no cancela la suscripción. Los derechos de reembolso dependen de la ley aplicable y de la política del proveedor."
+        ]
+      },
+      {
+        "id": "ai",
+        "title": "6. Itinerarios generados con IA",
+        "paragraphs": [
+          "Joy AI genera sugerencias a partir de la información que proporcionas mediante Lovable AI Gateway y un proveedor de IA. El resultado puede ser incorrecto, incompleto o inadecuado. Revisa las actividades, horarios, necesidades alimentarias, accesibilidad y seguridad antes de usarlo. No es asesoramiento profesional ni crea salas de juego o reservas por ti. Se aplican límites mensuales de uso; Jolly es actualmente una mascota, no un asistente conversacional."
+        ]
+      },
+      {
+        "id": "availability",
+        "title": "7. Disponibilidad y fin de uso",
+        "paragraphs": [
+          "El servicio puede interrumpirse o cambiar. Algunos efectos dependen del dispositivo, red y preferencias; una página sin conexión no garantiza juegos sin conexión. Puedes exportar los datos incluidos en Ajustes y solicitar eliminar tu cuenta. El contenido eliminado puede requerir limpieza de archivos y conservarse por exigencia legal, según la Política de privacidad. Podemos suspender usos abusivos o retirar funciones según la ley aplicable."
+        ]
+      },
+      {
+        "id": "liability",
+        "title": "8. Responsabilidad y límites",
+        "paragraphs": [
+          "En la medida permitida por la ley, el servicio se ofrece sin garantizar funcionamiento continuo, exactitud del contenido de usuarios o de IA ni cumplimiento de regalos e intercambios. No somos responsables de los acuerdos o disputas entre usuarios. Cualquier exclusión o límite solo se aplica cuando sea legal y no elimina derechos irrenunciables del consumidor. Una cláusula definitiva y exigible debe revisarse para la jurisdicción aplicable."
+        ]
+      },
+      {
+        "id": "law",
+        "title": "9. Ley aplicable y cambios",
+        "paragraphs": [
+          "Ley aplicable y jurisdicción: [ESTADO/PAÍS], sin perjuicio de las protecciones obligatorias del consumidor. Podemos modificar estos términos y mostrar una nueva fecha; los cambios sustanciales se comunicarán según la ley. La revisión legal debe resolver los campos pendientes y el carácter de borrador."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "10. Contacto",
+        "paragraphs": [
+          "[NOMBRE LEGAL DE LA EMPRESA] · [EMAIL DE CONTACTO]. Consulta la Política de privacidad para conocer los datos personales, proveedores, almacenamiento del navegador y eliminación."
+        ]
+      }
+    ]
+  }
+}

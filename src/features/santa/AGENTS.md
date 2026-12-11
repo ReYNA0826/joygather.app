@@ -1,0 +1,3 @@
+- Redraw = ss_reopen then ss_run_draw; participant notices only via ss_group_notify trigger.
+- Editors reuse groupSchema/useUpdateGroup and groupFormValues in the group's IANA timezone; drawn groups remain editable without triggering a redraw.
+- Anonymous messages: ss_msg_*/ss_mod_* RPCs only, tied to drawn_at; moderators never act on own conversations; send/report/review lock the group row before the message so redraws serialize.

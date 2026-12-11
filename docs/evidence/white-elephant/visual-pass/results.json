@@ -1,0 +1,122 @@
+[
+  {
+    "name": "Authenticated home",
+    "ok": true
+  },
+  {
+    "name": "Christmas cover loaded",
+    "ok": true
+  },
+  {
+    "name": "home-desktop no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "home-desktop-actions no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "home-mobile no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "home-mobile-actions no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "games-mobile no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "games-mobile-catalog no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "games-desktop no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "games-desktop-catalog no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "home-en no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "English complete",
+    "ok": true
+  },
+  {
+    "name": "host-desktop no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "Host QR public route and correct local origin",
+    "ok": true
+  },
+  {
+    "name": "host-mobile no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "TV 1280 QR equals host",
+    "ok": true
+  },
+  {
+    "name": "tv-1280 no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "TV 1920 QR equals host",
+    "ok": true
+  },
+  {
+    "name": "tv-1920 no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "Guest 1 no auth links",
+    "ok": true
+  },
+  {
+    "name": "Guest 1 name entry without auth",
+    "ok": true
+  },
+  {
+    "name": "Guest 1 no auth requests or session",
+    "ok": true
+  },
+  {
+    "name": "guest-1 no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "Guest reload same seat",
+    "ok": true
+  },
+  {
+    "name": "Guest 2 no auth links",
+    "ok": true
+  },
+  {
+    "name": "Guest 2 name entry without auth",
+    "ok": true
+  },
+  {
+    "name": "Guest 2 no auth requests or session",
+    "ok": true
+  },
+  {
+    "name": "guest-2 no horizontal overflow",
+    "ok": true
+  },
+  {
+    "name": "Guest reload same seat",
+    "ok": true
+  },
+  {
+    "name": "No runtime page errors",
+    "ok": true
+  }
+]

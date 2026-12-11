@@ -1,0 +1,151 @@
+{
+  "meta": {
+    "title": "JoyGather — Celebremos juntos. Recordemos para siempre.",
+    "description": "Invitaciones interactivas, amigo secreto, intercambio de regalos, juegos y recuerdos para tus celebraciones, en español e inglés."
+  },
+  "hero": {
+    "eyebrow": "Celebraciones interactivas",
+    "title": "Convierte cada celebración en un momento mágico.",
+    "subtitle": "Organiza fiestas, sorprende a tus seres queridos, intercambia regalos, juega y crea recuerdos inolvidables, todo en un mismo lugar.",
+    "create": "Crear mi celebración",
+    "explore": "Explorar experiencias",
+    "join": "Unirme a una fiesta",
+    "envelopeLabel": "Abrir la invitación de demostración",
+    "envelopeHint": "Toca el sello para abrir",
+    "letterEyebrow": "Estás invitado",
+    "letterTitle": "Cena de Nochebuena",
+    "letterBody": "Familia Rivera · 24 de diciembre, 20:00",
+    "letterNote": "Invitación de ejemplo"
+  },
+  "experiences": {
+    "eyebrow": "Experiencias",
+    "title": "Todo lo que hace especial una fiesta",
+    "intro": "Crea invitaciones, organiza intercambios de regalos, juega en grupo y guarda los recuerdos de tu celebración. Explora las demostraciones o empieza la tuya.",
+    "noDemo": "Recuerdos ya está disponible. Añadiremos una demostración más adelante.",
+    "invitations": {
+      "title": "Invitaciones interactivas",
+      "body": "Sobres que se abren, cuenta atrás hasta el gran día y confirmación de asistencia sin complicaciones.",
+      "demoTitle": "Faltan para Nochebuena",
+      "cta": "Crear una invitación"
+    },
+    "secretSanta": {
+      "title": "Amigo secreto",
+      "body": "Sorteos justos, listas de deseos y una revelación con emoción para cada participante.",
+      "front": "Tu amigo secreto es…",
+      "frontHint": "Toca para revelar",
+      "name": "Lucía",
+      "wish": "Le encantan los libros de cocina",
+      "label": "Revelar el amigo secreto de ejemplo",
+      "cta": "Organizar Amigo Secreto"
+    },
+    "whiteElephant": {
+      "title": "White Elephant en vivo",
+      "body": "El intercambio de regalos con robos, turnos y risas, coordinado en tiempo real.",
+      "inside": "Una taza con renos",
+      "insideHint": "¡Regalo de ejemplo!",
+      "label": "Abrir el regalo de ejemplo",
+      "cta": "Crear una partida de Elefante Blanco"
+    },
+    "cards": {
+      "title": "Tarjetas mágicas",
+      "body": "Tarjetas animadas para felicitar a quien quieras, con mensajes que se quedan para siempre.",
+      "message": "Que esta Navidad nos encuentre juntos.",
+      "signature": "— Con cariño, Ana",
+      "confetti": "Lanzar confeti",
+      "confettiOff": "El confeti solo aparece con efectos Completos.",
+      "cta": "Crear una tarjeta mágica"
+    },
+    "games": {
+      "title": "Juegos multijugador",
+      "body": "Trivias y retos para jugar todos a la vez desde el teléfono.",
+      "question": "¿En qué país se originó la tradición del árbol de Navidad?",
+      "options": [
+        "Alemania",
+        "México",
+        "Noruega"
+      ],
+      "correct": "¡Correcto! Alemania.",
+      "wrong": "Casi. La respuesta es Alemania.",
+      "cta": "Abrir juegos"
+    },
+    "partyTv": {
+      "title": "Party TV",
+      "body": "Lleva los juegos en vivo, los turnos y los resultados a la pantalla grande.",
+      "now": "En pantalla",
+      "segment": "Cuenta atrás de la fiesta",
+      "cta": "Abrir Party TV"
+    },
+    "givingTree": {
+      "title": "Árbol de Deseos",
+      "body": "Comparte deseos y agradecimientos en el Árbol de Deseos de una celebración.",
+      "hint": "Toca un adorno",
+      "ornament": "Adorno {{n}}",
+      "wishes": [
+        "Bufanda tejida a mano",
+        "Libro de cuentos",
+        "Juego de mesa familiar"
+      ],
+      "cta": "Abrir el Árbol de Deseos"
+    },
+    "albums": {
+      "title": "Álbumes colaborativos",
+      "body": "Anfitriones e invitados con cuentas vinculadas pueden compartir fotos en un álbum privado de la celebración.",
+      "cta": "Abrir Recuerdos"
+    },
+    "jolly": {
+      "title": "Jolly, la mascota",
+      "body": "Jolly es la mascota animada de Elefante Blanco. El asistente conversacional llegará más adelante; estas respuestas de ejemplo no son una conversación con IA.",
+      "sample": "Respuesta de ejemplo, no generada por IA",
+      "questions": [
+        {
+          "q": "Ideas de regalo por menos de 20",
+          "a": "Una vela artesanal, un libro de bolsillo o una taza personalizada."
+        },
+        {
+          "q": "Un juego para romper el hielo",
+          "a": "\"Dos verdades y una mentira\" en versión navideña."
+        }
+      ]
+    }
+  },
+  "pricing": {
+    "eyebrow": "Planes",
+    "title": "Empieza gratis",
+    "freeName": "Gratis",
+    "freeBody": "Disponible ahora: lo esencial para empezar a celebrar.",
+    "features": [
+      "1 celebración próxima a la vez",
+      "4 diseños de invitación gratuitos y RSVP",
+      "Amigo Secreto y Elefante Blanco clásico",
+      "Juegos multijugador básicos",
+      "3 usos de itinerarios Joy AI al mes"
+    ],
+    "premiumName": "JoyGather Premium",
+    "premiumBody": "Celebraciones ilimitadas, todos los diseños de invitación, modalidades adicionales de Elefante Blanco, el selector completo de Party TV y 30 usos de Joy AI al mes.",
+    "startFree": "Empezar gratis",
+    "premiumAvailability": "Premium disponible próximamente. Las compras están pausadas, también en Sandbox. Consulta los planes para ver los precios del proveedor y el estado de tu suscripción.",
+    "viewPlans": "Ver planes"
+  },
+  "faq": {
+    "eyebrow": "Preguntas frecuentes",
+    "title": "Lo que suelen preguntarnos",
+    "items": [
+      {
+        "q": "¿Mis invitados necesitan una cuenta?",
+        "a": "Los invitados pueden confirmar asistencia con su enlace personal y unirse a Elefante Blanco y a los juegos por código sin cuenta. Amigo Secreto requiere una cuenta. Compartir fotos en Recuerdos requiere una cuenta vinculada."
+      },
+      {
+        "q": "¿Funciona en el teléfono y en la computadora?",
+        "a": "Sí. JoyGather está pensado primero para el teléfono y también funciona en computadoras y tabletas. Puedes instalarlo en la pantalla de inicio."
+      },
+      {
+        "q": "¿En qué idiomas está disponible?",
+        "a": "En español e inglés. Puedes cambiar el idioma en cualquier momento desde el menú superior."
+      },
+      {
+        "q": "¿Ya puedo crear una celebración?",
+        "a": "Sí. Selecciona «Crear mi celebración», inicia sesión o crea una cuenta y añade los datos de tu celebración. Después abre el Estudio de Invitaciones para personalizar y compartir las invitaciones."
+      }
+    ]
+  }
+}

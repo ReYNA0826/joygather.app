@@ -1,0 +1,175 @@
+{
+  "brand": "JoyGather",
+  "slogan": "Celebremos juntos. Recordemos para siempre.",
+  "nav": {
+    "login": "Iniciar sesión",
+    "home": "Volver al inicio",
+    "skip": "Saltar al contenido",
+    "main": "Principal"
+  },
+  "language": {
+    "label": "Idioma",
+    "switchTo": "Cambiar idioma a inglés",
+    "es": "Español",
+    "en": "English"
+  },
+  "season": {
+    "label": "Temporada",
+    "choose": "Elegir temporada",
+    "christmas": "Navidad",
+    "valentine": "San Valentín",
+    "birthday": "Cumpleaños",
+    "halloween": "Halloween",
+    "comingSoon": "Próximamente",
+    "active": "Activa"
+  },
+  "effects": {
+    "label": "Efectos y sonido",
+    "title": "Efectos visuales",
+    "full": "Completos",
+    "fullHint": "Nieve, destellos y animaciones",
+    "soft": "Suaves",
+    "softHint": "Sin partículas ni parallax",
+    "minimal": "Mínimos",
+    "minimalHint": "Solo transiciones de opacidad",
+    "sound": "Sonido",
+    "soundHint": "Pequeños destellos sonoros al abrir sorpresas"
+  },
+  "badges": {
+    "demo": "Demostración",
+    "comingSoon": "Próximamente"
+  },
+  "countdown": {
+    "days": "días",
+    "hours": "horas",
+    "minutes": "min",
+    "seconds": "seg",
+    "label": "Faltan {{d}} días, {{h}} horas y {{m}} minutos",
+    "done": "¡Es hoy!"
+  },
+  "envelope": {
+    "open": "Abrir el sobre",
+    "close": "Cerrar el sobre"
+  },
+  "gift": {
+    "open": "Abrir el regalo",
+    "close": "Cerrar el regalo"
+  },
+  "reveal": {
+    "show": "Revelar la tarjeta",
+    "hide": "Ocultar la tarjeta"
+  },
+  "footer": {
+    "legal": "Legal",
+    "privacy": "Privacidad",
+    "terms": "Términos",
+    "rights": "© {{year}} JoyGather"
+  },
+  "placeholder": {
+    "eyebrow": "En preparación",
+    "login": {
+      "title": "Iniciar sesión",
+      "body": "El acceso a cuentas llegará muy pronto. Estamos preparando un inicio de sesión seguro y sencillo."
+    },
+    "signup": {
+      "title": "Crear mi celebración",
+      "body": "Crear celebraciones estará disponible muy pronto. Mientras tanto, explora las demostraciones en la página principal."
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "body": "Estamos redactando nuestra política de privacidad. La publicaremos aquí antes de abrir las cuentas."
+    },
+    "terms": {
+      "title": "Términos del servicio",
+      "body": "Estamos redactando nuestros términos del servicio. Los publicaremos aquí antes de abrir las cuentas."
+    }
+  },
+  "spline": {
+    "gift": {
+      "ariaLabel": "Caja de regalo 3D",
+      "loading": "Cargando el regalo…",
+      "error": "No pudimos cargar el regalo 3D. Mostramos la versión sencilla.",
+      "retry": "Reintentar",
+      "open": "Abrir regalo",
+      "reset": "Envolver otra vez",
+      "state": {
+        "idle": "Regalo listo para abrir",
+        "opening": "Abriendo el regalo",
+        "celebration": "¡Sorpresa!",
+        "open": "Regalo abierto",
+        "resetting": "Envolviendo otra vez"
+      }
+    },
+    "gameCenter": {
+      "ariaLabel": "Centro de juegos 3D",
+      "loading": "Cargando el centro de juegos…",
+      "error": "No pudimos cargar el centro de juegos 3D. Mostramos la versión sencilla.",
+      "retry": "Reintentar",
+      "fallback": "Vista sencilla",
+      "last": "Última animación: {{value}}",
+      "none": "Aún no se ha reproducido nada",
+      "framed": "Mostrando {{name}}",
+      "ready": "Centro de juegos listo"
+    },
+    "jolly": {
+      "ariaLabel": "Jolly el elefante",
+      "loading": "Cargando a Jolly…",
+      "error": "No pudimos cargar a Jolly. Mostramos la versión sencilla.",
+      "retry": "Reintentar",
+      "fallback": "Jolly (vista sencilla)",
+      "playing": "Jolly: {{name}}"
+    }
+  },
+  "share": {
+    "title": "Compartir",
+    "whatsapp": "WhatsApp",
+    "sms": "Mensaje de texto",
+    "email": "Correo",
+    "copy": "Copiar enlace",
+    "copied": "Enlace copiado",
+    "more": "Compartir…",
+    "qrAlt": "Código QR del enlace",
+    "qrError": "No se pudo crear el código QR.",
+    "qrLoading": "Creando código QR",
+    "qrDownload": "Descargar QR (PNG)",
+    "qrNote": "Muéstralo o imprímelo para invitar en persona."
+  },
+  "requests": {
+    "loading": "Cargando…",
+    "retry": "Reintentar",
+    "loadError": "No pudimos cargar la lista. Reintenta para ver los datos.",
+    "updateError": "No se guardó el cambio. Se conserva el valor anterior; puedes reintentar.",
+    "deleteError": "No se confirmó la eliminación. No se ha salido de esta pantalla; puedes reintentar."
+  },
+  "join": {
+    "title": "Unirme a una fiesta",
+    "intro": "Entra al juego con el código de tu anfitrión. No necesitas crear una cuenta.",
+    "codeLabel": "Código del juego",
+    "codePlaceholder": "Ej. ABC234",
+    "submit": "Unirme",
+    "searching": "Buscando…",
+    "retry": "Reintentar",
+    "empty": "Escribe el código de tu anfitrión para continuar.",
+    "invalid": "El código debe tener 6 letras o números. Revisa el código e inténtalo otra vez.",
+    "notFound": "No encontramos un juego con ese código. Revísalo con tu anfitrión y vuelve a intentarlo.",
+    "unavailable": "No pudimos comprobar todos los juegos. Revisa tu conexión y reintenta.",
+    "choose": "Este código corresponde a más de un juego. Elige el que te indicó tu anfitrión.",
+    "help": "Para Amigo Secreto o una invitación de celebración, usa el enlace que te compartió tu anfitrión.",
+    "kinds": {
+      "elephant": "Elefante Blanco",
+      "trivia": "Trivia",
+      "bingo": "Bingo",
+      "wheel": "Ruleta de desafíos",
+      "voting": "Votaciones"
+    },
+    "status": {
+      "lobby": "Esperando jugadores",
+      "playing": "En juego",
+      "question": "En juego",
+      "reveal": "En juego",
+      "final_swap": "Cambio final",
+      "paused": "En pausa",
+      "finished": "Terminada · puedes volver si ya participaste"
+    }
+  }
+}

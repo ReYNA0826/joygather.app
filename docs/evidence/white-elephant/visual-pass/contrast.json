@@ -1,0 +1,50 @@
+[
+  {
+    "foreground": "ivory",
+    "background": "midnight",
+    "contrast": 15.9,
+    "AA": true
+  },
+  {
+    "foreground": "ivory",
+    "background": "forest",
+    "contrast": 8.95,
+    "AA": true
+  },
+  {
+    "foreground": "ivory",
+    "background": "burgundy",
+    "contrast": 8.26,
+    "AA": true
+  },
+  {
+    "foreground": "emerald-deep",
+    "background": "ivory",
+    "contrast": 11.53,
+    "AA": true
+  },
+  {
+    "foreground": "burgundy",
+    "background": "ivory",
+    "contrast": 8.26,
+    "AA": true
+  },
+  {
+    "foreground": "champagne",
+    "background": "burgundy",
+    "contrast": 5.62,
+    "AA": true
+  },
+  {
+    "foreground": "champagne",
+    "background": "midnight",
+    "contrast": 10.82,
+    "AA": true
+  },
+  {
+    "foreground": "forest",
+    "background": "ivory",
+    "contrast": 8.95,
+    "AA": true
+  }
+]

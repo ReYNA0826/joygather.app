@@ -1,0 +1,32 @@
+{
+  "title": "My invitations",
+  "subtitle": "Celebrations you were invited to and saved to your account.",
+  "emptyTitle": "No saved invitations yet",
+  "emptyBody": "When you open your personal invitation link while signed in, tap “Save to my invitations” and it will appear here.",
+  "past": "Past celebrations",
+  "online": "Online",
+  "answer": "Will you attend?",
+  "details": "For plus-ones, dietary notes or a message, use your personal invitation link.",
+  "remove": "Remove from my list",
+  "error": "Your answer couldn't be saved. Please try again.",
+  "status": {
+    "pending": "No reply yet",
+    "yes": "Attending",
+    "no": "Not attending",
+    "maybe": "Maybe"
+  },
+  "choice": {
+    "yes": "Yes",
+    "maybe": "Maybe",
+    "no": "No"
+  },
+  "save": {
+    "signedOut": "Have a JoyGather account? Sign in and reopen this link to save the invitation to your account.",
+    "login": "Sign in",
+    "free": "Save this invitation to your account to see it and reply from “My invitations”.",
+    "button": "Save to my invitations",
+    "saved": "Saved to your account.",
+    "open": "See my invitations",
+    "error": "Couldn't save. The link may have expired."
+  }
+}

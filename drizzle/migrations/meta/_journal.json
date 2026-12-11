@@ -1,0 +1,237 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1796737199657,
+      "tag": "0000_profiles_and_roles",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796740589763,
+      "tag": "0001_celebrations_guests_rsvp",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796741231508,
+      "tag": "0002_slug_default_permission",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796741797493,
+      "tag": "0003_owner_reads_celebration",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796742503252,
+      "tag": "0004_fix_guest_link_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796744068163,
+      "tag": "0005_invitation_studio",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796744995319,
+      "tag": "0006_secret_santa",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1796745808374,
+      "tag": "0007_secret_santa_protect_status",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1796750467993,
+      "tag": "0008_white_elephant",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1796761126281,
+      "tag": "0009_magic_cards",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1796762183342,
+      "tag": "0010_christmas_card_mvp_rules",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1796763531765,
+      "tag": "0011_preserve_card_message_linebreaks",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1796764250782,
+      "tag": "0012_my_invitations",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1796765662931,
+      "tag": "0013_protect_guest_account_link",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1796831153337,
+      "tag": "0014_phase1_minimal_admin",
+      "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "7",
+      "when": 1796835241486,
+      "tag": "0015_memories_and_notifications",
+      "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796835799517,
+      "tag": "0016_memories_author_reads_own_files",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1796838738869,
+      "tag": "0017_trivia_live",
+      "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1796845405530,
+      "tag": "0018_bingo_live",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1796845569789,
+      "tag": "0019_bingo_serialized_moves",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1796846949539,
+      "tag": "0020_phase2_party_games",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1796848489894,
+      "tag": "0021_party_screen_capability_guard",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "7",
+      "when": 1796853548497,
+      "tag": "0022_phase3_shared_traditions",
+      "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "7",
+      "when": 1796856788275,
+      "tag": "0023_billing_verified_entitlements_and_limits",
+      "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1796857289335,
+      "tag": "0024_durable_deleted_photo_cleanup",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "7",
+      "when": 1796861470459,
+      "tag": "0025_account_self_erasure",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1796871696485,
+      "tag": "0026_covers_santa_redraw_elephant_modes_ai_credits",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "7",
+      "when": 1796871724245,
+      "tag": "0027_ai_refund_server_only",
+      "breakpoints": true
+    },
+    {
+      "idx": 28,
+      "version": "7",
+      "when": 1796923032051,
+      "tag": "0028_santa_anonymous_messages",
+      "breakpoints": true
+    },
+    {
+      "idx": 29,
+      "version": "7",
+      "when": 1796923139049,
+      "tag": "0029_billing_environment_and_webhook_events",
+      "breakpoints": true
+    },
+    {
+      "idx": 30,
+      "version": "7",
+      "when": 1796925668827,
+      "tag": "0030_santa_messages_group_lock",
+      "breakpoints": true
+    },
+    {
+      "idx": 31,
+      "version": "7",
+      "when": 1796941319573,
+      "tag": "0031_santa_caller_only_checks",
+      "breakpoints": true
+    },
+    {
+      "idx": 32,
+      "version": "7",
+      "when": 1796942961302,
+      "tag": "0032_tv_screen_capability_guard",
+      "breakpoints": true
+    }
+  ]
+}

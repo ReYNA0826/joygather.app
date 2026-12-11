@@ -1,0 +1,18 @@
+{
+  "title": "Notificaciones",
+  "subtitle": "Respuestas de tus invitados, cambios en tus fiestas y recuerdos nuevos.",
+  "empty": "No tienes notificaciones todavía.",
+  "markAll": "Marcar todo como leído",
+  "unread": "Nuevas",
+  "open": "Abrir",
+  "rsvp_yes": "{{guest}} va a asistir a «{{title}}»",
+  "rsvp_maybe": "{{guest}} quizás asista a «{{title}}»",
+  "rsvp_no": "{{guest}} no podrá asistir a «{{title}}»",
+  "celebration_updated": "Cambió la fecha o el lugar de «{{title}}»",
+  "memory": "{{author}} añadió un recuerdo a «{{title}}»",
+  "someone": "Alguien",
+  "bell": "Notificaciones ({{count}} sin leer)",
+  "santa_drawn": "Ya se hizo el sorteo de Amigo Secreto «{{title}}»: descubre a quién le regalas",
+  "santa_redrawn": "Se repitió el sorteo de «{{title}}»: tienes un nuevo emparejamiento",
+  "santa_updated": "Cambió la fecha o el presupuesto de «{{title}}»"
+}

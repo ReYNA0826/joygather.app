@@ -1,0 +1,170 @@
+{
+  "common": {
+    "comingSoon": "Próximamente"
+  },
+  "nav": {
+    "home": "Inicio",
+    "celebrations": "Celebraciones",
+    "create": "Crear",
+    "games": "Juegos",
+    "profile": "Perfil",
+    "settings": "Ajustes"
+  },
+  "shell": {
+    "create": "Crear algo mágico",
+    "nav": "Navegación de la app",
+    "skip": "Saltar al contenido",
+    "signOut": "Cerrar sesión",
+    "myArea": "Mi espacio"
+  },
+  "auth": {
+    "email": "Correo electrónico",
+    "password": "Contraseña",
+    "passwordNew": "Contraseña (mínimo 8 caracteres)",
+    "passwordConfirm": "Repite la contraseña",
+    "displayName": "Tu nombre",
+    "or": "o",
+    "google": "Continuar con Google",
+    "googleError": "No pudimos iniciar sesión con Google. Inténtalo de nuevo.",
+    "login": {
+      "title": "Iniciar sesión",
+      "subtitle": "Bienvenido de nuevo. Tus celebraciones te esperan.",
+      "submit": "Entrar",
+      "forgot": "¿Olvidaste tu contraseña?",
+      "noAccount": "¿Aún no tienes cuenta?",
+      "toSignup": "Crear cuenta"
+    },
+    "signup": {
+      "title": "Crear tu cuenta",
+      "subtitle": "Empieza a preparar celebraciones inolvidables.",
+      "submit": "Crear cuenta",
+      "haveAccount": "¿Ya tienes cuenta?",
+      "toLogin": "Iniciar sesión",
+      "checkEmail": "¡Casi listo! Te enviamos un enlace de confirmación a {{email}}. Ábrelo para activar tu cuenta y luego inicia sesión."
+    },
+    "reset": {
+      "title": "Restablecer contraseña",
+      "subtitle": "Te enviaremos un enlace para crear una nueva contraseña.",
+      "submit": "Enviar enlace",
+      "sent": "Si existe una cuenta con ese correo, recibirás un enlace en unos minutos.",
+      "back": "Volver a iniciar sesión"
+    },
+    "newPassword": {
+      "title": "Nueva contraseña",
+      "subtitle": "Elige una contraseña nueva para tu cuenta.",
+      "submit": "Guardar contraseña"
+    },
+    "errors": {
+      "emailRequired": "Escribe tu correo electrónico.",
+      "emailInvalid": "Ese correo no parece válido.",
+      "passwordRequired": "Escribe tu contraseña.",
+      "passwordShort": "La contraseña debe tener al menos 8 caracteres.",
+      "passwordLong": "La contraseña es demasiado larga.",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "nameRequired": "Escribe tu nombre.",
+      "nameLong": "El nombre es demasiado largo (máx. 80).",
+      "invalidLogin": "Correo o contraseña incorrectos.",
+      "notConfirmed": "Confirma tu correo antes de entrar. Revisa tu bandeja de entrada.",
+      "weakPassword": "Esa contraseña es demasiado débil o conocida. Elige otra.",
+      "generic": "Algo salió mal. Inténtalo de nuevo."
+    }
+  },
+  "dashboard": {
+    "eyebrow": "Tu espacio",
+    "greeting": "Hola, {{name}}",
+    "greetingAnon": "Hola",
+    "subtitle": "Aquí verás todo lo que estás celebrando.",
+    "next": {
+      "title": "Próxima celebración",
+      "body": "Cuando crees una celebración, aquí aparecerá la cuenta atrás hasta el gran momento.",
+      "cta": "Crear celebración",
+      "open": "Ver celebración"
+    },
+    "parties": {
+      "title": "Mis fiestas",
+      "body": "Aún no organizas ninguna celebración. Las que crees o co-organices aparecerán aquí.",
+      "all": "Ver todas"
+    },
+    "invitations": {
+      "title": "Mis invitaciones",
+      "body": "Las invitaciones que recibas para celebrar con otros aparecerán aquí.",
+      "cta": "Abrir mis invitaciones",
+      "bodyLive": "Las invitaciones que guardes desde tu enlace personal aparecerán aquí."
+    },
+    "cards": {
+      "title": "Mis tarjetas",
+      "body": "Las tarjetas animadas que envíes y recibas se guardarán aquí."
+    },
+    "exchanges": {
+      "title": "Mis intercambios",
+      "body": "Tus Amigos Secretos: a quién le regalas y en qué fecha."
+    },
+    "wishlists": {
+      "title": "Mis listas de deseos",
+      "body": "Tus listas de deseos y las que compartan contigo.",
+      "bodyLive": "Tu lista de deseos vive dentro de cada grupo de Amigo Secreto.",
+      "cta": "Ver mis grupos"
+    },
+    "games": {
+      "title": "Juegos",
+      "body": "Las partidas de trivia y juegos en grupo de tus celebraciones.",
+      "bodyLive": "White Elephant en vivo, Amigo Secreto, Trivia, Bingo y juegos de fiesta ya están disponibles en Juegos.",
+      "cta": "Abrir juegos"
+    },
+    "memories": {
+      "title": "Recuerdos",
+      "body": "Fotos, mensajes y momentos guardados de cada celebración.",
+      "cta": "Abrir recuerdos"
+    },
+    "notifications": {
+      "title": "Notificaciones",
+      "body": "Respuestas de invitados, cambios de fecha o lugar y recuerdos nuevos.",
+      "cta": "Ver notificaciones"
+    }
+  },
+  "pages": {
+    "celebrations": {
+      "title": "Celebraciones",
+      "emptyTitle": "Aún no tienes celebraciones",
+      "body": "Pronto podrás crear celebraciones e invitar a tu gente. Las que organices o a las que te unas aparecerán aquí."
+    },
+    "games": {
+      "title": "Juegos",
+      "emptyTitle": "Aún no hay juegos",
+      "body": "Abre Juegos para crear partidas de Trivia, Bingo, Elefante Blanco, Ruleta o Votaciones."
+    }
+  },
+  "account": {
+    "profileSubtitle": "Tu nombre y preferencias.",
+    "settingsSubtitle": "Idioma, efectos y datos de tu cuenta.",
+    "yourName": "Tu nombre",
+    "save": "Guardar",
+    "saved": "Guardado.",
+    "language": "Idioma",
+    "effects": "Efectos visuales",
+    "data": "Tus datos",
+    "export": "Exportar mis datos",
+    "delete": "Eliminar mi cuenta",
+    "exportBody": "Descarga un archivo con tu perfil, celebraciones, invitados, juegos, tarjetas y aportaciones.",
+    "exporting": "Preparando…",
+    "exportError": "No se pudo preparar la exportación. Inténtalo de nuevo.",
+    "deleteBody": "Se borran para siempre tu cuenta, tus celebraciones, juegos, tarjetas, fotos y aportaciones. Si tienes Premium, cancela antes la suscripción desde Planes: borrar la cuenta no la cancela.",
+    "deleteWord": "Escribe ELIMINAR para confirmar",
+    "deleteWordValue": "ELIMINAR",
+    "deleteConfirm": "Eliminar definitivamente",
+    "deleteError": "No se pudo eliminar la cuenta. No se borró nada de tu sesión; inténtalo de nuevo."
+  },
+  "editorial": {
+    "christmas": "Navidad",
+    "together": "Juntos",
+    "title": "Celebremos juntos.",
+    "subtitle": "Regalos que sorprenden. Juegos que nos reúnen. Momentos que se quedan para siempre.",
+    "first": "Todo empieza con tu gente.",
+    "create": "Invita. Juega. Recuerda.",
+    "traditions": "Pequeñas tradiciones, grandes recuerdos",
+    "explore": "Explorar",
+    "more": "Más para celebrar",
+    "loading": "Cargando tus celebraciones…",
+    "error": "No pudimos cargar tus celebraciones. Vuelve a intentarlo."
+  }
+}

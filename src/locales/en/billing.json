@@ -1,0 +1,53 @@
+{
+  "eyebrow": "JoyGather Premium",
+  "title": "Plans",
+  "intro": "View plans and restore your confirmed subscription status. Live purchases remain disabled.",
+  "loading": "Loading plans…",
+  "notConfigured": "Payments are not configured yet. Coming soon.",
+  "loadError": "We couldn't load the plans right now.",
+  "retry": "Try again",
+  "free": {
+    "name": "Free",
+    "price": "$0",
+    "features": [
+      "1 active celebration at a time",
+      "Interactive invitations and RSVP",
+      "Secret Santa",
+      "Classic White Elephant",
+      "Basic games"
+    ]
+  },
+  "monthly": "Premium monthly",
+  "annual": "Premium yearly",
+  "perMonth": "/ month",
+  "perYear": "/ year",
+  "premiumFeatures": [
+    "Unlimited celebrations",
+    "All invitation designs",
+    "Full Party TV selector"
+  ],
+  "subscribe": "Subscribe",
+  "sandboxNotice": "The provider is configured in test mode (Sandbox). Purchases are paused and no charges will be made.",
+  "sandboxOnly": "Live purchases are disabled. Sandbox is also paused until a separate test environment is available.",
+  "alreadyPremium": "You're Premium",
+  "currentPlan": "Your current plan",
+  "activeTitle": "Premium active",
+  "activeBody": "Your Premium subscription is active.",
+  "activeUntil": "Your Premium subscription is active until {{date}}.",
+  "success": "Done! You now have JoyGather Premium.",
+  "purchaseError": "We could not confirm the payment result. Check your subscription before trying again.",
+  "noPackages": "No plans are available right now.",
+  "fineprint": "Subscriptions renew automatically until you cancel. Prices are shown as configured in the store.",
+  "settingsBody": "See your plan or upgrade to Premium.",
+  "verificationError": "We could not verify your subscription. Retry before purchasing or using Premium.",
+  "premiumRequired": "This option requires Premium. Free allows one upcoming celebration at a time and the four original designs.",
+  "pendingVerification": "Checkout finished, but Premium is not confirmed yet. Refresh your status; do not purchase again.",
+  "refreshStatus": "Refresh my subscription",
+  "manage": "Manage or cancel subscription",
+  "restoring": "Checking your subscription with RevenueCat…",
+  "restorePremium": "RevenueCat confirmed your production Premium subscription.",
+  "restoreFree": "RevenueCat confirmed there is no active production Premium subscription.",
+  "environmentMismatch": "RevenueCat returned a test subscription but did not confirm production Premium. No Premium access was granted and your subscription was not changed.",
+  "managementUnavailable": "If you already have a subscription, use the management link in your original RevenueCat email. We only show a link here when RevenueCat supplies one. Refreshing status does not cancel your subscription.",
+  "checkoutPaused": "Purchases are paused: Sandbox requires a separate, authorized test environment. No charges will be made from this screen."
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Host name readback",
+    "ok": true
+  },
+  {
+    "name": "Free account premium modes disabled",
+    "ok": true
+  },
+  {
+    "name": "Classic remains available",
+    "ok": true
+  },
+  {
+    "name": "QR reentry same seat without name or account",
+    "ok": true
+  },
+  {
+    "name": "Host start persisted",
+    "ok": true
+  },
+  {
+    "name": "Guest sees started game",
+    "ok": true
+  },
+  {
+    "name": "Host pause persisted",
+    "ok": true
+  },
+  {
+    "name": "Host resume persisted",
+    "ok": true
+  }
+]

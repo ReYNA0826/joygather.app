@@ -1,0 +1,294 @@
+[
+  {
+    "name": "magic_dice host equivocado bloqueado",
+    "ok": true
+  },
+  {
+    "name": "magic_dice Premium fixture aplica modo",
+    "ok": true
+  },
+  {
+    "name": "magic_dice inicio",
+    "ok": true
+  },
+  {
+    "name": "magic_dice apertura 1",
+    "ok": true
+  },
+  {
+    "name": "magic_dice apertura 2",
+    "ok": true
+  },
+  {
+    "name": "magic_dice apertura 3",
+    "ok": true
+  },
+  {
+    "name": "magic_dice apertura 4",
+    "ok": true
+  },
+  {
+    "name": "magic_dice cambio final",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 1",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 2",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 3",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 4",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 5",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 6",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 7",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 8",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 9",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 10",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 11",
+    "ok": true
+  },
+  {
+    "name": "magic_dice versión/seq serializada 12",
+    "ok": true
+  },
+  {
+    "name": "magic_dice bloqueo aplicado al regalo actual",
+    "ok": true
+  },
+  {
+    "name": "magic_dice todos los resultados reales observados",
+    "ok": true
+  },
+  {
+    "name": "magic_dice código no acepta otro host",
+    "ok": true
+  },
+  {
+    "name": "magic_dice cierre",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel host equivocado bloqueado",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel Premium fixture aplica modo",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel inicio",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel apertura 1",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel apertura 2",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel apertura 3",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel apertura 4",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel cambio final",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 1",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 2",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel bloqueo aplicado al regalo actual",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 3",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 4",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 5",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 6",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 7",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 8",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 9",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 10",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 11",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel versión/seq serializada 12",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel todos los resultados reales observados",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel código no acepta otro host",
+    "ok": true
+  },
+  {
+    "name": "magic_wheel cierre",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts host equivocado bloqueado",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts Premium fixture aplica modo",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts inicio",
+    "ok": true
+  },
+  {
+    "name": "mystery número de caja decidido por servidor sin puerta",
+    "ok": true
+  },
+  {
+    "name": "mystery abre caja para jugador del turno",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts código no acepta otro host",
+    "ok": true
+  },
+  {
+    "name": "mystery_gifts cierre",
+    "ok": true
+  },
+  {
+    "name": "left_right_story host equivocado bloqueado",
+    "ok": true
+  },
+  {
+    "name": "left_right_story Premium fixture aplica modo",
+    "ok": true
+  },
+  {
+    "name": "left_right_story inicio",
+    "ok": true
+  },
+  {
+    "name": "left_right_story apertura 1",
+    "ok": true
+  },
+  {
+    "name": "left_right_story apertura 2",
+    "ok": true
+  },
+  {
+    "name": "left_right_story apertura 3",
+    "ok": true
+  },
+  {
+    "name": "left_right_story apertura 4",
+    "ok": true
+  },
+  {
+    "name": "left_right_story cambio final",
+    "ok": true
+  },
+  {
+    "name": "story acción izquierda persistida",
+    "ok": true
+  },
+  {
+    "name": "story rota cuatro regalos abiertos",
+    "ok": true
+  },
+  {
+    "name": "story derecha revierte rotación",
+    "ok": true
+  },
+  {
+    "name": "left_right_story código no acepta otro host",
+    "ok": true
+  },
+  {
+    "name": "left_right_story cierre",
+    "ok": true
+  },
+  {
+    "name": "Gratis bloquea magic_dice",
+    "ok": true
+  },
+  {
+    "name": "Gratis bloquea magic_wheel",
+    "ok": true
+  },
+  {
+    "name": "Gratis bloquea mystery_gifts",
+    "ok": true
+  },
+  {
+    "name": "Gratis bloquea left_right_story",
+    "ok": true
+  },
+  {
+    "name": "Gratis conserva clásico",
+    "ok": true
+  }
+]

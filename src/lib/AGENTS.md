@@ -1,0 +1,1 @@
+- Editors use OrderedDraft/useOrderedDraft to serialize saves and publication, preserve local recovery, and block unsafe exits.- isElephantGuestPath suppresses guest login CTAs only, preserving protected /app authorization.

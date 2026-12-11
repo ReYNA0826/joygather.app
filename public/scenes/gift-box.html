@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>JoyGather gift box scene</title>
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100%!important;height:100%!important;outline:none;pointer-events:none}</style>
+</head>
+<body>
+<canvas id="canvas3d"></canvas>
+<script type="module">
+/*
+ * JoyGather Magic Gift Box controller (self-hosted, written by JoyGather).
+ * Same protocol MagicGiftBox already speaks:
+ *   in : { type:'joygather:open' } | { type:'joygather:reset' }                 (parent, same origin only)
+ *   out: { source:'joygather', type:'ready' } | { source:'joygather', type:'state', state } | { type:'error' }
+ * States: idle → opening → celebration → open → resetting → idle. The app decides when to open.
+ */
+import { Application } from "https://cdn.jsdelivr.net/npm/@splinetool/runtime@1.9.98/build/runtime.js";
+
+const SCENE = "https://prod.spline.design/2p8wPMIAT9z7SMPf/scene.splinecode";
+const ORIGIN = location.origin;
+const params = new URLSearchParams(location.search);
+const REDUCED = params.get("rm") === "1";
+const CELEBRATE = params.get("celebration") !== "0" && !REDUCED;
+const BG = { emerald: "#103B30", burgundy: "#8C233C", ivory: "#FFF8ED", transparent: "rgba(0,0,0,0)" }[params.get("bg")] ?? "#103B30";
+const send = (msg) => { if (window.parent !== window) window.parent.postMessage({ source: "joygather", ...msg }, ORIGIN); };
+
+const app = new Application(document.getElementById("canvas3d"));
+const N = (n) => app.findObjectByName(n);
+const poses = new Map();
+const snap = (o) => ({ p: { x:o.position.x, y:o.position.y, z:o.position.z }, r: { x:o.rotation.x, y:o.rotation.y, z:o.rotation.z }, s: { x:o.scale.x, y:o.scale.y, z:o.scale.z }, v: o.visible });
+const put = (o, s) => { Object.assign(o.position, s.p); Object.assign(o.rotation, s.r); Object.assign(o.scale, s.s); o.visible = s.v; };
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+const io = (t) => (t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2);
+const clamp = (v) => Math.max(0, Math.min(1, v));
+function tween(ms, step) {
+  const dur = REDUCED ? Math.min(ms, 150) : ms;
+  return new Promise((res) => { const t0 = performance.now();
+    const tick = (now) => { const t = Math.min(1, (now - t0) / dur); step(REDUCED ? 1 : t); if (t < 1) requestAnimationFrame(tick); else res(); };
+    requestAnimationFrame(tick); });
+}
+const RIG = ["Gift Rig","Lid Pivot","Bow","Ribbon Left Pivot","Ribbon Right Pivot","Ribbon Front Pivot","Ribbon Back Pivot","Interior Glow","Halo Ring","Magic Dust"];
+function off(n, { rx = 0, ry = 0, rz = 0, px = 0, py = 0, pz = 0, s = 1, sy } = {}) {
+  const o = N(n), b = o && poses.get(o); if (!b) return;
+  o.rotation.x = b.r.x + rx; o.rotation.y = b.r.y + ry; o.rotation.z = b.r.z + rz;
+  o.position.x = b.p.x + px; o.position.y = b.p.y + py; o.position.z = b.p.z + pz;
+  o.scale.x = b.s.x * s; o.scale.y = b.s.y * (sy ?? s); o.scale.z = b.s.z * s;
+}
+const vis = (n, v) => { const o = N(n); if (o) o.visible = v; };
+
+let state = "idle";
+const setState = (s) => { state = s; send({ type: "state", state: s }); };
+// Open pose as a function of progress p (0 closed → 1 fully open).
+function pose(p) {
+  const bow = clamp(p / .35), rib = clamp((p - .15) / .5), lid = clamp((p - .3) / .7);
+  off("Bow", { py: 90 * ease(bow), s: Math.max(.001, 1 - ease(bow)) });
+  off("Ribbon Left Pivot", { rz: 1.35 * ease(rib) }); off("Ribbon Right Pivot", { rz: -1.35 * ease(rib) });
+  off("Ribbon Front Pivot", { rx: 1.35 * ease(rib) }); off("Ribbon Back Pivot", { rx: -1.35 * ease(rib) });
+  off("Lid Pivot", { rx: -2.05 * io(lid), py: 30 * Math.sin(lid * Math.PI) });
+}
+async function open() {
+  setState("opening");
+  await tween(500, (t) => off("Gift Rig", { rz: Math.sin(t * Math.PI * 6) * .05 * (1 - t), s: 1 + Math.sin(t * Math.PI) * .04 }));
+  await tween(1300, (t) => pose(t));
+  setState("celebration");
+  // The scene's own particle burst lives on "Celebration Trigger" (mouseDown event); beams stay hidden (they render as opaque grey cones).
+  if (CELEBRATE) { try { app.emitEvent("mouseDown", "Celebration Trigger"); } catch { /* scene without the event */ } }
+  await tween(1800, (t) => {
+    const e = ease(clamp(t / .4));
+    off("Interior Glow", { s: 1 + e * .3 });
+    off("Halo Ring", { s: 1 + Math.sin(t * Math.PI) * .25 });
+    off("Gift Rig", { py: Math.sin(t * Math.PI) * 14 });
+  });
+  setState("open");
+}
+async function reset() {
+  setState("resetting");
+  await tween(800, (t) => pose(1 - t));
+  for (const [o, s] of poses) put(o, s);
+  setState("idle");
+}
+
+let busy = false;
+let ready = false;
+window.addEventListener("message", async (e) => {
+  if (e.source !== window.parent || e.origin !== ORIGIN || !ready || busy) return;
+  const type = e.data && typeof e.data === "object" ? e.data.type : null;
+  if (type === "joygather:open" && state === "idle") { busy = true; try { await open(); } finally { busy = false; } }
+  else if (type === "joygather:reset" && state === "open") { busy = true; try { await reset(); } finally { busy = false; } }
+});
+
+try {
+  await app.load(SCENE);
+  app.setBackgroundColor(BG);
+  for (const n of RIG) { const o = N(n); if (o) poses.set(o, snap(o)); }
+  if (REDUCED) vis("Magic Dust", false);
+  for (const o of poses.keys()) poses.set(o, snap(o));
+  // Frame the box for the 3:4 card: pull the camera in and keep the box centred.
+  const cam = N("JoyGather Camera");
+  if (cam) { const aspect = innerWidth / Math.max(1, innerHeight); const f = aspect < 1 ? .62 / aspect : .62; cam.position.y = 150 + (cam.position.y - 150) * f; cam.position.z *= f; }
+  ready = true;
+  send({ type: "ready" });
+  send({ type: "state", state: "idle" });
+} catch (err) {
+  send({ type: "error", message: "scene failed to load" });
+}
+</script>
+</body>
+</html>

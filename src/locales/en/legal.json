@@ -1,0 +1,158 @@
+{
+  "draft": "Draft pending legal review",
+  "updated": "Last updated: {{date}}",
+  "privacyLink": "Privacy policy",
+  "termsLink": "Terms of service",
+  "lovablePrivacyLink": "Lovable’s privacy policy",
+  "privacy": {
+    "title": "Privacy policy",
+    "description": "Draft privacy policy for JoyGather accounts, celebrations, games and shared content.",
+    "intro": "This draft describes JoyGather’s current web features. [NOMBRE LEGAL DE LA EMPRESA] is responsible for this service. Contact: [EMAIL DE CONTACTO]. It must be reviewed and completed before being treated as a final policy.",
+    "sections": [
+      {
+        "id": "data",
+        "title": "1. Information you provide",
+        "paragraphs": [
+          "We collect account email, display name and preferences such as language and effects. Hosts or guests may enter guest names, email addresses, phone numbers, dietary notes, plus-ones, messages and RSVP responses, together with celebration dates, locations, budgets, tasks and agendas. Dietary notes may reveal sensitive information; provide only what is needed and share other people’s details only with their permission.",
+          "User content includes invitation and magic card text, cover and gift photos, private Memories albums, wishes, time capsule entries, Advent surprises and Secret Santa wishlists. Secret Santa assignment access is limited to the assigned giver. Anonymous Secret Santa messages are reviewed by authorized human moderators before delivery; recipients do not see the sender’s identity, and organizers are not given access to private pairings or messages. Anonymous does not mean untraceable by the service.",
+          "White Elephant and other code-based games can be played without an account. We store player names and game actions. A device seat key stored in your browser lets you return to your player position; protect shared devices and game links."
+        ]
+      },
+      {
+        "id": "purposes",
+        "title": "2. Why we use information",
+        "paragraphs": [
+          "We use information to create and secure accounts, organize celebrations, deliver invitations and RSVPs, save content and game progress, run private gift draws, moderate messages, show in-app notifications, verify subscriptions and respond to requests. Share links, QR codes and public game screens reveal the content intended for their audience; anyone holding a valid link may be able to view that content. Do not forward private links unintentionally."
+        ]
+      },
+      {
+        "id": "providers",
+        "title": "3. Hosting and service providers",
+        "paragraphs": [
+          "Data and private photos are hosted using Supabase through Lovable Cloud. Access is restricted according to the feature and your participation. Photos intended for a recipient or participant may be displayed using temporary access links. Authorized providers process information to operate these services.",
+          "Joy AI sends the celebration description and relevant details, such as duration, event type, guest count and location, through Lovable AI Gateway to an AI model provider to generate an itinerary. Avoid including sensitive or unnecessary personal information. The model currently uses OpenAI; we have not verified a separate provider retention period for these requests.",
+          "RevenueCat and Stripe handle subscription billing and payment details. JoyGather does not store payment card numbers; it uses account identifiers, subscription status and billing event records to verify access. Purchases are currently paused, including Sandbox. If you already have a subscription, use the provider’s management link to manage or cancel it.",
+          "The site loads fonts from Google Fonts and may load 3D scene resources from Spline and its runtime CDN. Your browser connects to those providers and sends the network information needed to fetch resources, including its IP address. Our scene controls do not send guest names or celebration text into the 3D scenes. Sharing via WhatsApp, email, SMS or your device’s share menu sends the content you choose through that service; its own privacy terms apply."
+        ]
+      },
+      {
+        "id": "analytics",
+        "title": "4. Visitor analytics",
+        "paragraphs": [
+          "Lovable’s visitor analytics uses no cookies, stores nothing on your device, does not keep IP addresses and does not identify visitors. It records pages visited, where visitors came from, country, browser, operating system and device type, time on page, page load speed, errors, and clicks on buttons and links. Detailed data is kept for 90 days and daily summaries for a year.",
+          "We record clicks and other actions for every visitor, unless your browser sends a Global Privacy Control signal. We count basic visit statistics for every visitor: pages visited, time on page, page speed and errors. This uses no cookies and doesn’t identify you.",
+          "Lovable collects this data for us. Lovable’s privacy policy explains how it handles it."
+        ]
+      },
+      {
+        "id": "storage",
+        "title": "5. Cookies and browser storage",
+        "paragraphs": [
+          "Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.",
+          "JoyGather also uses browser storage for sign-in sessions, saved language and effects preferences, device seat keys, and local recovery of unfinished invitation and card drafts. Some temporary navigation and animation state is stored for the current tab. Signing out or deleting browser storage does not delete shared content from the service, and clearing seat keys can prevent game re-entry on that device."
+        ]
+      },
+      {
+        "id": "retention",
+        "title": "6. Retention, export and deletion",
+        "paragraphs": [
+          "In Settings, use “Export my data” to download the account data covered by that tool, or “Delete my account” to request permanent account deletion. The export is not an archive of every photo, private assignment or moderated message. Deletion removes account-associated data and attempts to remove associated private files. Deleting a celebration or photo also triggers file cleanup; failed cleanup may need retrying. We do not promise that every stored file or backup disappears immediately.",
+          "We retain content and necessary operational records while needed for the service, security, moderation and applicable legal obligations. A final retention schedule, backup handling and any legally required exceptions must be determined during legal review; no additional fixed period is promised in this draft. Contact [EMAIL DE CONTACTO] for access, correction or deletion requests, including guest information entered by a host. Account deletion does not cancel a RevenueCat subscription; cancel separately through the provider."
+        ]
+      },
+      {
+        "id": "children",
+        "title": "7. Children and privacy rights",
+        "paragraphs": [
+          "JoyGather is not directed to children under 13. Do not create an account for a child under 13 or knowingly submit their personal information without appropriate authority. If you believe such information was provided, contact [EMAIL DE CONTACTO].",
+          "Depending on where you live, you may have rights to access, correct, delete or restrict use of your information. Contact [EMAIL DE CONTACTO]. Identity checks may be needed to protect other users. Applicable rights and cross-border processing details require legal review."
+        ]
+      },
+      {
+        "id": "changes",
+        "title": "8. Changes and contact",
+        "paragraphs": [
+          "We may update this policy as the service changes and show the revised date here. Responsible company: [NOMBRE LEGAL DE LA EMPRESA]. Contact: [EMAIL DE CONTACTO]. Jurisdiction for legal review: [ESTADO/PAÍS]."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "title": "Terms of service",
+    "description": "Draft terms for using JoyGather celebrations, games, content and subscriptions.",
+    "intro": "These draft terms apply to JoyGather’s web service operated by [NOMBRE LEGAL DE LA EMPRESA]. They are pending legal review and completion. Contact: [EMAIL DE CONTACTO].",
+    "sections": [
+      {
+        "id": "service",
+        "title": "1. Service and accounts",
+        "paragraphs": [
+          "JoyGather provides tools for celebrations, invitations, shared content and games. Hosts and Secret Santa participants need an account; invitations and supported games can be accessed through a valid link or code without an account. Keep account credentials and private links secure and provide accurate information. The service is not directed to children under 13."
+        ]
+      },
+      {
+        "id": "use",
+        "title": "2. Acceptable use",
+        "paragraphs": [
+          "Do not use JoyGather for illegal activity, harassment, threats, discriminatory abuse, fraud, spam, sexual exploitation, privacy violations or infringement of others’ rights. Do not upload harmful code, bypass access controls, impersonate others or attempt to view private assignments. We may restrict abusive content or access, subject to applicable law. Secret Santa anonymous messages are reviewed by authorized human moderators before delivery and can be reported; moderation does not guarantee that every harmful message will be detected."
+        ]
+      },
+      {
+        "id": "content",
+        "title": "3. Your content and photos",
+        "paragraphs": [
+          "You keep your rights in the content you submit. You grant the service the permissions needed to host, process and display that content to the audience you select. Only upload photos and other content you have the right to use, with permission from people whose personal information or image you share. Do not assume that a forwarded invitation, card or screen link remains private. You are responsible for the content you submit and for keeping your own copies."
+        ]
+      },
+      {
+        "id": "games",
+        "title": "4. Gift exchanges and games",
+        "paragraphs": [
+          "Secret Santa and White Elephant are games among users. JoyGather does not buy, supply, ship or guarantee gifts, and does not handle money between participants. Users organize their own budgets, gifts and exchanges and resolve disputes between themselves. Draws, exclusions, steals and resets follow the game’s configured rules. Repeating a Secret Santa draw changes assignments and makes messages from the previous draw unavailable. An organizer is not entitled to see everyone’s private pairings."
+        ]
+      },
+      {
+        "id": "subscriptions",
+        "title": "5. Plans and subscriptions",
+        "paragraphs": [
+          "The Free plan currently permits 1 upcoming celebration at a time, 4 free invitation designs and 3 Joy AI uses per month. Premium benefits include unlimited celebrations, all invitation designs, additional White Elephant modes, the full Party TV selector and 30 Joy AI uses per month. Premium access requires server-verified eligibility.",
+          "Prices and currencies, when displayed, come from RevenueCat’s offering, not a fixed price in these terms. Purchases are currently paused, including Sandbox; this page is not an offer to charge you. If purchases are enabled later, RevenueCat Web Billing and Stripe process them under the terms shown at checkout. Subscriptions may renew automatically until canceled. Manage or cancel an existing subscription using the provider’s available management link or original subscription email. Refreshing status or deleting your JoyGather account does not cancel a subscription. Refund rights depend on applicable law and the provider’s policy."
+        ]
+      },
+      {
+        "id": "ai",
+        "title": "6. AI-generated itineraries",
+        "paragraphs": [
+          "Joy AI generates suggestions from information you provide through Lovable AI Gateway and an AI provider. Output may be inaccurate, incomplete or unsuitable. Review activities, timing, dietary needs, accessibility and safety yourself before using a plan. AI output is not professional advice and does not create game rooms or make bookings for you. Monthly usage limits apply; Jolly is currently a mascot, not a conversational assistant."
+        ]
+      },
+      {
+        "id": "availability",
+        "title": "7. Availability and ending use",
+        "paragraphs": [
+          "The service may be interrupted or changed. Some effects depend on your device, network and preferences; an offline page is not a guarantee of offline games. You can export the data covered by Settings and request account deletion. Deleted content may require file cleanup and may be retained where legally required, as explained in the Privacy policy. We may suspend misuse or discontinue features subject to applicable law."
+        ]
+      },
+      {
+        "id": "liability",
+        "title": "8. Responsibility and liability",
+        "paragraphs": [
+          "To the extent permitted by applicable law, the service is provided without a guarantee of uninterrupted operation, accuracy of user or AI content, or completion of gifts and exchanges. We are not responsible for users’ arrangements or disputes. Any exclusion or limitation of liability applies only where lawful and does not remove non-waivable consumer rights. A final enforceable liability clause must be reviewed for the applicable jurisdiction."
+        ]
+      },
+      {
+        "id": "law",
+        "title": "9. Governing law and changes",
+        "paragraphs": [
+          "Governing law and venue: [ESTADO/PAÍS], subject to mandatory consumer protections. We may revise these terms and display a new last-updated date; material changes will be communicated as required by law. These placeholders and the draft status must be resolved during legal review."
+        ]
+      },
+      {
+        "id": "contact",
+        "title": "10. Contact",
+        "paragraphs": [
+          "[NOMBRE LEGAL DE LA EMPRESA] · [EMAIL DE CONTACTO]. Read the Privacy policy for information about personal data, providers, browser storage and deletion."
+        ]
+      }
+    ]
+  }
+}

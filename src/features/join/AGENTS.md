@@ -1,0 +1,1 @@
+- Resolve the four existing public read-only game RPCs together before local typed navigation; partial failures cannot hide collisions, and this page never creates seats or auth sessions.

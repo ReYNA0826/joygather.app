@@ -1,0 +1,29 @@
+{
+  "title": "AI itinerary",
+  "description": "Describe your celebration",
+  "placeholder": "Christmas dinner for 12 people, ages 8–70. We'd like relaxed games, a dinner break and a gift exchange; no alcohol.",
+  "privacy": "Share preferences and needs, not names, phone numbers or private information.",
+  "duration": "Duration (minutes)",
+  "generate": "Generate itinerary",
+  "regenerate": "Generate another proposal",
+  "loading": "Preparing your personalized itinerary…",
+  "review": "AI-generated proposal · Review activities before saving them.",
+  "minutes": "{{count}} min",
+  "materials": "Materials",
+  "add": "Add to agenda",
+  "adding": "Saving…",
+  "added": "Added to agenda",
+  "append": "Activities will start at the celebration's start time, without deleting your current agenda.",
+  "invalid": "Describe your celebration in at least 15 characters and choose between 30 and 480 minutes.",
+  "saveError": "Couldn't save. Your proposal is still here; check your connection and try again.",
+  "errors": {
+    "forbidden": "Only this celebration's hosts can generate its itinerary.",
+    "credits": "Generation is unavailable because the project has no AI credits remaining.",
+    "busy": "The service is busy. Please wait before generating again.",
+    "refused": "Couldn't create a proposal from that description. Edit the details and generate again.",
+    "unavailable": "Couldn't complete the proposal. Your description is preserved; you can try again.",
+    "no_credits": "You've used all your Joy AI credits this month. Premium includes 30 a month."
+  },
+  "credits": "Joy AI credits: {{left}} of {{limit}} left this month · renews {{date}}.",
+  "creditUse": "Each generation uses 1 credit; failures are refunded."
+}

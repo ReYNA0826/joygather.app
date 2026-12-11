@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Trivia lobby TV",
+    "noOverflow": true,
+    "headings": [
+      "TV temporal trivia"
+    ]
+  },
+  {
+    "name": "Bingo lobby TV",
+    "noOverflow": true,
+    "headings": [
+      "TV temporal bingo",
+      "Únete desde tu teléfono",
+      "Figuras que han salido (0/40)"
+    ]
+  },
+  {
+    "name": "Party lobby TV",
+    "noOverflow": true,
+    "headings": [
+      "TV temporal votaciones",
+      "Participantes (0)"
+    ]
+  }
+]

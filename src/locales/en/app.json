@@ -1,0 +1,170 @@
+{
+  "common": {
+    "comingSoon": "Coming soon"
+  },
+  "nav": {
+    "home": "Home",
+    "celebrations": "Celebrations",
+    "create": "Create",
+    "games": "Games",
+    "profile": "Profile",
+    "settings": "Settings"
+  },
+  "shell": {
+    "create": "Create Something Magical",
+    "nav": "App navigation",
+    "skip": "Skip to content",
+    "signOut": "Sign out",
+    "myArea": "My space"
+  },
+  "auth": {
+    "email": "Email",
+    "password": "Password",
+    "passwordNew": "Password (at least 8 characters)",
+    "passwordConfirm": "Repeat password",
+    "displayName": "Your name",
+    "or": "or",
+    "google": "Continue with Google",
+    "googleError": "We couldn't sign you in with Google. Please try again.",
+    "login": {
+      "title": "Sign in",
+      "subtitle": "Welcome back. Your celebrations are waiting.",
+      "submit": "Sign in",
+      "forgot": "Forgot your password?",
+      "noAccount": "Don't have an account yet?",
+      "toSignup": "Create account"
+    },
+    "signup": {
+      "title": "Create your account",
+      "subtitle": "Start planning unforgettable celebrations.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?",
+      "toLogin": "Sign in",
+      "checkEmail": "Almost there! We sent a confirmation link to {{email}}. Open it to activate your account, then sign in."
+    },
+    "reset": {
+      "title": "Reset password",
+      "subtitle": "We'll email you a link to choose a new password.",
+      "submit": "Send link",
+      "sent": "If an account exists for that email, you'll get a link in a few minutes.",
+      "back": "Back to sign in"
+    },
+    "newPassword": {
+      "title": "New password",
+      "subtitle": "Choose a new password for your account.",
+      "submit": "Save password"
+    },
+    "errors": {
+      "emailRequired": "Enter your email.",
+      "emailInvalid": "That email doesn't look valid.",
+      "passwordRequired": "Enter your password.",
+      "passwordShort": "Password must be at least 8 characters.",
+      "passwordLong": "Password is too long.",
+      "passwordMismatch": "Passwords don't match.",
+      "nameRequired": "Enter your name.",
+      "nameLong": "Name is too long (max 80).",
+      "invalidLogin": "Wrong email or password.",
+      "notConfirmed": "Please confirm your email before signing in. Check your inbox.",
+      "weakPassword": "That password is too weak or too common. Choose another.",
+      "generic": "Something went wrong. Please try again."
+    }
+  },
+  "dashboard": {
+    "eyebrow": "Your space",
+    "greeting": "Hi, {{name}}",
+    "greetingAnon": "Hi there",
+    "subtitle": "Everything you're celebrating will show up here.",
+    "next": {
+      "title": "Next celebration",
+      "body": "When you create a celebration, the countdown to the big moment will appear here.",
+      "cta": "Create celebration",
+      "open": "Open celebration"
+    },
+    "parties": {
+      "title": "My parties",
+      "body": "You're not hosting any celebration yet. The ones you create or co-host will appear here.",
+      "all": "See all"
+    },
+    "invitations": {
+      "title": "My invitations",
+      "body": "Invitations you receive to celebrate with others will appear here.",
+      "cta": "Open my invitations",
+      "bodyLive": "Invitations you save from your personal link will appear here."
+    },
+    "cards": {
+      "title": "My cards",
+      "body": "Animated cards you send and receive will be kept here."
+    },
+    "exchanges": {
+      "title": "My exchanges",
+      "body": "Your Secret Santas: who you're giving to and when."
+    },
+    "wishlists": {
+      "title": "My wish lists",
+      "body": "Your wish lists and the ones shared with you.",
+      "bodyLive": "Your wish list lives inside each Secret Santa group.",
+      "cta": "See my groups"
+    },
+    "games": {
+      "title": "Games",
+      "body": "Trivia and group games from your celebrations.",
+      "bodyLive": "White Elephant Live, Secret Santa, Trivia, Bingo and party games are available in Games.",
+      "cta": "Open games"
+    },
+    "memories": {
+      "title": "Memories",
+      "body": "Photos, messages and moments saved from each celebration.",
+      "cta": "Open memories"
+    },
+    "notifications": {
+      "title": "Notifications",
+      "body": "Guest replies, date or place changes and new memories.",
+      "cta": "View notifications"
+    }
+  },
+  "pages": {
+    "celebrations": {
+      "title": "Celebrations",
+      "emptyTitle": "No celebrations yet",
+      "body": "Soon you'll be able to create celebrations and invite your people. The ones you host or join will appear here."
+    },
+    "games": {
+      "title": "Games",
+      "emptyTitle": "No games yet",
+      "body": "Open Games to create Trivia, Bingo, White Elephant, Challenge Wheel or Voting rooms."
+    }
+  },
+  "account": {
+    "profileSubtitle": "Your name and preferences.",
+    "settingsSubtitle": "Language, effects and your account data.",
+    "yourName": "Your name",
+    "save": "Save",
+    "saved": "Saved.",
+    "language": "Language",
+    "effects": "Visual effects",
+    "data": "Your data",
+    "export": "Export my data",
+    "delete": "Delete my account",
+    "exportBody": "Download a file with your profile, celebrations, guests, games, cards and contributions.",
+    "exporting": "Preparing…",
+    "exportError": "The export could not be prepared. Please try again.",
+    "deleteBody": "Your account, celebrations, games, cards, photos and contributions are permanently deleted. If you have Premium, cancel the subscription first from Plans: deleting the account does not cancel it.",
+    "deleteWord": "Type DELETE to confirm",
+    "deleteWordValue": "DELETE",
+    "deleteConfirm": "Delete permanently",
+    "deleteError": "The account could not be deleted. Please try again."
+  },
+  "editorial": {
+    "christmas": "Christmas",
+    "together": "Together",
+    "title": "Celebrate together.",
+    "subtitle": "Gifts that surprise. Games that bring us together. Moments that stay with us forever.",
+    "first": "It starts with your people.",
+    "create": "Invite. Play. Remember.",
+    "traditions": "Little traditions, lasting memories",
+    "explore": "Explore",
+    "more": "More to celebrate",
+    "loading": "Loading your celebrations…",
+    "error": "We couldn’t load your celebrations. Please try again."
+  }
+}

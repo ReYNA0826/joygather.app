@@ -1,0 +1,1 @@
+GRANT EXECUTE ON FUNCTION public.gen_short_slug() TO authenticated, service_role;

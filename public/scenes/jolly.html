@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex" />
+<title>JoyGather Jolly scene</title>
+<style>html,body{margin:0;height:100%;background:transparent;overflow:hidden}canvas{display:block;width:100%!important;height:100%!important;outline:none;pointer-events:none}</style>
+</head>
+<body>
+<canvas id="canvas3d"></canvas>
+<script type="module">
+/*
+ * JoyGather Jolly mascot controller (self-hosted, written by JoyGather).
+ * Loads the exported Spline scene and animates its named pivots.
+ *   in : { channel:'joygather', type:'play', name, id } | { type:'reset', id } | { type:'hello' }   (parent, same origin only)
+ *   out: { channel:'joygather', event:'ready'|'animationStart'|'animationEnd'|'rejected', ... }       (parent, same origin only)
+ * The scene only reacts to events the app already got from the server; it decides nothing.
+ */
+import { Application } from "https://cdn.jsdelivr.net/npm/@splinetool/runtime@1.9.98/build/runtime.js";
+
+const SCENE = "https://prod.spline.design/Nl0Osy5lry8Hyjpa/scene.splinecode";
+const ORIGIN = location.origin;
+const params = new URLSearchParams(location.search);
+const REDUCED = params.get("rm") === "1";
+const VERSION = "1.0";
+const ANIMS = ["wave", "giftOpen", "steal", "sad", "dance", "victory"];
+const TAU = Math.PI * 2;
+const send = (msg) => { if (window.parent !== window) window.parent.postMessage({ channel: "joygather", ...msg }, ORIGIN); };
+
+const app = new Application(document.getElementById("canvas3d"));
+const objs = {};
+const missing = new Set();
+const N = (n) => { if (!(n in objs)) { objs[n] = app.findObjectByName(n) || null; if (!objs[n]) missing.add(n); } return objs[n]; };
+const poses = new Map();
+const snap = (o) => ({ p: { x:o.position.x, y:o.position.y, z:o.position.z }, r: { x:o.rotation.x, y:o.rotation.y, z:o.rotation.z }, s: { x:o.scale.x, y:o.scale.y, z:o.scale.z }, v: o.visible });
+const put = (o, s) => { Object.assign(o.position, s.p); Object.assign(o.rotation, s.r); Object.assign(o.scale, s.s); o.visible = s.v; };
+const base = (n) => poses.get(N(n));
+const lerp = (a, b, t) => a + (b - a) * t;
+const ease = (t) => 1 - Math.pow(1 - t, 3);
+const io = (t) => (t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2);
+const bell = (t, a = .2, b = .8) => (t < a ? io(t / a) : t > b ? io((1 - t) / (1 - b)) : 1); // 0→1, hold, →0
+function tween(ms, step) {
+  const dur = REDUCED ? Math.min(ms, 150) : ms;
+  return new Promise((res) => {
+    const t0 = performance.now();
+    const tick = (now) => { const t = Math.min(1, (now - t0) / dur); step(REDUCED ? 1 : t); if (t < 1) requestAnimationFrame(tick); else res(); };
+    requestAnimationFrame(tick);
+  });
+}
+// Set an offset from the rest pose: rot/pos deltas.
+function off(n, { rx = 0, ry = 0, rz = 0, px = 0, py = 0, pz = 0, s = 1 } = {}) {
+  const o = N(n), b = o && poses.get(o); if (!b) return;
+  o.rotation.x = b.r.x + rx; o.rotation.y = b.r.y + ry; o.rotation.z = b.r.z + rz;
+  o.position.x = b.p.x + px; o.position.y = b.p.y + py; o.position.z = b.p.z + pz;
+  o.scale.x = b.s.x * s; o.scale.y = b.s.y * s; o.scale.z = b.s.z * s;
+}
+const RIG = ["Jolly Elephant","Body Pivot","Head Pivot","Arm R Pivot","Arm L Pivot","Leg R Pivot","Leg L Pivot","Ear R Pivot","Ear L Pivot","Brow R Pivot","Brow L Pivot","Trunk 1 Pivot","Trunk 2 Pivot","Trunk 3 Pivot","Tail Pivot","Scarf Tail A Pivot","Scarf Tail B Pivot","Gift Box","Gift Lid Pivot","Gift Glow"];
+const CONFETTI = Array.from({ length: 16 }, (_, i) => `Confetti ${i}`);
+const restAll = () => { for (const [o, s] of poses) put(o, s); };
+
+// ---- reactions (each ends back at the rest pose) ----
+async function wave() {
+  await tween(2000, (t) => {
+    const k = bell(t, .18, .82), w = Math.sin(t * TAU * 3) * .35 * k;
+    off("Arm R Pivot", { rz: 2.3 * k + w });
+    off("Head Pivot", { rz: -.12 * k, ry: .1 * k });
+    off("Trunk 2 Pivot", { rz: Math.sin(t * TAU * 2) * .25 * k });
+    off("Ear R Pivot", { ry: Math.sin(t * TAU * 3) * .15 * k }); off("Ear L Pivot", { ry: -Math.sin(t * TAU * 3) * .15 * k });
+    off("Tail Pivot", { rz: Math.sin(t * TAU * 4) * .4 * k });
+  });
+}
+async function giftOpen() {
+  const glow = N("Gift Glow");
+  await tween(2200, (t) => {
+    const k = bell(t, .25, .8), hop = Math.abs(Math.sin(t * Math.PI * 2)) * 18 * k;
+    off("Gift Lid Pivot", { rx: -1.9 * k, py: 20 * k });
+    off("Head Pivot", { ry: .35 * k, rx: -.08 * k });
+    off("Arm R Pivot", { rz: 1.4 * k }); off("Arm L Pivot", { rz: -1.4 * k });
+    off("Brow R Pivot", { py: 6 * k }); off("Brow L Pivot", { py: 6 * k });
+    off("Trunk 1 Pivot", { rx: -.5 * k }); off("Trunk 2 Pivot", { rx: -.4 * k });
+    off("Jolly Elephant", { py: hop });
+    if (glow) { glow.visible = k > .3; off("Gift Glow", { s: .6 + k * .6 }); }
+  });
+  if (glow) put(glow, poses.get(glow));
+}
+async function steal() {
+  const dx = 95; // towards the gift (gift sits at +x)
+  await tween(1000, (t) => { const e = io(t);
+    off("Jolly Elephant", { px: dx * e, ry: .5 * e, py: Math.abs(Math.sin(t * Math.PI * 3)) * 10 });
+    off("Leg R Pivot", { rx: Math.sin(t * TAU * 1.5) * .4 }); off("Leg L Pivot", { rx: -Math.sin(t * TAU * 1.5) * .4 });
+    off("Arm R Pivot", { rx: -1.2 * e }); off("Arm L Pivot", { rx: -1.2 * e });
+    off("Brow R Pivot", { rz: -.3 * e }); off("Brow L Pivot", { rz: .3 * e });
+  });
+  await tween(1100, (t) => { const e = io(t);
+    off("Jolly Elephant", { px: dx * (1 - e), ry: .5 * (1 - e) - .3 * Math.sin(e * Math.PI) });
+    off("Gift Box", { px: -dx * e, py: 30 * Math.sin(e * Math.PI) });
+    off("Arm R Pivot", { rx: -1.2 }); off("Arm L Pivot", { rx: -1.2 });
+    off("Trunk 2 Pivot", { rz: .5 * Math.sin(e * Math.PI) }); off("Trunk 3 Pivot", { rz: .5 * Math.sin(e * Math.PI) });
+    off("Brow R Pivot", { rz: -.3 }); off("Brow L Pivot", { rz: .3 });
+    off("Leg R Pivot", { rx: Math.sin(t * TAU * 1.5) * .4 }); off("Leg L Pivot", { rx: -Math.sin(t * TAU * 1.5) * .4 });
+  });
+  const from = RIG.map((n) => N(n) && snap(N(n)));
+  await tween(600, (t) => { const e = io(t); RIG.forEach((n, i) => { const o = N(n), a = from[i], b = o && poses.get(o); if (!b) return;
+    for (const k of ["p","r","s"]) for (const ax of ["x","y","z"]) (k === "p" ? o.position : k === "r" ? o.rotation : o.scale)[ax] = lerp(a[k][ax], b[k][ax], e); }); });
+}
+async function sad() {
+  await tween(2400, (t) => {
+    const k = bell(t, .25, .78), sway = Math.sin(t * TAU) * .05 * k;
+    off("Head Pivot", { rx: .32 * k, rz: sway });
+    off("Ear R Pivot", { rz: -.45 * k, ry: -.2 * k }); off("Ear L Pivot", { rz: .45 * k, ry: .2 * k });
+    off("Brow R Pivot", { rz: .4 * k, py: 3 * k }); off("Brow L Pivot", { rz: -.4 * k, py: 3 * k });
+    off("Trunk 1 Pivot", { rx: .25 * k }); off("Trunk 2 Pivot", { rx: .2 * k, rz: 0 }); off("Trunk 3 Pivot", { rx: .25 * k });
+    off("Arm R Pivot", { rz: -.15 * k }); off("Arm L Pivot", { rz: .15 * k });
+    off("Body Pivot", { py: -6 * k, rx: .08 * k });
+    off("Tail Pivot", { rx: .5 * k });
+  });
+}
+async function dance() {
+  await tween(2600, (t) => {
+    const k = bell(t, .1, .9), b = Math.sin(t * TAU * 4), c = Math.cos(t * TAU * 4);
+    off("Jolly Elephant", { py: Math.abs(b) * 22 * k, ry: Math.sin(t * TAU * 2) * .35 * k });
+    off("Body Pivot", { rz: b * .14 * k });
+    off("Head Pivot", { rz: -b * .16 * k, rx: Math.abs(c) * .06 * k });
+    off("Arm R Pivot", { rz: (1.6 + c * .7) * k }); off("Arm L Pivot", { rz: -(1.6 - c * .7) * k });
+    off("Leg R Pivot", { rx: b * .35 * k }); off("Leg L Pivot", { rx: -b * .35 * k });
+    off("Ear R Pivot", { ry: c * .25 * k }); off("Ear L Pivot", { ry: -c * .25 * k });
+    off("Trunk 2 Pivot", { rz: c * .35 * k }); off("Trunk 3 Pivot", { rz: c * .35 * k });
+    off("Tail Pivot", { rz: b * .6 * k });
+    off("Scarf Tail A Pivot", { rz: b * .2 * k }); off("Scarf Tail B Pivot", { rz: b * .2 * k });
+  });
+}
+async function victory() {
+  const bits = CONFETTI.map(N).filter(Boolean);
+  const vec = bits.map((_, i) => { const a = (i / bits.length) * TAU + Math.random() * .4; const sp = 160 + Math.random() * 120; return { x: Math.cos(a) * sp - 175, z: Math.sin(a) * sp * .5, up: 260 + Math.random() * 160, spin: (Math.random() - .5) * 12 }; });
+  if (!REDUCED) bits.forEach((o) => { o.visible = true; o.scale.x = o.scale.y = o.scale.z = 2.2; });
+  await tween(2600, (t) => {
+    const k = bell(t, .15, .85), jump = Math.abs(Math.sin(t * Math.PI * 3)) * 35 * k;
+    off("Jolly Elephant", { py: jump });
+    off("Arm R Pivot", { rz: 2.7 * k + Math.sin(t * TAU * 3) * .15 * k }); off("Arm L Pivot", { rz: -2.7 * k - Math.sin(t * TAU * 3) * .15 * k });
+    off("Head Pivot", { rx: -.15 * k });
+    off("Trunk 1 Pivot", { rx: -.6 * k }); off("Trunk 2 Pivot", { rx: -.6 * k }); off("Trunk 3 Pivot", { rx: -.5 * k });
+    off("Brow R Pivot", { py: 8 * k }); off("Brow L Pivot", { py: 8 * k });
+    off("Leg R Pivot", { rx: Math.sin(t * Math.PI * 3) * .2 * k }); off("Leg L Pivot", { rx: -Math.sin(t * Math.PI * 3) * .2 * k });
+    if (!REDUCED) bits.forEach((o, i) => { const b = poses.get(o), v = vec[i];
+      o.position.x = b.p.x + v.x * t; o.position.z = b.p.z + v.z * t; o.position.y = b.p.y + v.up * Math.sin(t * Math.PI) * 1.2 + 120 * t - 40;
+      o.rotation.x = v.spin * t; o.rotation.z = v.spin * .7 * t; });
+  });
+  bits.forEach((o) => put(o, poses.get(o)));
+}
+const RUN = { wave, giftOpen, steal, sad, dance, victory };
+
+// ---- protocol ----
+let queue = Promise.resolve();
+let pending = 0;
+let readyMsg = null;
+window.addEventListener("message", (e) => {
+  if (e.source !== window.parent || e.origin !== ORIGIN) return;
+  const d = e.data;
+  if (!d || typeof d !== "object" || d.channel !== "joygather" || typeof d.type !== "string" || d.event) return;
+  const id = typeof d.id === "string" || typeof d.id === "number" ? d.id : null;
+  if (d.type === "hello") { if (readyMsg) send(readyMsg); return; }
+  if (!readyMsg) { send({ event: "rejected", id, reason: "not ready" }); return; }
+  if (d.type === "reset") { queue = queue.then(() => { restAll(); send({ event: "reset", id }); }); return; }
+  if (d.type !== "play" || !ANIMS.includes(d.name)) { send({ event: "rejected", id, reason: "unknown animation" }); return; }
+  if (pending >= 2) { send({ event: "rejected", id, reason: "busy" }); return; } // never pile up reactions
+  pending++;
+  const name = d.name;
+  queue = queue.then(async () => {
+    send({ event: "animationStart", id, name });
+    try { await RUN[name](); } catch { restAll(); }
+    pending--;
+    send({ event: "animationEnd", id, name });
+  });
+});
+
+await app.load(SCENE);
+app.setBackgroundColor("#103B30");
+[...RIG, ...CONFETTI].forEach((n) => { const o = N(n); if (o && !poses.has(o)) poses.set(o, snap(o)); });
+readyMsg = { event: "ready", version: VERSION, animations: ANIMS, missing: [...missing] };
+send(readyMsg);
+</script>
+</body>
+</html>

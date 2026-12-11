@@ -1,0 +1,28 @@
+{
+  "status": 401,
+  "url": "https://id-preview-2--c793f54c-bc8d-440a-aa9d-4ec5baafaee9.lovable.app/we/join?code=ABC123",
+  "title": [],
+  "interpretation": "HTTP 401 before JoyGather UI; tested without Lovable session. No visibility change, publication or bypass.",
+  "publishedVisibilityReadOnly": "public",
+  "publishedCommit": "54532c116945258b8d77279e6711000ffb0db728",
+  "unsignedExternalRequests": [
+    {
+      "path": "/",
+      "status": 401,
+      "contentType": "text/plain; charset=UTF-8",
+      "body": "Unauthorized"
+    },
+    {
+      "path": "/we/join?code=ABC123",
+      "status": 401,
+      "contentType": "text/plain; charset=UTF-8",
+      "body": "Unauthorized"
+    },
+    {
+      "path": "/scenes/jolly.html",
+      "status": 401,
+      "contentType": "text/plain; charset=UTF-8",
+      "body": "Unauthorized"
+    }
+  ]
+}

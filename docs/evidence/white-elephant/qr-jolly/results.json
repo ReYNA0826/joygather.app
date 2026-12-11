@@ -1,0 +1,158 @@
+[
+  {
+    "name": "Anfitrión temporal autenticado",
+    "ok": true
+  },
+  {
+    "name": "QR anfitrión URL exacta pública",
+    "ok": true
+  },
+  {
+    "name": "QR TV URL exacta igual al anfitrión",
+    "ok": true
+  },
+  {
+    "name": "Ready Jolly real sin piezas faltantes",
+    "ok": true
+  },
+  {
+    "name": "wave-queued-ready animationStart/End reales",
+    "ok": true
+  },
+  {
+    "name": "wave-queued-ready cambio visual real",
+    "ok": true
+  },
+  {
+    "name": "QR abre formulario público sin pantalla de registro",
+    "ok": true
+  },
+  {
+    "name": "Invitada entra por UI sin cuenta",
+    "ok": true
+  },
+  {
+    "name": "Sin llamadas a autenticación de JoyGather",
+    "ok": true
+  },
+  {
+    "name": "Sin sesión auth guardada",
+    "ok": true
+  },
+  {
+    "name": "first-player-join animationStart/End reales",
+    "ok": true
+  },
+  {
+    "name": "first-player-join cambio visual real",
+    "ok": true
+  },
+  {
+    "name": "Recarga conserva misma plaza",
+    "ok": true
+  },
+  {
+    "name": "Reingreso por QR sin duplicar jugador",
+    "ok": true
+  },
+  {
+    "name": "QR anfitrión nuevo invitado sin sesión",
+    "ok": true
+  },
+  {
+    "name": "Otros jugadores sin sesión",
+    "ok": true
+  },
+  {
+    "name": "player-join animationStart/End reales",
+    "ok": true
+  },
+  {
+    "name": "player-join cambio visual real",
+    "ok": true
+  },
+  {
+    "name": "Apertura servidor",
+    "ok": true
+  },
+  {
+    "name": "gift-open animationStart/End reales",
+    "ok": true
+  },
+  {
+    "name": "gift-open cambio visual real",
+    "ok": true
+  },
+  {
+    "name": "Robo servidor",
+    "ok": true
+  },
+  {
+    "name": "gift-steal animationStart/End reales",
+    "ok": true
+  },
+  {
+    "name": "gift-steal cambio visual real",
+    "ok": true
+  },
+  {
+    "name": "Apertura tras robo",
+    "ok": true
+  },
+  {
+    "name": "second-open animationStart/End reales",
+    "ok": true
+  },
+  {
+    "name": "second-open cambio visual real",
+    "ok": true
+  },
+  {
+    "name": "Segundo robo bloquea",
+    "ok": true
+  },
+  {
+    "name": "gift-lock animationStart/End reales",
+    "ok": true
+  },
+  {
+    "name": "gift-lock cambio visual real",
+    "ok": true
+  },
+  {
+    "name": "Gift bloqueado real",
+    "ok": true
+  },
+  {
+    "name": "Cierre servidor",
+    "ok": true
+  },
+  {
+    "name": "game-finished animationStart/End reales",
+    "ok": true
+  },
+  {
+    "name": "game-finished cambio visual real",
+    "ok": true
+  },
+  {
+    "name": "Recarga no repite victoria",
+    "ok": true
+  },
+  {
+    "name": "Clave invitada solo lee su partida",
+    "ok": true
+  },
+  {
+    "name": "Invitado no cambia regalo de otra partida",
+    "ok": true
+  },
+  {
+    "name": "minimal sin movimientos",
+    "ok": true
+  },
+  {
+    "name": "reduced sin movimientos",
+    "ok": true
+  }
+]

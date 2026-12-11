@@ -1,0 +1,12 @@
+{
+  "draftId": "drft_01m9ftx742fgrabbqkvhsvbkyw",
+  "branch": "thr_kul8q2lo102m",
+  "main": "54532c116945258b8d77279e6711000ffb0db728",
+  "oldDraftTip": "957d93312b03093e53e76112e6ebba49470a5cda",
+  "drizzleByteExact": true,
+  "oldDraftBackendAccessed": false,
+  "oldDraftRefreshedOrDeleted": false,
+  "publishedAcceptedMerged": false,
+  "noPremiumOrRoleGranted": true,
+  "notes": "Only current draft local backend used. Reference equality proves git refs, not an independent old-data audit; old backend was deliberately not read."
+}

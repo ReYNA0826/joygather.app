@@ -1,0 +1,1 @@
+- SeasonHero and FeatureArt derive editorial surfaces from seasonal tokens and add no 3D runtime; keeps presentation independent of gameplay.

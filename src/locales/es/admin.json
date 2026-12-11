@@ -1,0 +1,43 @@
+{
+  "eyebrow": "Acceso privado",
+  "title": "Administración",
+  "intro": "Una vista general de JoyGather. Solo lectura: no puedes editar ni borrar contenido desde aquí.",
+  "refresh": "Actualizar",
+  "loading": "Cargando administración…",
+  "error": "No se pudo cargar el resumen. Inténtalo de nuevo.",
+  "denied": {
+    "title": "Acceso restringido",
+    "body": "Esta sección está disponible solo para la cuenta administradora.",
+    "back": "Volver a mi espacio"
+  },
+  "totals": {
+    "title": "Totales actuales",
+    "accounts": "Cuentas",
+    "celebrations": "Celebraciones",
+    "guests": "Invitados",
+    "publishedInvitations": "Invitaciones publicadas",
+    "cards": "Tarjetas",
+    "santaGroups": "Grupos de Amigo Secreto",
+    "elephantGames": "Salas de Elefante Blanco"
+  },
+  "accounts": {
+    "title": "Cuentas recientes",
+    "body": "Las 20 cuentas más recientes, sin mostrar correos electrónicos.",
+    "empty": "Todavía no hay cuentas.",
+    "unnamed": "Sin nombre"
+  },
+  "joined": "Se unió el {{date}}",
+  "roles": {
+    "none": "Sin rol especial",
+    "admin": "Administradora",
+    "moderator": "Moderación"
+  },
+  "celebrations": {
+    "title": "Celebraciones recientes",
+    "body": "Las 10 celebraciones creadas más recientemente.",
+    "empty": "Todavía no hay celebraciones.",
+    "owner": "Organiza: {{name}}",
+    "date": "Fecha: {{date}}"
+  },
+  "privacy": "Este resumen no incluye correos, teléfonos, mensajes privados, códigos de acceso ni asignaciones de Amigo Secreto."
+}

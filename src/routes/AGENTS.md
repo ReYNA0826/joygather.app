@@ -1,0 +1,1 @@
+- Trivia/Bingo/Party TV screens scale root font-size in __root.tsx for 1080p legibility; White Elephant screen uses vh units.

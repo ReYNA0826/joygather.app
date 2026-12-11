@@ -1,0 +1,40 @@
+{
+  "games": [
+    {
+      "game": "01f490a5-444d-4406-a483-e71585d8e022",
+      "remaining": 0
+    },
+    {
+      "game": "40b4860d-5cb4-4dbb-b818-0533dd0e69a4",
+      "remaining": 0
+    },
+    {
+      "game": "5afcc54e-6500-433d-93cf-b208d827695d",
+      "remaining": 0
+    },
+    {
+      "game": "07c957ec-adf7-4ab6-9767-d8eca2eeee5c",
+      "remaining": 0
+    },
+    {
+      "game": "9c829ba0-8900-44ed-bbc8-140ce8540ab4",
+      "remaining": 0
+    },
+    {
+      "game": "8f25fe33-7e6b-475c-a3dc-9c32e356695d",
+      "remaining": 0
+    },
+    {
+      "game": "3387a396-4333-4b26-8065-71a768320ca6",
+      "remaining": 0
+    },
+    {
+      "game": "edcbfc88-6421-4129-bd4f-a847f12ad06b",
+      "remaining": 0
+    }
+  ],
+  "temporaryUserRemoved": true,
+  "userId": "6695149b-b1ad-4a89-9e8e-c320218cf319",
+  "onlyCapturedIds": true,
+  "backend": "local draft only"
+}

@@ -1,0 +1,43 @@
+{
+  "eyebrow": "Private access",
+  "title": "Administration",
+  "intro": "An overview of JoyGather. Read-only: you cannot edit or delete content here.",
+  "refresh": "Refresh",
+  "loading": "Loading administration…",
+  "error": "The overview couldn't be loaded. Please try again.",
+  "denied": {
+    "title": "Restricted access",
+    "body": "This section is available only to the administrator account.",
+    "back": "Back to my space"
+  },
+  "totals": {
+    "title": "Current totals",
+    "accounts": "Accounts",
+    "celebrations": "Celebrations",
+    "guests": "Guests",
+    "publishedInvitations": "Published invitations",
+    "cards": "Cards",
+    "santaGroups": "Secret Santa groups",
+    "elephantGames": "White Elephant rooms"
+  },
+  "accounts": {
+    "title": "Recent accounts",
+    "body": "The 20 most recent accounts, without email addresses.",
+    "empty": "There are no accounts yet.",
+    "unnamed": "No name"
+  },
+  "joined": "Joined {{date}}",
+  "roles": {
+    "none": "No special role",
+    "admin": "Administrator",
+    "moderator": "Moderator"
+  },
+  "celebrations": {
+    "title": "Recent celebrations",
+    "body": "The 10 most recently created celebrations.",
+    "empty": "There are no celebrations yet.",
+    "owner": "Hosted by {{name}}",
+    "date": "Date: {{date}}"
+  },
+  "privacy": "This summary contains no emails, phone numbers, private messages, access codes or Secret Santa assignments."
+}

@@ -1,0 +1,238 @@
+/*
+ * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
+ * - Keep every @import in this top block, above @theme and the rest of the file. Install an
+ *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
+ *   build resolves @import from the filesystem. Load those with a <link> in the head() of
+ *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ */
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The design lives in this file: oklch color tokens on the shadcn variables
+ * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
+ * new tokens as needed, font tokens, and custom styles and animations.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --font-heading: var(--font-display-family);
+  --font-sans: var(--font-sans-family);
+  --color-emerald-deep: var(--emerald-deep);
+  --color-forest: var(--forest);
+  --color-burgundy: var(--burgundy);
+  --color-champagne: var(--champagne);
+  --color-ivory: var(--ivory);
+  --color-midnight: var(--midnight);
+  --color-snow: var(--snow);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+}
+
+/*
+ * Brand tokens (HSL). These defaults equal the Christmas theme so the server-rendered
+ * page is styled; ThemeProvider overwrites them from the active theme's data file.
+ */
+:root {
+  color-scheme: dark;
+  --radius: 0.75rem;
+  --emerald-deep: hsl(165 57% 15%);
+  --forest: hsl(161 54% 20%);
+  --burgundy: hsl(346 60% 34%);
+  --champagne: hsl(41 69% 73%);
+  --ivory: hsl(37 100% 96%);
+  --midnight: hsl(222 54% 14%);
+  --snow: hsl(0 0% 100%);
+  --font-display-family: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --background: var(--emerald-deep);
+  --foreground: var(--ivory);
+  --card: var(--forest);
+  --card-foreground: var(--ivory);
+  --popover: var(--forest);
+  --popover-foreground: var(--ivory);
+  --primary: var(--champagne);
+  --primary-foreground: var(--emerald-deep);
+  --secondary: var(--forest);
+  --secondary-foreground: var(--ivory);
+  --muted: var(--forest);
+  --muted-foreground: color-mix(in oklab, var(--ivory) 80%, var(--emerald-deep));
+  --accent: color-mix(in oklab, var(--forest) 80%, var(--ivory));
+  --accent-foreground: var(--ivory);
+  --destructive: hsl(0 72% 68%);
+  --destructive-foreground: var(--emerald-deep);
+  --border: color-mix(in oklab, var(--champagne) 22%, transparent);
+  --input: color-mix(in oklab, var(--champagne) 35%, transparent);
+  --ring: var(--champagne);
+}
+
+/* Night mode surface (Party TV and late-evening scenes). */
+.surface-night {
+  --background: var(--midnight);
+  --card: color-mix(in oklab, var(--midnight) 85%, var(--ivory));
+  background-color: var(--midnight);
+}
+
+/* Subtle warm radial light: the only background treatment allowed. */
+@utility glow-warm {
+  background-image: radial-gradient(
+    70% 45% at 50% 40%,
+    color-mix(in oklab, var(--champagne) 16%, transparent),
+    transparent 72%
+  );
+}
+
+@utility hairline {
+  border-color: color-mix(in oklab, var(--champagne) 30%, transparent);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html[data-effects="minimal"] {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    letter-spacing: 0;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--champagne);
+    outline-offset: 2px;
+  }
+}
+
+/* Seasonal editorial surfaces: every role derives from ThemeProvider's palette. */
+:root {
+  --editorial-paper: var(--ivory);
+  --editorial-ink: var(--emerald-deep);
+  --editorial-shadow: 0 12px 32px color-mix(in oklab, var(--midnight) 24%, transparent);
+  --editorial-shade: linear-gradient(90deg, var(--midnight), color-mix(in oklab, var(--midnight) 87%, transparent) 38%, transparent 85%);
+}
+.app-shell { background: var(--midnight); }
+.app-sidebar { background: var(--emerald-deep); box-shadow: var(--editorial-shadow); }
+.app-sidebar nav { scrollbar-width: thin; }
+.app-sidebar > a { padding-top: 8px; padding-bottom: 8px; }
+#app-main { position: relative; }
+.season-hero { position: relative; overflow: hidden; isolation: isolate; min-height: 340px; background: var(--midnight); border-bottom: 1px solid var(--border); }
+.season-cover { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
+.season-hero::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--editorial-shade); }
+.season-hero-copy { max-width: 590px; padding: 48px 32px; }
+.season-eyebrow { color: var(--champagne); font-size: 12px; font-weight: 600; letter-spacing: 0; margin-bottom: 18px; }
+.season-hero h1 { color: var(--ivory); font-size: 44px; line-height: 1.15; text-wrap: balance; }
+.season-subtitle { color: var(--ivory); font-size: 15px; line-height: 1.8; margin-top: 18px; max-width: 380px; }
+.season-hero-compact { min-height: 280px; }
+.season-hero-compact h1 { font-size: 36px; }
+.next-celebration { --foreground: var(--editorial-ink); --muted-foreground: var(--forest); --primary: var(--burgundy); --primary-foreground: var(--ivory); --ring: var(--burgundy); color: var(--foreground); background: var(--editorial-paper); display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 28px; padding: 28px 32px; border-radius: 8px; }
+.editorial-label { color: var(--burgundy); font-size: 12px; font-weight: 700; }
+.next-art { width: 180px; color: var(--burgundy); }
+.next-celebration [role="timer"] > div { background: var(--emerald-deep); border-color: var(--forest); }
+.next-celebration [role="timer"] .text-muted-foreground { color: var(--ivory); }
+.illustrated-tile { --tile-bg: var(--forest); --tile-ink: var(--ivory); --tile-accent: var(--champagne); display: flex; flex-direction: column; min-width: 0; overflow: hidden; border-radius: 8px; background: var(--tile-bg); color: var(--tile-ink); box-shadow: var(--editorial-shadow); transition: transform 180ms ease; }
+.tile-paper { --tile-bg: var(--ivory); --tile-ink: var(--emerald-deep); --tile-accent: var(--burgundy); }
+.tile-wine { --tile-bg: var(--burgundy); }
+.tile-night { --tile-bg: color-mix(in oklab, var(--midnight) 83%, var(--forest)); border: 1px solid var(--border); }
+.illustrated-tile > .feature-art { height: 150px; width: 100%; margin: 12px auto 0; color: var(--tile-accent); }
+.tile-copy { padding: 8px 22px 24px; display: flex; flex: 1; flex-direction: column; }
+.tile-copy h3 { font-size: 22px; line-height: 1.3; }
+.tile-copy p { margin-top: 10px; font-size: 13px; line-height: 1.7; }
+.tile-cta { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; margin-top: auto; padding-top: 12px; color: var(--tile-accent); font-size: 12px; font-weight: 700; }
+.feature-art { display: block; flex-shrink: 0; }
+.art-paper { fill: color-mix(in oklab, currentColor 10%, transparent); }
+.art-fill { fill: color-mix(in oklab, currentColor 17%, transparent); }
+.art-seal { fill: color-mix(in oklab, currentColor 30%, transparent); }
+.art-spark { opacity: .65; }
+.tile-small > .feature-art { height: 125px; }
+.editorial-links { border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; gap: 8px 28px; padding-top: 12px; }
+.editorial-links a { display: flex; align-items: center; gap: 12px; min-height: 56px; color: var(--ivory); font-size: 13px; }
+.editorial-links .feature-art { width: 56px; height: 48px; color: var(--champagne); }
+.editorial-links svg:not(.feature-art) { width: 18px; height: 18px; }
+.games-welcome { padding: 24px 32px; background: var(--forest); border-left: 3px solid var(--champagne); }
+.games-welcome > .feature-art { float: right; }
+.host-surface { background: color-mix(in oklab, var(--forest) 65%, var(--midnight)); }
+.host-title { padding: 24px; background: var(--burgundy); border-radius: 8px; }
+.host-title .text-muted-foreground { color: var(--ivory); }
+.game-tile { display: grid; grid-template-columns: 110px minmax(0,1fr); align-items: center; min-height: 155px; }
+.game-tile > .feature-art { height: 115px; margin: 0; }
+.game-tile .tile-copy { padding: 20px 18px 20px 0; }
+.game-tile h3 { font-size: 21px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  html[data-effects="full"] .illustrated-tile:hover { transform: translateY(-3px); }
+}
+@media (max-width: 639px) {
+  .season-hero { min-height: 365px; }
+  .season-hero-copy { padding: 28px 22px; }
+  .season-hero h1 { font-size: 34px; }
+  .season-subtitle { max-width: 245px; font-size: 14px; }
+  .season-cover { object-position: 62% center; }
+  .season-hero::after { background: linear-gradient(90deg, var(--midnight), color-mix(in oklab, var(--midnight) 86%, transparent) 40%, color-mix(in oklab, var(--midnight) 70%, transparent)); }
+  .season-hero-compact { min-height: 310px; }
+  .season-hero-compact h1 { font-size: 30px; }
+  .next-celebration { grid-template-columns: minmax(0,1fr); padding: 24px; }
+  .next-art { display: none; }
+  .illustrated-tile:not(.game-tile) { display: grid; grid-template-columns: 100px minmax(0,1fr); }
+  .illustrated-tile:not(.game-tile) > .feature-art { height: 120px; margin: auto; }
+  .illustrated-tile:not(.game-tile) .tile-copy { padding: 22px 18px 22px 0; }
+  .tile-copy h3 { font-size: 21px; }
+  .games-welcome { padding: 22px; }
+  .games-welcome > .feature-art { float: none; }
+}
+@media (prefers-reduced-motion: reduce) { .illustrated-tile { transition: none; } }
+html[data-effects="minimal"] .illustrated-tile, html[data-effects="soft"] .illustrated-tile { transition: none; }

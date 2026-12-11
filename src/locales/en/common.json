@@ -1,0 +1,175 @@
+{
+  "brand": "JoyGather",
+  "slogan": "Celebrate together. Remember forever.",
+  "nav": {
+    "login": "Sign in",
+    "home": "Back to home",
+    "skip": "Skip to content",
+    "main": "Main"
+  },
+  "language": {
+    "label": "Language",
+    "switchTo": "Switch language to Spanish",
+    "es": "Español",
+    "en": "English"
+  },
+  "season": {
+    "label": "Season",
+    "choose": "Choose season",
+    "christmas": "Christmas",
+    "valentine": "Valentine's Day",
+    "birthday": "Birthday",
+    "halloween": "Halloween",
+    "comingSoon": "Coming soon",
+    "active": "Active"
+  },
+  "effects": {
+    "label": "Effects and sound",
+    "title": "Visual effects",
+    "full": "Full",
+    "fullHint": "Snow, sparkles and animations",
+    "soft": "Soft",
+    "softHint": "No particles or parallax",
+    "minimal": "Minimal",
+    "minimalHint": "Opacity transitions only",
+    "sound": "Sound",
+    "soundHint": "Small chimes when surprises open"
+  },
+  "badges": {
+    "demo": "Demo",
+    "comingSoon": "Coming soon"
+  },
+  "countdown": {
+    "days": "days",
+    "hours": "hours",
+    "minutes": "min",
+    "seconds": "sec",
+    "label": "{{d}} days, {{h}} hours and {{m}} minutes to go",
+    "done": "It's today!"
+  },
+  "envelope": {
+    "open": "Open the envelope",
+    "close": "Close the envelope"
+  },
+  "gift": {
+    "open": "Open the gift",
+    "close": "Close the gift"
+  },
+  "reveal": {
+    "show": "Reveal the card",
+    "hide": "Hide the card"
+  },
+  "footer": {
+    "legal": "Legal",
+    "privacy": "Privacy",
+    "terms": "Terms",
+    "rights": "© {{year}} JoyGather"
+  },
+  "placeholder": {
+    "eyebrow": "In the works",
+    "login": {
+      "title": "Sign in",
+      "body": "Accounts are coming very soon. We're preparing a secure, simple sign-in."
+    },
+    "signup": {
+      "title": "Create my celebration",
+      "body": "Creating celebrations will be available very soon. In the meantime, explore the demos on the home page."
+    },
+    "privacy": {
+      "title": "Privacy policy",
+      "body": "We're writing our privacy policy. It will be published here before accounts open."
+    },
+    "terms": {
+      "title": "Terms of service",
+      "body": "We're writing our terms of service. They will be published here before accounts open."
+    }
+  },
+  "spline": {
+    "gift": {
+      "ariaLabel": "3D gift box",
+      "loading": "Loading the gift…",
+      "error": "We couldn't load the 3D gift. Showing the simple version.",
+      "retry": "Retry",
+      "open": "Open gift",
+      "reset": "Wrap again",
+      "state": {
+        "idle": "Gift ready to open",
+        "opening": "Opening the gift",
+        "celebration": "Surprise!",
+        "open": "Gift opened",
+        "resetting": "Wrapping again"
+      }
+    },
+    "gameCenter": {
+      "ariaLabel": "3D game center",
+      "loading": "Loading the game center…",
+      "error": "We couldn't load the 3D game center. Showing the simple version.",
+      "retry": "Retry",
+      "fallback": "Simple view",
+      "last": "Last animation: {{value}}",
+      "none": "Nothing played yet",
+      "framed": "Showing {{name}}",
+      "ready": "Game center ready"
+    },
+    "jolly": {
+      "ariaLabel": "Jolly the elephant",
+      "loading": "Loading Jolly…",
+      "error": "We couldn't load Jolly. Showing the simple version.",
+      "retry": "Retry",
+      "fallback": "Jolly (simple view)",
+      "playing": "Jolly: {{name}}"
+    }
+  },
+  "share": {
+    "title": "Share",
+    "whatsapp": "WhatsApp",
+    "sms": "Text message",
+    "email": "Email",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "more": "Share…",
+    "qrAlt": "QR code of the link",
+    "qrError": "Couldn't create the QR code.",
+    "qrLoading": "Creating QR code",
+    "qrDownload": "Download QR (PNG)",
+    "qrNote": "Show or print it to invite in person."
+  },
+  "requests": {
+    "loading": "Loading…",
+    "retry": "Retry",
+    "loadError": "We could not load the list. Retry to see your data.",
+    "updateError": "The change was not saved. The previous value is kept; you can retry.",
+    "deleteError": "Deletion was not confirmed. You are still on this screen; you can retry."
+  },
+  "join": {
+    "title": "Join a party",
+    "intro": "Enter your host’s game code. You don’t need to create an account.",
+    "codeLabel": "Game code",
+    "codePlaceholder": "E.g. ABC234",
+    "submit": "Join",
+    "searching": "Searching…",
+    "retry": "Retry",
+    "empty": "Enter your host’s code to continue.",
+    "invalid": "The code must contain 6 letters or numbers. Check it and try again.",
+    "notFound": "We couldn’t find a game with that code. Check with your host and try again.",
+    "unavailable": "We couldn’t check every game. Check your connection and retry.",
+    "choose": "This code matches more than one game. Choose the one your host invited you to.",
+    "help": "For Secret Santa or a celebration invitation, use the link your host shared with you.",
+    "kinds": {
+      "elephant": "White Elephant",
+      "trivia": "Trivia",
+      "bingo": "Bingo",
+      "wheel": "Challenge Wheel",
+      "voting": "Voting"
+    },
+    "status": {
+      "lobby": "Waiting for players",
+      "playing": "In progress",
+      "question": "In progress",
+      "reveal": "In progress",
+      "final_swap": "Final swap",
+      "paused": "Paused",
+      "finished": "Finished · returning players can rejoin"
+    }
+  }
+}

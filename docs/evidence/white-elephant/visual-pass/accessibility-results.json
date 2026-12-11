@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Reduced motion no 3D frames",
+    "ok": true
+  },
+  {
+    "name": "Minimal tile no movement",
+    "ok": true
+  },
+  {
+    "name": "Primary create tap target",
+    "ok": true
+  },
+  {
+    "name": "Single main",
+    "ok": true
+  },
+  {
+    "name": "Skip link keyboard accessible",
+    "ok": true
+  },
+  {
+    "name": "Skip link destination",
+    "ok": true
+  }
+]

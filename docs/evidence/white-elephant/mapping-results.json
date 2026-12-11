@@ -1,0 +1,96 @@
+[
+  {
+    "dice": 1,
+    "rotation": [
+      -1.5707963267948966,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  {
+    "dice": 2,
+    "rotation": [
+      0,
+      0,
+      1.5707963267948966
+    ],
+    "matches": true
+  },
+  {
+    "dice": 3,
+    "rotation": [
+      0,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  {
+    "dice": 4,
+    "rotation": [
+      3.141592653589793,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  {
+    "dice": 5,
+    "rotation": [
+      0,
+      0,
+      -1.5707963267948966
+    ],
+    "matches": true
+  },
+  {
+    "dice": 6,
+    "rotation": [
+      1.5707963267948966,
+      0,
+      0
+    ],
+    "matches": true
+  },
+  {
+    "segment": 0,
+    "rotation": 1.178097245096172,
+    "matches": true
+  },
+  {
+    "segment": 1,
+    "rotation": 0.3926990816987246,
+    "matches": true
+  },
+  {
+    "segment": 2,
+    "rotation": 5.890486225480862,
+    "matches": true
+  },
+  {
+    "segment": 3,
+    "rotation": 5.105088062083414,
+    "matches": true
+  },
+  {
+    "segment": 4,
+    "rotation": 4.319689898685965,
+    "matches": true
+  },
+  {
+    "segment": 5,
+    "rotation": 3.5342917352885173,
+    "matches": true
+  },
+  {
+    "segment": 6,
+    "rotation": 2.748893571891069,
+    "matches": true
+  },
+  {
+    "segment": 7,
+    "rotation": 1.9634954084936211,
+    "matches": true
+  }
+]

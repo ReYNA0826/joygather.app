@@ -1,0 +1,97 @@
+{
+  "loading": "Cargando el estudio…",
+  "template": "Plantilla",
+  "templates": {
+    "magic_envelope": {
+      "name": "Sobre mágico",
+      "body": "Sello de cera que se rompe"
+    },
+    "gift_box": {
+      "name": "Caja de regalo navideña",
+      "body": "Un regalo que se abre"
+    },
+    "golden_ticket": {
+      "name": "Boleto dorado",
+      "body": "Entrada exclusiva"
+    },
+    "luxury": {
+      "name": "Navidad de lujo",
+      "body": "Marco doble, muy elegante"
+    },
+    "winter_wreath": {
+      "name": "Corona invernal",
+      "body": "Hojas y estrella en un marco redondo"
+    },
+    "candlelight": {
+      "name": "Luz de las velas",
+      "body": "Tres velas bajo un arco cálido"
+    },
+    "snowflakes": {
+      "name": "Copos de nieve",
+      "body": "Detalles de invierno, claros y serenos"
+    },
+    "starlight": {
+      "name": "Noche de estrellas",
+      "body": "Una estrella central con marco clásico"
+    }
+  },
+  "fields": {
+    "headline": "Título",
+    "headlineHint": "Si lo dejas vacío se usa el nombre de la celebración.",
+    "message": "Mensaje",
+    "closing": "Despedida",
+    "background": "Color de fondo",
+    "accent": "Color de acento",
+    "accentHint": "Solo se ofrecen combinaciones que se leen bien."
+  },
+  "colors": {
+    "emerald": "Esmeralda",
+    "burgundy": "Borgoña",
+    "midnight": "Medianoche",
+    "ivory": "Marfil",
+    "champagne": "Champán",
+    "snow": "Nieve"
+  },
+  "save": {
+    "saving": "Guardando borrador…",
+    "saved": "Borrador guardado",
+    "error": "No se pudo guardar el borrador. Revisa tu conexión."
+  },
+  "publish": {
+    "action": "Publicar invitación",
+    "published": "Publicada",
+    "never": "Aún no está publicada: tus invitados ven la invitación clásica.",
+    "changes": "Hay cambios sin publicar. Tus invitados siguen viendo la versión anterior.",
+    "live": "Publicada el {{date}}. Tus invitados la ven en su enlace personal.",
+    "note": "Los cambios se guardan solos como borrador. Solo lo publicado llega a los invitados."
+  },
+  "preview": {
+    "title": "Vista previa",
+    "device": "Tamaño de la vista previa",
+    "mobile": "Móvil",
+    "desktop": "Escritorio",
+    "sampleGuest": "Nombre del invitado",
+    "note": "Vista previa con los datos reales de la celebración; en cada enlace aparece el nombre de ese invitado."
+  },
+  "card": {
+    "for": "Para {{name}}",
+    "online": "En línea",
+    "dress": "Vestimenta",
+    "admit": "Admite uno",
+    "luxuryEyebrow": "Invitación"
+  },
+  "guest": {
+    "openGift": "Abrir el regalo",
+    "tapGift": "Toca el regalo para abrir",
+    "details": "Ver detalles"
+  },
+  "errors": {
+    "load": "No se pudo cargar el diseño.",
+    "publish": "No se pudo publicar. Inténtalo de nuevo."
+  },
+  "welcome": {
+    "greeting": "Te damos la bienvenida, {{guest}}",
+    "tap": "Toca el regalo para abrir tu invitación",
+    "skip": "Saltar"
+  }
+}

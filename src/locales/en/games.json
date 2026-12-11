@@ -1,0 +1,75 @@
+{
+  "title": "Games",
+  "intro": "Play with your people from their phones. Every game opens on its own link and a big screen can show the board.",
+  "loading": "Loading your games…",
+  "error": "We couldn't load your games. Please try again.",
+  "rooms": {
+    "title": "Your White Elephant rooms",
+    "open": "Open room",
+    "code": "Code",
+    "gifts": "{{count}} gifts"
+  },
+  "groups": {
+    "title": "Secret Santa groups",
+    "open": "Open group",
+    "exchange": "Exchange: {{date}}",
+    "noExchange": "No exchange date set"
+  },
+  "empty": {
+    "title": "No games yet",
+    "body": "Create a White Elephant room or a Secret Santa group and share the link. If someone invited you to play, enter the host's code.",
+    "we": "Create a White Elephant room",
+    "santa": "Create a Secret Santa group"
+  },
+  "join": {
+    "title": "Invited to play?",
+    "body": "No account needed: type the six-character code your host gave you and play from your phone.",
+    "cta": "Enter with a code"
+  },
+  "more": {
+    "title": "More games",
+    "body": "These modes aren't finished yet. They'll be turned on once they're built and tested."
+  },
+  "modes": {
+    "white-elephant": {
+      "name": "White Elephant Live",
+      "body": "Turns, steals and a final swap with a board for the TV."
+    },
+    "secret-santa": {
+      "name": "Secret Santa",
+      "body": "Safe draw, exclusions and wish lists."
+    },
+    "trivia": {
+      "name": "Trivia",
+      "body": "Questions you prepare, with a live scoreboard."
+    },
+    "bingo": {
+      "name": "Bingo",
+      "body": "Picture cards, live draws and verified bingos."
+    },
+    "challenge-wheel": {
+      "name": "Challenge wheel",
+      "body": "A wheel that picks the challenge for each round."
+    },
+    "voting": {
+      "name": "Voting",
+      "body": "Vote live for the best gift, the best photo or the next game."
+    },
+    "leaderboards": {
+      "name": "Leaderboards",
+      "body": "Scores from your games kept per celebration."
+    },
+    "party-tv": {
+      "name": "Party TV",
+      "body": "A big screen with turns, timers and boards."
+    }
+  },
+  "live": {
+    "title": "Live games",
+    "joinTrivia": "Join Trivia",
+    "joinBingo": "Join Bingo"
+  },
+  "catalog": {
+    "open": "Create game"
+  }
+}

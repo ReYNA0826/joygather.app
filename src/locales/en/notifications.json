@@ -1,0 +1,18 @@
+{
+  "title": "Notifications",
+  "subtitle": "Guest replies, changes to your parties and new memories.",
+  "empty": "You have no notifications yet.",
+  "markAll": "Mark all as read",
+  "unread": "New",
+  "open": "Open",
+  "rsvp_yes": "{{guest}} is coming to “{{title}}”",
+  "rsvp_maybe": "{{guest}} might come to “{{title}}”",
+  "rsvp_no": "{{guest}} can't come to “{{title}}”",
+  "celebration_updated": "The date or place of “{{title}}” changed",
+  "memory": "{{author}} added a memory to “{{title}}”",
+  "someone": "Someone",
+  "bell": "Notifications ({{count}} unread)",
+  "santa_drawn": "The Secret Santa draw for “{{title}}” is done: see who you're giving to",
+  "santa_redrawn": "The “{{title}}” draw was redone: you have a new match",
+  "santa_updated": "The date or budget of “{{title}}” changed"
+}

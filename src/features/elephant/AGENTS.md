@@ -1,0 +1,4 @@
+- Variant outcomes only from we_twist (server random, locked, versioned); non-classic modes need Premium in the DB.
+- 3D consumes exact dice/wheel outcomes after a snapshot baseline; match command id/seq, never replay on ready/reload, and never derive mystery doors from gift numbers.
+- Jolly greets once per lobby/tab and reacts only to fresh snapshot changes; JollyScene keeps at most one active and one pending reaction until ready, drops interrupted commands and suppresses reduced motion.
+- Guest lobby is LobbyWelcome: live Jolly only at Full/Soft + flag + no reduced motion, else the still poster rendered from the same scene; never show protocol/error text to guests.
