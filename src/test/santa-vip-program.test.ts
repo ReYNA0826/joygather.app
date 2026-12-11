@@ -34,3 +34,16 @@ describe("Santa VIP program", () => {
     expect(parseScene({ kind: "video", slot: "../x", label: "x", nonce: 1 })).toEqual({ kind: "idle" });
   });
 });
+
+import { slotOf } from "@/features/santa-vip/SantaTvPage";
+
+describe("Santa VIP video files", () => {
+  it("recognizes HeyGen download names and slot names", () => {
+    expect(slotOf("Mensaje de Santa para María de Gaetano_1080p.mp4")).toBe("exc26-01");
+    expect(slotOf("Mensaje de Santa para María de Gaetano_1080p.mp4")).toBe("exc26-01");
+    expect(slotOf("Reconocimiento a la Inspiración para Angélica Cárdenas_1080p.mp4")).toBe("exc26-09");
+    expect(slotOf("Navidad en el Polo Norte con Elio Vázquez Law Team_1080p.mp4")).toBe("welcome");
+    expect(slotOf("El verdadero regalo del equipo de Elio y Reyna_1080p (1).mp4")).toBe("farewell");
+    expect(slotOf("exc26-04.mp4")).toBe("exc26-04");
+  });
+});

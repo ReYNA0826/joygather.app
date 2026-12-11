@@ -14,8 +14,26 @@ import type { Scene } from "./program";
 
 const localVideos = new Map<string, string>();
 
-function slotOf(fileName: string) {
-  return fileName.toLowerCase().replace(/\.(mp4|webm|mov)$/, "");
+// HeyGen downloads keep the video title as the file name ("Mensaje de Santa para María de Gaetano_1080p.mp4"),
+// so a picked file is matched either by its slot name (welcome.mp4) or by a word of its HeyGen title.
+const HEYGEN_TITLES: [RegExp, string][] = [
+  [/polo norte con elio/, "welcome"],
+  [/verdadero regalo/, "farewell"],
+  [/gaetano/, "exc26-01"],
+  [/zavarce/, "exc26-02"],
+  [/leonardo/, "exc26-03"],
+  [/nelisa/, "exc26-04"],
+  [/gianna/, "exc26-05"],
+  [/karina/, "exc26-06"],
+  [/leidys/, "exc26-07"],
+  [/andrea/, "exc26-08"],
+  [/angelica/, "exc26-09"],
+];
+
+export function slotOf(fileName: string) {
+  const base = fileName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\.(mp4|webm|mov)$/, "");
+  if (/^(welcome|farewell|exc26-\d{2})$/.test(base)) return base;
+  return HEYGEN_TITLES.find(([re]) => re.test(base))?.[1] ?? base;
 }
 
 export const DEFAULT_EVENT = {
