@@ -26,13 +26,14 @@ describe.each(["es", "en"] as const)("legal templates (%s)", (language) => {
     await i18n.use(initReactI18next).init({ lng: language, defaultNS: "common", resources: { es: { legal: es, common: esCommon }, en: { legal: en, common: enCommon } }, interpolation: { escapeValue: false } });
     render(<I18nextProvider i18n={i18n}><Component /></I18nextProvider>);
   }
-  it.each(["privacy", "terms"] as const)("%s route renders a full translated draft, date and review banner", async (page) => {
+  it.each(["privacy", "terms"] as const)("%s route renders the full translated final text and date, with no draft banner", async (page) => {
     const route = page === "privacy" ? Privacy : Terms;
     const Component = route.options.component;
     if (!Component) throw new Error("Missing legal route component");
     await mount(Component as ComponentType);
     expect(screen.getByRole("heading", { level: 1, name: copy[page].title })).toBeVisible();
-    expect(screen.getByRole("complementary", { name: copy.draft })).toBeVisible();
+    expect(screen.queryByRole("complementary")).toBeNull();
+    expect(document.body.textContent).not.toMatch(/este borrador|this draft|revisión legal|legal review/i);
     expect(screen.getByText(copy.updated.replace("{{date}}", LEGAL_LAST_UPDATED))).toBeVisible();
     expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(copy[page].sections.length);
     expect(screen.getByText(copy[page].intro)).toBeVisible();

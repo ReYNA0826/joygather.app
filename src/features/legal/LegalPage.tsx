@@ -1,7 +1,7 @@
 import { Link, useHydrated } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import { useLocalizedMeta } from "@/app/language";
-import { LEGAL_DRAFT_REVIEW, LEGAL_LAST_UPDATED } from "./config";
+import { LEGAL_LAST_UPDATED } from "./config";
 
 type LegalSection = { id: string; title: string; paragraphs: string[] };
 
@@ -13,11 +13,6 @@ export function LegalPage({ page }: { page: "privacy" | "terms" }) {
   useLocalizedMeta(`${t(`${page}.title`)} · JoyGather`, t(`${page}.description`));
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-16" aria-labelledby="legal-title">
-      {LEGAL_DRAFT_REVIEW && (
-        <aside className="mb-8 rounded-md border border-border bg-muted px-4 py-3 text-sm font-semibold text-foreground" aria-label={t("draft")}>
-          {t("draft")}
-        </aside>
-      )}
       <header className="border-b border-border pb-8">
         <h1 id="legal-title" className="text-3xl text-foreground sm:text-4xl">{t(`${page}.title`)}</h1>
         <p className="mt-3 text-sm text-muted-foreground">{t("updated", { date: LEGAL_LAST_UPDATED })}</p>

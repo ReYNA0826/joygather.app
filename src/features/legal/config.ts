@@ -1,3 +1,2 @@
-/** Remove the review banner on both pages only after legal approval. */
-export const LEGAL_DRAFT_REVIEW = true;
+/** Approved by the owner (legal director) on 2026-12-11; bump the date with every change to the texts. */
 export const LEGAL_LAST_UPDATED = "2026-12-11";
