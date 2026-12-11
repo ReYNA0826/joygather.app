@@ -57,7 +57,7 @@ export function CreateMagicButton({ className }: { className?: string }) {
   const { t } = useTranslation("app");
   return (
     <div className={className}>
-      <Button asChild size="lg" className="w-full shadow-[0_0_40px_-12px_var(--champagne)]">
+      <Button asChild size="lg" className="btn-gold w-full">
         <Link to="/app/celebrations/new"><Sparkles aria-hidden /> {t("shell.create")}</Link>
       </Button>
     </div>
@@ -65,7 +65,7 @@ export function CreateMagicButton({ className }: { className?: string }) {
 }
 
 const linkCls = "flex items-center gap-3 rounded-lg min-h-11 px-3 py-2.5 text-sm text-ivory/80 transition-colors hover:bg-accent hover:text-ivory";
-const activeCls = "bg-accent text-champagne font-semibold";
+const activeCls = "bg-ruby-deep/80 text-gold-light font-semibold";
 
 export function AppShell() {
   const [ready, setReady] = useState(false);
@@ -159,12 +159,12 @@ function AppShellContent() {
       </div>
 
       {/* Mobile bottom nav */}
-      <nav aria-label={t("shell.nav")} className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
+      <nav aria-label={t("shell.nav")} className="app-bottom-nav fixed inset-x-0 bottom-0 z-40 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md lg:hidden">
         <ul className="grid grid-cols-5">
           {NAV.slice(0, 2).map((item) => <BottomItem key={item.to} item={item} />)}
           <li className="flex justify-center">
             <Link to="/app/celebrations/new" aria-label={t("shell.create")} className="-mt-5 flex flex-col items-center gap-1 text-[11px] text-ivory/80" activeProps={{ className: "text-champagne font-semibold", "aria-current": "page" }}>
-              <span className="flex size-12 items-center justify-center rounded-full border border-champagne/60 bg-champagne text-emerald-deep shadow-lg"><Plus aria-hidden /></span>
+              <span className="flex size-12 items-center justify-center nav-fab rounded-full border text-emerald-deep"><Plus aria-hidden /></span>
               {t("nav.create")}
             </Link>
           </li>

@@ -15,7 +15,8 @@
     "letterEyebrow": "You're invited",
     "letterTitle": "Christmas Eve Dinner",
     "letterBody": "The Rivera family · December 24, 8:00 PM",
-    "letterNote": "Sample invitation"
+    "letterNote": "Sample invitation",
+    "tagline": "Celebrate · Plan · Play"
   },
   "experiences": {
     "eyebrow": "Experiences",
@@ -147,5 +148,16 @@
         "a": "Yes. Select “Create my celebration”, sign in or create an account, and enter your celebration details. Then open the Invitation Studio to customize and share invitations."
       }
     ]
+  },
+  "quick": {
+    "title": "Explore JoyGather",
+    "plan": "Plan a celebration",
+    "planSub": "Invitations and RSVP",
+    "santa": "Secret Santa",
+    "santaSub": "A fair, secret draw",
+    "games": "Party games",
+    "gamesSub": "Trivia, bingo, wheel",
+    "tv": "Party TV",
+    "tvSub": "The party on the big screen"
   }
 }

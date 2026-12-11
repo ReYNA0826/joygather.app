@@ -15,7 +15,8 @@
     "letterEyebrow": "Estás invitado",
     "letterTitle": "Cena de Nochebuena",
     "letterBody": "Familia Rivera · 24 de diciembre, 20:00",
-    "letterNote": "Invitación de ejemplo"
+    "letterNote": "Invitación de ejemplo",
+    "tagline": "Celebra · Organiza · Juega"
   },
   "experiences": {
     "eyebrow": "Experiencias",
@@ -147,5 +148,16 @@
         "a": "Sí. Selecciona «Crear mi celebración», inicia sesión o crea una cuenta y añade los datos de tu celebración. Después abre el Estudio de Invitaciones para personalizar y compartir las invitaciones."
       }
     ]
+  },
+  "quick": {
+    "title": "Explora JoyGather",
+    "plan": "Organizar celebración",
+    "planSub": "Invitaciones y RSVP",
+    "santa": "Amigo Secreto",
+    "santaSub": "Sorteo justo y secreto",
+    "games": "Juegos de fiesta",
+    "gamesSub": "Trivia, bingo, ruleta",
+    "tv": "Party TV",
+    "tvSub": "La fiesta en pantalla grande"
   }
 }

@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowRight, Bell, Plus } from "lucide-react";
+import { ArrowRight, Bell, CalendarPlus, Crown, Dice5, Gift, Mail, PartyPopper, Plus, Tv } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Countdown } from "@/design-system/components/Countdown";
 import { SeasonHero } from "@/design-system/components/SeasonHero";
@@ -34,7 +34,7 @@ export function DashboardPage() {
   const next = all.find(c => new Date(c.starts_at).getTime() > Date.now()) ?? null;
   return <div className="space-y-9">
     <SeasonHero title={t("editorial.title")} subtitle={t("editorial.subtitle")}>
-      <Button asChild size="lg" className="min-h-11"><Link to="/app/celebrations/new"><Plus aria-hidden />{t("dashboard.next.cta")}</Link></Button>
+      <Button asChild size="lg" className="btn-ruby min-h-11"><Link to="/app/celebrations/new"><Plus aria-hidden />{t("dashboard.next.cta")}</Link></Button>
     </SeasonHero>
     <div className="flex flex-wrap items-baseline justify-between gap-2">
       <h2 className="text-2xl text-ivory">{name ? t("dashboard.greeting", { name }) : t("dashboard.greetingAnon")}</h2>
@@ -45,9 +45,21 @@ export function DashboardPage() {
         <p className="editorial-label">{t("dashboard.next.title")}</p>
         <h2 id="next-title" className="mt-2 break-words text-2xl">{next?.title ?? t("editorial.first")}</h2>
         <p className="mt-2 text-sm text-muted-foreground">{next ? formatInZone(next.starts_at, next.timezone, i18n.language) : t("dashboard.next.body")}</p>
-        <Button asChild className="mt-5 min-h-11">{next ? <Link to="/app/celebrations/$id" params={{ id: next.id }}>{t("dashboard.next.open")}<ArrowRight aria-hidden /></Link> : <Link to="/app/celebrations/new">{t("dashboard.next.cta")}<ArrowRight aria-hidden /></Link>}</Button>
+        <Button asChild className="btn-ruby mt-5 min-h-11 rounded-full px-5">{next ? <Link to="/app/celebrations/$id" params={{ id: next.id }}>{t("dashboard.next.open")}<ArrowRight aria-hidden /></Link> : <Link to="/app/celebrations/new">{t("dashboard.next.cta")}<ArrowRight aria-hidden /></Link>}</Button>
       </div>
       {next ? <Countdown target={new Date(next.starts_at)} /> : <FeatureArt kind="invitation" className="next-art" />}
+    </section>
+    <section aria-labelledby="explore-h">
+      <h2 id="explore-h" className="mb-4 flex items-center gap-2 text-2xl text-ivory"><span aria-hidden className="text-gold">✦</span>{t("dashboard.explore.title")}</h2>
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <Link to="/app/celebrations/new" className="quick-tile"><CalendarPlus aria-hidden /><strong>{t("dashboard.explore.plan")}</strong></Link>
+        <Link to="/app/secret-santa" className="quick-tile quick-ruby"><Gift aria-hidden /><strong>{t("dashboard.explore.santa")}</strong></Link>
+        <Link to="/app/games" className="quick-tile quick-ivory"><Dice5 aria-hidden /><strong>{t("dashboard.explore.games")}</strong></Link>
+        <Link to="/app/cards" className="quick-tile"><Mail aria-hidden /><strong>{t("dashboard.explore.cards")}</strong></Link>
+        <Link to="/app/white-elephant" className="quick-tile quick-night"><PartyPopper aria-hidden /><strong>{t("dashboard.explore.elephant")}</strong></Link>
+        <Link to="/app/party-tv" className="quick-tile quick-gold"><Tv aria-hidden /><strong>{t("dashboard.explore.tv")}</strong></Link>
+      </div>
+      <Link to="/app/plans" className="plus-banner mt-4"><Crown className="size-7 shrink-0 text-gold-light" aria-hidden /><span className="min-w-0"><strong className="block font-heading text-lg">{t("dashboard.plus.title")}</strong><span className="block text-sm text-ivory/85">{t("dashboard.plus.body")}</span></span><span className="plus-go"><ArrowRight className="size-5" aria-hidden /></span></Link>
     </section>
     <section aria-labelledby="create-h">
       <h2 id="create-h" className="mb-4 text-2xl text-ivory">{t("editorial.create")}</h2>

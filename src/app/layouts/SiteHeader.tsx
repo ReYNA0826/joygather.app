@@ -5,14 +5,14 @@ import { useAccount } from "@/features/auth/session";
 import { EffectsSettings, LanguageSelector, SeasonSelector } from "./HeaderControls";
 
 export function Wordmark() {
-  return <span className="font-heading text-2xl font-semibold tracking-tight text-ivory">Joy<span className="text-champagne">Gather</span></span>;
+  return <span className="font-heading text-2xl font-semibold tracking-tight text-ivory">Joy<span className="text-gold-shine">Gather</span><span aria-hidden className="ml-1 align-top text-sm text-ruby">✦</span></span>;
 }
 
 export function SiteHeader({ guest = false }: { guest?: boolean }) {
   const { t } = useTranslation();
   const { user } = useAccount();
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-gold/30 bg-background/85 backdrop-blur-md">
       <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-md focus:bg-champagne focus:px-3 focus:py-2 focus:text-emerald-deep">
         {t("nav.skip")}
       </a>

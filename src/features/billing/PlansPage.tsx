@@ -40,6 +40,8 @@ export function PlansPage() {
     try {
       const { getPurchases } = await import("./revenuecat");
       const p = await getPurchases(apiKey, user.id);
+      // Registers this account with RevenueCat so the server check can find it (a never-seen customer answers 404).
+      await p.getCustomerInfo().catch(() => undefined);
       const [offerings, info] = await Promise.all([p.getOfferings(), verify({ data: { force: true } })]);
       setVerified(info.verified);
       if (!info.verified) setNotice("reason" in info && info.reason === "environmentMismatch" ? "environmentMismatch" : "verificationError");
@@ -71,6 +73,8 @@ export function PlansPage() {
     try {
       const { getPurchases } = await import("./revenuecat");
       const p = await getPurchases(apiKey, user.id);
+      // Registers this account with RevenueCat so the server check can find it (a never-seen customer answers 404).
+      await p.getCustomerInfo().catch(() => undefined);
       if (!p.isSandbox()) { setNotice("sandboxOnly"); return; }
       await p.purchase({ rcPackage: pkg, selectedLocale: i18n.language.startsWith("en") ? "en" : "es", ...(user.email ? { customerEmail: user.email } : {}) });
       const result = await verify({ data: { force: true } });

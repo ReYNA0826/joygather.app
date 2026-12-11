@@ -120,6 +120,19 @@
       "title": "Notifications",
       "body": "Guest replies, date or place changes and new memories.",
       "cta": "View notifications"
+    },
+    "explore": {
+      "title": "Explore JoyGather",
+      "plan": "Plan a celebration",
+      "santa": "Secret Santa",
+      "games": "Games",
+      "cards": "Invitations and cards",
+      "elephant": "White Elephant",
+      "tv": "Party TV"
+    },
+    "plus": {
+      "title": "Unlock JoyGather Premium",
+      "body": "Full Party TV, magic modes and every design."
     }
   },
   "pages": {

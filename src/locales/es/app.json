@@ -120,6 +120,19 @@
       "title": "Notificaciones",
       "body": "Respuestas de invitados, cambios de fecha o lugar y recuerdos nuevos.",
       "cta": "Ver notificaciones"
+    },
+    "explore": {
+      "title": "Explora JoyGather",
+      "plan": "Organizar celebración",
+      "santa": "Amigo Secreto",
+      "games": "Juegos",
+      "cards": "Invitaciones y tarjetas",
+      "elephant": "Elefante Blanco",
+      "tv": "Party TV"
+    },
+    "plus": {
+      "title": "Desbloquea JoyGather Premium",
+      "body": "Party TV completo, modos mágicos y todos los diseños."
     }
   },
   "pages": {

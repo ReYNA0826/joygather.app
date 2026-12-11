@@ -46,6 +46,10 @@
   --color-ivory: var(--ivory);
   --color-midnight: var(--midnight);
   --color-snow: var(--snow);
+  --color-ruby: var(--ruby);
+  --color-ruby-deep: var(--ruby-deep);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -82,6 +86,16 @@
   --ivory: hsl(37 100% 96%);
   --midnight: hsl(222 54% 14%);
   --snow: hsl(0 0% 100%);
+  /* Festive accents shared by every season: bright red and rich gold. */
+  --ruby: hsl(354 72% 46%);
+  --ruby-deep: hsl(350 70% 32%);
+  --gold: hsl(43 84% 58%);
+  --gold-light: hsl(46 96% 78%);
+  --gold-deep: hsl(35 76% 40%);
+  --pine: hsl(150 46% 22%);
+  --pine-light: hsl(140 38% 42%);
+  --gold-gradient: linear-gradient(180deg, var(--gold-light) 0%, var(--gold) 48%, var(--gold-deep) 100%);
+  --ruby-gradient: linear-gradient(180deg, hsl(356 78% 56%) 0%, var(--ruby) 50%, var(--ruby-deep) 100%);
   --font-display-family: "Playfair Display", Georgia, "Times New Roman", serif;
   --font-sans-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -236,3 +250,72 @@
 }
 @media (prefers-reduced-motion: reduce) { .illustrated-tile { transition: none; } }
 html[data-effects="minimal"] .illustrated-tile, html[data-effects="soft"] .illustrated-tile { transition: none; }
+
+/* ───────── Festive layer: lights, gold, red. Decorative only; motion needs the Full effects level. ───────── */
+.text-gold-shine { background: linear-gradient(180deg, var(--gold-light) 10%, var(--gold) 52%, var(--gold-deep) 96%); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; filter: drop-shadow(0 2px 10px color-mix(in oklab, var(--gold) 28%, transparent)); }
+.btn-gold, .btn-ruby { position: relative; overflow: hidden; border: 1px solid transparent; font-weight: 600; transition: filter 160ms ease, transform 160ms ease; }
+.btn-gold { background: var(--gold-gradient); color: hsl(160 60% 10%); border-color: color-mix(in oklab, var(--gold-light) 70%, transparent); box-shadow: 0 10px 28px -10px color-mix(in oklab, var(--gold) 75%, transparent), inset 0 1px 0 color-mix(in oklab, white 55%, transparent); }
+.btn-ruby { background: var(--ruby-gradient); color: var(--ivory); border-color: color-mix(in oklab, var(--gold) 45%, transparent); box-shadow: 0 10px 28px -12px color-mix(in oklab, var(--ruby) 85%, transparent), inset 0 1px 0 color-mix(in oklab, white 28%, transparent); }
+.btn-gold:hover, .btn-ruby:hover { filter: brightness(1.07); background-color: transparent; }
+.btn-gold:hover { color: hsl(160 60% 10%); }
+.btn-ruby:hover { color: var(--ivory); }
+.festive-bg { position: relative; isolation: isolate; background:
+  radial-gradient(38% 30% at 12% 8%, color-mix(in oklab, var(--ruby) 30%, transparent), transparent 70%),
+  radial-gradient(34% 28% at 90% 14%, color-mix(in oklab, var(--gold) 20%, transparent), transparent 72%),
+  radial-gradient(60% 45% at 50% 46%, color-mix(in oklab, var(--champagne) 15%, transparent), transparent 74%),
+  radial-gradient(42% 36% at 84% 92%, color-mix(in oklab, var(--ruby-deep) 38%, transparent), transparent 72%),
+  var(--emerald-deep); }
+.festive-garland { position: absolute; inset: 0 0 auto 0; height: 132px; pointer-events: none; z-index: 1; }
+.festive-sprig { position: absolute; top: 0; width: min(270px, 46vw); height: auto; filter: drop-shadow(0 6px 10px rgb(0 0 0 / .35)); }
+.festive-lights, .festive-lights-glow { position: absolute; inset: 0 0 auto 0; height: 64px; background-repeat: repeat-x; background-position: center top; background-size: 420px 64px; }
+.festive-lights { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='64' viewBox='0 0 420 64'%3E%3Cpath d='M0 4Q70 44 140 4Q210 44 280 4Q350 44 420 4' fill='none' stroke='%23c9a24a' stroke-opacity='.75' stroke-width='1.6'/%3E%3Cg%3E%3Crect x='66.5' y='22' width='7' height='6' rx='1.5' fill='%23b8923f'/%3E%3Cellipse cx='70' cy='36' rx='7' ry='9.5' fill='%23e23b4e'/%3E%3Cellipse cx='67.5' cy='32.5' rx='2' ry='3' fill='%23fff' fill-opacity='.55'/%3E%3Crect x='206.5' y='22' width='7' height='6' rx='1.5' fill='%23b8923f'/%3E%3Cellipse cx='210' cy='36' rx='7' ry='9.5' fill='%23f6c655'/%3E%3Cellipse cx='207.5' cy='32.5' rx='2' ry='3' fill='%23fff' fill-opacity='.6'/%3E%3Crect x='346.5' y='22' width='7' height='6' rx='1.5' fill='%23b8923f'/%3E%3Cellipse cx='350' cy='36' rx='7' ry='9.5' fill='%23fff4dc'/%3E%3Cellipse cx='347.5' cy='32.5' rx='2' ry='3' fill='%23fff' fill-opacity='.7'/%3E%3C/g%3E%3C/svg%3E"); }
+.festive-lights-glow { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='64' viewBox='0 0 420 64'%3E%3Cdefs%3E%3CradialGradient id='r'%3E%3Cstop offset='0' stop-color='%23ff5a6e' stop-opacity='.75'/%3E%3Cstop offset='1' stop-color='%23ff5a6e' stop-opacity='0'/%3E%3C/radialGradient%3E%3CradialGradient id='w'%3E%3Cstop offset='0' stop-color='%23fff1c9' stop-opacity='.8'/%3E%3Cstop offset='1' stop-color='%23fff1c9' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='70' cy='36' r='26' fill='url(%23r)'/%3E%3Ccircle cx='350' cy='36' r='26' fill='url(%23w)'/%3E%3C/svg%3E"); opacity: .7; }
+.festive-lights-glow-b { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='64' viewBox='0 0 420 64'%3E%3Cdefs%3E%3CradialGradient id='g'%3E%3Cstop offset='0' stop-color='%23ffd76a' stop-opacity='.85'/%3E%3Cstop offset='1' stop-color='%23ffd76a' stop-opacity='0'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='210' cy='36' r='28' fill='url(%23g)'/%3E%3C/svg%3E"); }
+.festive-spark { position: absolute; opacity: .55; }
+.gold-divider { display: flex; align-items: center; justify-content: center; gap: 10px; }
+.gold-divider span { height: 1px; width: 64px; background: linear-gradient(90deg, transparent, var(--gold)); }
+.gold-divider span:last-child { transform: scaleX(-1); }
+@keyframes festive-twinkle { 0%, 100% { opacity: .85; } 50% { opacity: .25; } }
+@keyframes festive-spark { 0%, 100% { opacity: .15; transform: scale(.7) rotate(0deg); } 50% { opacity: .9; transform: scale(1.1) rotate(20deg); } }
+@keyframes festive-sheen { 0% { transform: translateX(-140%) skewX(-20deg); } 60%, 100% { transform: translateX(260%) skewX(-20deg); } }
+@media (prefers-reduced-motion: no-preference) {
+  html[data-effects="full"] .festive-lights-glow { animation: festive-twinkle 2.6s ease-in-out infinite; }
+  html[data-effects="full"] .festive-lights-glow-b { animation-delay: 1.3s; }
+  html[data-effects="full"] .festive-spark, html[data-effects="soft"] .festive-spark { animation: festive-spark 3.4s ease-in-out infinite; }
+  html[data-effects="full"] .btn-gold::after { content: ""; position: absolute; inset: 0; width: 40%; background: linear-gradient(90deg, transparent, rgb(255 255 255 / .55), transparent); animation: festive-sheen 3.6s ease-in-out infinite; }
+  html[data-effects="full"] .quick-tile:hover, html[data-effects="full"] .exp-card:hover { transform: translateY(-3px); }
+}
+/* Colourful shortcut tiles (landing and home). */
+.quick-tile { --qt-bg: linear-gradient(160deg, hsl(161 50% 26%), var(--forest)); --qt-ink: var(--ivory); --qt-accent: var(--gold-light); position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 132px; padding: 16px 12px; border-radius: 18px; text-align: center; color: var(--qt-ink); background: var(--qt-bg); border: 1px solid color-mix(in oklab, var(--gold) 38%, transparent); box-shadow: 0 14px 30px -18px rgb(0 0 0 / .7), inset 0 1px 0 rgb(255 255 255 / .12); transition: transform 180ms ease, filter 180ms ease; }
+.quick-tile:hover { filter: brightness(1.06); }
+.quick-tile svg { width: 34px; height: 34px; color: var(--qt-accent); }
+.quick-tile strong { font-family: var(--font-heading); font-size: 16px; line-height: 1.25; font-weight: 600; }
+.quick-tile small { font-size: 12px; opacity: .85; line-height: 1.35; }
+.quick-ruby { --qt-bg: var(--ruby-gradient); --qt-accent: var(--ivory); }
+.quick-ivory { --qt-bg: linear-gradient(160deg, var(--ivory), hsl(38 70% 86%)); --qt-ink: var(--emerald-deep); --qt-accent: var(--ruby); }
+.quick-gold { --qt-bg: var(--gold-gradient); --qt-ink: hsl(160 60% 10%); --qt-accent: var(--ruby-deep); }
+.quick-night { --qt-bg: linear-gradient(160deg, hsl(222 50% 24%), var(--midnight)); }
+/* Landing experience cards: each one gets its own tint and a gold edge. */
+.exp-card { position: relative; overflow: hidden; border: 1px solid color-mix(in oklab, var(--gold) 34%, transparent); background: linear-gradient(150deg, color-mix(in oklab, var(--exp-tint, var(--forest)) 82%, transparent), color-mix(in oklab, var(--emerald-deep) 88%, black)); box-shadow: 0 24px 50px -30px rgb(0 0 0 / .8); transition: transform 200ms ease; }
+.exp-card::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: linear-gradient(90deg, var(--ruby), var(--gold), var(--ruby)); }
+.exp-card:nth-of-type(3n+1) { --exp-tint: var(--ruby-deep); }
+.exp-card:nth-of-type(3n+2) { --exp-tint: var(--forest); }
+.exp-card:nth-of-type(3n) { --exp-tint: hsl(222 48% 22%); }
+.exp-number { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: var(--gold-gradient); color: hsl(160 60% 10%); font-family: var(--font-heading); font-weight: 600; font-size: 15px; box-shadow: 0 6px 16px -6px color-mix(in oklab, var(--gold) 80%, transparent); }
+.exp-stage { border: 1px solid color-mix(in oklab, var(--gold) 30%, transparent); background: radial-gradient(80% 70% at 50% 30%, color-mix(in oklab, var(--champagne) 12%, transparent), transparent 70%), color-mix(in oklab, var(--midnight) 55%, transparent); }
+.plus-banner { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 999px; border: 1.5px solid var(--gold); background: linear-gradient(90deg, color-mix(in oklab, var(--gold) 26%, var(--emerald-deep)), color-mix(in oklab, var(--forest) 80%, var(--emerald-deep))); color: var(--ivory); box-shadow: 0 14px 34px -20px color-mix(in oklab, var(--gold) 90%, transparent); }
+.plus-banner .plus-go { margin-left: auto; display: inline-flex; flex-shrink: 0; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 999px; background: var(--gold-gradient); color: hsl(160 60% 10%); }
+.hero-photo { position: absolute; inset: 0; z-index: -1; }
+.hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 78% center; }
+.hero-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in oklab, var(--emerald-deep) 96%, transparent) 0%, color-mix(in oklab, var(--emerald-deep) 86%, transparent) 38%, color-mix(in oklab, var(--emerald-deep) 30%, transparent) 72%, transparent), linear-gradient(0deg, var(--emerald-deep), transparent 30%); }
+@media (max-width: 767px) { .hero-photo::after { background: linear-gradient(180deg, color-mix(in oklab, var(--emerald-deep) 78%, transparent) 0%, color-mix(in oklab, var(--emerald-deep) 90%, transparent) 55%, var(--emerald-deep) 100%); } }
+.app-shell { background: radial-gradient(50% 30% at 100% 0%, color-mix(in oklab, var(--ruby-deep) 34%, transparent), transparent 70%), radial-gradient(40% 26% at 30% 100%, color-mix(in oklab, var(--gold) 10%, transparent), transparent 70%), var(--midnight); }
+.season-hero { border-radius: 20px; border: 1px solid color-mix(in oklab, var(--gold) 40%, transparent); box-shadow: 0 26px 60px -34px rgb(0 0 0 / .9); }
+.season-hero .festive-garland { z-index: 0; }
+.season-hero-copy { position: relative; z-index: 1; padding-top: 76px; }
+.season-eyebrow { color: var(--gold-light); letter-spacing: .14em; text-transform: uppercase; }
+.next-celebration { border: 1px solid color-mix(in oklab, var(--gold) 55%, transparent); border-radius: 18px; background: linear-gradient(135deg, var(--ivory), hsl(38 72% 88%)); box-shadow: 0 18px 40px -26px rgb(0 0 0 / .8); }
+.illustrated-tile { border-radius: 16px; border: 1px solid color-mix(in oklab, var(--gold) 30%, transparent); }
+.tile-wine { --tile-bg: var(--ruby-deep); background: var(--ruby-gradient); --tile-accent: var(--gold-light); }
+.app-bottom-nav { border-top: 1px solid color-mix(in oklab, var(--gold) 45%, transparent); }
+.app-bottom-nav .nav-fab { background: var(--gold-gradient); border-color: var(--gold-light); box-shadow: 0 10px 24px -8px color-mix(in oklab, var(--gold) 85%, transparent); }
