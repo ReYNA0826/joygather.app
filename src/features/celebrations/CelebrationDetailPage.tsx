@@ -1,7 +1,9 @@
+import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, MapPin, Shirt, Video } from "lucide-react";
+import { ArrowLeft, MapPin, Send, Shirt, Video } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Countdown } from "@/design-system/components/Countdown";
 import { formatInZone } from "@/lib/datetime";
@@ -12,6 +14,7 @@ import { AgendaTab, TasksTab } from "./PlanTabs";
 import { SettingsTab } from "./SettingsTab";
 import { CoverImage } from "./Cover";
 import { StudioTab } from "@/features/invitations/StudioTab";
+import { InviteShareButton, InviteShareDialog } from "./InviteShareDialog";
 
 export const DETAIL_TABS = ["overview", "studio", "guests", "agenda", "tasks", "settings"] as const;
 export type DetailTab = (typeof DETAIL_TABS)[number];
@@ -19,6 +22,7 @@ export type DetailTab = (typeof DETAIL_TABS)[number];
 export function CelebrationDetailPage({ id, tab, onTab }: { id: string; tab: DetailTab; onTab: (t: DetailTab) => void }) {
   const { t, i18n } = useTranslation("celebrations");
   const q = useQuery(celebrationQuery(id));
+  const [sharing, setSharing] = useState(false);
   if (q.isPending) return <p role="status" className="text-muted-foreground">{t("common.loading")}</p>;
   if (q.isError || !q.data)
     return (
@@ -37,14 +41,16 @@ export function CelebrationDetailPage({ id, tab, onTab }: { id: string; tab: Det
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">{celebrationTypeLabel(c, t)}</p>
         <h1 className="mt-1 break-words text-3xl text-ivory sm:text-4xl">{c.title}</h1>
         <p className="mt-2 text-muted-foreground">{formatInZone(c.starts_at, c.timezone, i18n.language)} · {c.timezone.replace(/_/g, " ")}</p>
+        <InviteShareButton onClick={() => setSharing(true)} className="mt-4 min-h-11 w-full sm:w-auto" />
       </header>
+      <InviteShareDialog celebration={c} open={sharing} onOpenChange={setSharing} onPersonal={() => onTab("guests")} />
       <Tabs value={tab} onValueChange={(v) => onTab(v as DetailTab)}>
         <div className="-mx-4 overflow-x-auto px-4 sm:mx-0 sm:px-0">
           <TabsList className="w-max">
             {DETAIL_TABS.map((k) => <TabsTrigger key={k} value={k} className="min-h-9 px-3">{t(`detail.tabs.${k}`)}</TabsTrigger>)}
           </TabsList>
         </div>
-        <TabsContent value="overview" className="mt-6"><Overview c={c} /></TabsContent>
+        <TabsContent value="overview" className="mt-6"><Overview c={c} onShare={() => setSharing(true)} /></TabsContent>
         <TabsContent value="studio" className="mt-6"><StudioTab celebration={c} /></TabsContent>
         <TabsContent value="guests" className="mt-6"><GuestsTab celebration={c} /></TabsContent>
         <TabsContent value="agenda" className="mt-6"><AgendaTab celebration={c} /></TabsContent>
@@ -55,7 +61,7 @@ export function CelebrationDetailPage({ id, tab, onTab }: { id: string; tab: Det
   );
 }
 
-function Overview({ c }: { c: Celebration }) {
+function Overview({ c, onShare }: { c: Celebration; onShare: () => void }) {
   const { t } = useTranslation("celebrations");
   const guests = useQuery(guestsQuery(c.id));
   const list = guests.data ?? [];
@@ -66,6 +72,13 @@ function Overview({ c }: { c: Celebration }) {
   ] as const;
   return (
     <div className="space-y-5">
+      {guests.isSuccess && list.length === 0 && (
+        <section aria-labelledby="share-empty-h" className="rounded-2xl border border-champagne/40 bg-champagne/10 p-5">
+          <h2 id="share-empty-h" className="text-lg text-ivory">{t("shareDialog.emptyTitle")}</h2>
+          <p className="mt-1 text-sm text-muted-foreground">{t("shareDialog.emptyBody")}</p>
+          <Button onClick={onShare} className="mt-4 min-h-11"><Send aria-hidden /> {t("shareDialog.button")}</Button>
+        </section>
+      )}
       <section className="glow-warm rounded-2xl border border-border bg-card/50 p-5">
         <h2 className="text-lg text-ivory">{upcoming ? t("detail.countdown") : t("list.past")}</h2>
         {upcoming && <Countdown target={new Date(c.starts_at)} size="lg" className="mt-4" />}

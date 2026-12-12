@@ -33,6 +33,7 @@ import { Route as AuthResetRouteImport } from './routes/auth/reset'
 import { Route as AuthSignupRouteImport } from './routes/auth/signup'
 import { Route as BingoJoinRouteImport } from './routes/bingo/join'
 import { Route as CTokenRouteImport } from './routes/c/$token'
+import { Route as GTokenRouteImport } from './routes/g/$token'
 import { Route as ITokenRouteImport } from './routes/i/$token'
 import { Route as LegalPrivacyRouteImport } from './routes/legal/privacy'
 import { Route as LegalTermsRouteImport } from './routes/legal/terms'
@@ -191,6 +192,11 @@ const BingoJoinRoute = BingoJoinRouteImport.update({
 const CTokenRoute = CTokenRouteImport.update({
   id: '/c/$token',
   path: '/c/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GTokenRoute = GTokenRouteImport.update({
+  id: '/g/$token',
+  path: '/g/$token',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ITokenRoute = ITokenRouteImport.update({
@@ -414,6 +420,7 @@ export interface FileRoutesByFullPath {
   '/auth/signup': typeof AuthSignupRoute
   '/bingo/join': typeof BingoJoinRoute
   '/c/$token': typeof CTokenRoute
+  '/g/$token': typeof GTokenRoute
   '/i/$token': typeof ITokenRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
@@ -478,6 +485,7 @@ export interface FileRoutesByTo {
   '/auth/signup': typeof AuthSignupRoute
   '/bingo/join': typeof BingoJoinRoute
   '/c/$token': typeof CTokenRoute
+  '/g/$token': typeof GTokenRoute
   '/i/$token': typeof ITokenRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
@@ -544,6 +552,7 @@ export interface FileRoutesById {
   '/auth/signup': typeof AuthSignupRoute
   '/bingo/join': typeof BingoJoinRoute
   '/c/$token': typeof CTokenRoute
+  '/g/$token': typeof GTokenRoute
   '/i/$token': typeof ITokenRoute
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
@@ -611,6 +620,7 @@ export interface FileRouteTypes {
     | '/auth/signup'
     | '/bingo/join'
     | '/c/$token'
+    | '/g/$token'
     | '/i/$token'
     | '/legal/privacy'
     | '/legal/terms'
@@ -675,6 +685,7 @@ export interface FileRouteTypes {
     | '/auth/signup'
     | '/bingo/join'
     | '/c/$token'
+    | '/g/$token'
     | '/i/$token'
     | '/legal/privacy'
     | '/legal/terms'
@@ -740,6 +751,7 @@ export interface FileRouteTypes {
     | '/auth/signup'
     | '/bingo/join'
     | '/c/$token'
+    | '/g/$token'
     | '/i/$token'
     | '/legal/privacy'
     | '/legal/terms'
@@ -793,6 +805,7 @@ export interface RootRouteChildren {
   AuthSignupRoute: typeof AuthSignupRoute
   BingoJoinRoute: typeof BingoJoinRoute
   CTokenRoute: typeof CTokenRoute
+  GTokenRoute: typeof GTokenRoute
   ITokenRoute: typeof ITokenRoute
   LegalPrivacyRoute: typeof LegalPrivacyRoute
   LegalTermsRoute: typeof LegalTermsRoute
@@ -981,6 +994,13 @@ declare module '@tanstack/react-router' {
       path: '/c/$token'
       fullPath: '/c/$token'
       preLoaderRoute: typeof CTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/g/$token': {
+      id: '/g/$token'
+      path: '/g/$token'
+      fullPath: '/g/$token'
+      preLoaderRoute: typeof GTokenRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/i/$token': {
@@ -1350,6 +1370,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthSignupRoute: AuthSignupRoute,
   BingoJoinRoute: BingoJoinRoute,
   CTokenRoute: CTokenRoute,
+  GTokenRoute: GTokenRoute,
   ITokenRoute: ITokenRoute,
   LegalPrivacyRoute: LegalPrivacyRoute,
   LegalTermsRoute: LegalTermsRoute,

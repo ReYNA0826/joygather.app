@@ -45,6 +45,7 @@ use the editor.
 - Times are stored UTC + IANA timezone; convert with src/lib/datetime.ts and write .ics in UTC — correct across devices without a date library.
 - Guests link an invitation to their account only via claim_invitation (valid token, one account per guest row); a trigger blocks hosts from setting celebration_guests.user_id — no email auto-matching, avoids leaking invitations.
 - Re-run scripts/security/rls_check.py after any RLS/RPC change — it proves cross-user and cross-guest isolation.
+- Group link (/g/:token, 0038): one code per celebration in celebration_group_links (no client grants), managed by hosts via gl_*; replies only via submit_group_rsvp, which adds a guest with source='open_link' plus a personal /i/ token — the guest list never reaches visitors.
 
 ## Accounts (A3)
 - Private area lives under src/routes/app/ (route.tsx: ssr:false + beforeLoad getUser, redirects to /auth/login) — user asked for /app/* URLs; session is in browser storage so the gate must be client-side.

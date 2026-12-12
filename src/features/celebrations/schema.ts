@@ -62,6 +62,14 @@ export const rsvpSchema = z.object({
 });
 export type RsvpForm = z.infer<typeof rsvpSchema>;
 
+/** Reply through the group link: the guest also says who they are. */
+export const groupRsvpSchema = rsvpSchema.extend({
+  name: guestSchema.shape.name,
+  email: guestSchema.shape.email,
+  phone: guestSchema.shape.phone,
+});
+export type GroupRsvpForm = z.infer<typeof groupRsvpSchema>;
+
 export interface ResponseLike { status: string; plus_ones: number }
 
 /** RSVP totals: attendees = yes answers plus their plus-ones. Guests without an answer count as pending. */

@@ -145,7 +145,8 @@
     "qrAlt": "Código QR de la invitación de {{name}}",
     "qrDownload": "Descargar QR (PNG)",
     "qrError": "No se pudo generar el código QR. Copia el enlace.",
-    "qrNote": "Guarda o descarga el QR ahora: como el enlace, solo se muestra esta vez."
+    "qrNote": "Guarda o descarga el QR ahora: como el enlace, solo se muestra esta vez.",
+    "viaGroup": "Llegó por el link de grupo"
   },
   "agenda": {
     "empty": "Añade los momentos de la celebración: llegada, cena, intercambio de regalos…",
@@ -236,5 +237,53 @@
       "size": "La imagen supera 5 MB.",
       "upload": "No se pudo guardar la portada. Inténtalo de nuevo."
     }
+  },
+  "shareDialog": {
+    "button": "Invitar / Compartir",
+    "title": "Invitar a tu celebración",
+    "body": "Elige cómo quieres invitar: un solo link para todo el grupo, o un link personal para cada invitado.",
+    "groupTitle": "Link para grupo",
+    "personalTitle": "Link personal por invitado",
+    "personalBody": "Agrega a cada persona en Invitados y crea su link. Así sabes exactamente quién confirmó, y nadie más puede usar ese link.",
+    "personalCta": "Ir a Invitados",
+    "emptyTitle": "Invita a tu gente",
+    "emptyBody": "Todavía no hay invitados. Comparte un link para el grupo o crea links personales."
+  },
+  "groupLink": {
+    "intro": "Un solo link para mandar a un grupo de WhatsApp, por correo o con un QR. Quien lo abra escribe su nombre y confirma, sin crear cuenta.",
+    "create": "Crear link de grupo",
+    "label": "Link de grupo",
+    "on": "Activo",
+    "off": "Apagado",
+    "offBody": "El link está apagado: nadie puede abrirlo ni confirmar. Enciéndelo cuando quieras.",
+    "used": "{{count}} respuestas por este link",
+    "usedOf": "{{count}} de {{max}} respuestas por este link",
+    "shareMessage": "¡Estás invitado/a a “{{title}}”! Abre la invitación y confirma aquí:",
+    "privacy": "Cualquiera que reciba este link puede confirmar. Si se reenvía a quien no debía, apágalo o cámbialo por uno nuevo.",
+    "maxPlusOnes": "Acompañantes por persona",
+    "maxGuests": "Máximo de personas por este link",
+    "noCap": "Sin límite",
+    "saveLimits": "Guardar límites",
+    "turnOff": "Apagar link",
+    "turnOn": "Encender link",
+    "regen": "Cambiar por un link nuevo",
+    "regenTitle": "¿Cambiar el link de grupo?",
+    "regenBody": "El link actual dejará de funcionar de inmediato. Las personas que ya confirmaron no se pierden.",
+    "loadError": "No pudimos cargar el link de grupo. Recarga la página."
+  },
+  "groupInvite": {
+    "eyebrow": "Estás invitado/a",
+    "formIntro": "Escribe tu nombre y cuéntale al anfitrión si vienes.",
+    "name": "Tu nombre y apellido",
+    "privacy": "El anfitrión verá tu nombre y tu respuesta. El correo y el teléfono son opcionales.",
+    "rateLimited": "Hay muchas respuestas al mismo tiempo. Espera un minuto e inténtalo de nuevo.",
+    "taken": "Ya hay una respuesta con ese nombre. Si eres tú, abre tu link personal para cambiarla; si no, agrega tu apellido.",
+    "fullTitle": "Ya no hay cupo por este link",
+    "fullBody": "El anfitrión alcanzó el máximo de personas para este link. Escríbele directamente si quieres ir.",
+    "repliedTitle": "¡Listo, ya respondiste!",
+    "repliedBody": "Guarda tu link personal: con él puedes ver la invitación y cambiar tu respuesta cuando quieras.",
+    "personalLabel": "Tu link personal",
+    "openPersonal": "Ver mi invitación",
+    "another": "Responder por otra persona"
   }
 }

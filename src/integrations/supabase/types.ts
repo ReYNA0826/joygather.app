@@ -228,6 +228,45 @@ export type Database = {
           },
         ]
       }
+      celebration_group_links: {
+        Row: {
+          active: boolean
+          celebration_id: string
+          created_at: string
+          max_guests: number | null
+          max_plus_ones: number
+          token: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          celebration_id: string
+          created_at?: string
+          max_guests?: number | null
+          max_plus_ones?: number
+          token: string
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          celebration_id?: string
+          created_at?: string
+          max_guests?: number | null
+          max_plus_ones?: number
+          token?: string
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "celebration_group_links_celebration_id_fkey"
+            columns: ["celebration_id"]
+            isOneToOne: true
+            referencedRelation: "celebrations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       celebration_guests: {
         Row: {
           celebration_id: string
@@ -237,6 +276,7 @@ export type Database = {
           name: string
           phone: string | null
           plus_ones_allowed: number
+          source: string
           user_id: string | null
         }
         ComputedFields: never
@@ -248,6 +288,7 @@ export type Database = {
           name: string
           phone?: string | null
           plus_ones_allowed?: number
+          source?: string
           user_id?: string | null
         }
         Update: {
@@ -258,6 +299,7 @@ export type Database = {
           name?: string
           phone?: string | null
           plus_ones_allowed?: number
+          source?: string
           user_id?: string | null
         }
         Relationships: [
@@ -2042,7 +2084,19 @@ export type Database = {
       claim_invitation: { Args: { _token: string }; Returns: string }
       create_guest_link: { Args: { _guest_id: string }; Returns: string }
       gen_short_slug: { Args: Record<PropertyKey, never>; Returns: string }
+      get_group_invitation: { Args: { _token: string }; Returns: Json }
       get_invitation_by_token: { Args: { _token: string }; Returns: Json }
+      gl_create: { Args: { _celebration_id: string }; Returns: string }
+      gl_status: { Args: { _celebration_id: string }; Returns: Json }
+      gl_update: {
+        Args: {
+          _active: boolean
+          _celebration_id: string
+          _max_guests: number
+          _max_plus_ones: number
+        }
+        Returns: undefined
+      }
       guest_link_status: {
         Args: { _celebration_id: string }
         Returns: {
@@ -2230,6 +2284,20 @@ export type Database = {
       ss_participant_user: { Args: { _participant: string }; Returns: string }
       ss_reopen: { Args: { _group: string }; Returns: string }
       ss_run_draw: { Args: { _group: string }; Returns: string }
+      submit_group_rsvp: {
+        Args: {
+          _bringing: string
+          _dietary_notes: string
+          _email: string
+          _message: string
+          _name: string
+          _phone: string
+          _plus_ones: number
+          _status: string
+          _token: string
+        }
+        Returns: Json
+      }
       submit_rsvp: {
         Args: {
           _bringing: string

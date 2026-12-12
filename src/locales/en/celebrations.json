@@ -145,7 +145,8 @@
     "qrAlt": "QR code for {{name}}'s invitation",
     "qrDownload": "Download QR (PNG)",
     "qrError": "Couldn't create the QR code. Copy the link instead.",
-    "qrNote": "Save or download the QR now: like the link, it's only shown this once."
+    "qrNote": "Save or download the QR now: like the link, it's only shown this once.",
+    "viaGroup": "Came through the group link"
   },
   "agenda": {
     "empty": "Add the moments of the celebration: arrival, dinner, gift exchange…",
@@ -236,5 +237,53 @@
       "size": "The image is larger than 5 MB.",
       "upload": "The cover could not be saved. Please try again."
     }
+  },
+  "shareDialog": {
+    "button": "Invite / Share",
+    "title": "Invite people to your celebration",
+    "body": "Choose how to invite: one link for the whole group, or a personal link for each guest.",
+    "groupTitle": "Group link",
+    "personalTitle": "Personal link per guest",
+    "personalBody": "Add each person under Guests and create their link. You'll know exactly who replied, and nobody else can use that link.",
+    "personalCta": "Go to Guests",
+    "emptyTitle": "Invite your people",
+    "emptyBody": "There are no guests yet. Share a group link or create personal links."
+  },
+  "groupLink": {
+    "intro": "One link to send to a WhatsApp group, by email or as a QR code. Whoever opens it writes their name and replies, no account needed.",
+    "create": "Create group link",
+    "label": "Group link",
+    "on": "Active",
+    "off": "Off",
+    "offBody": "The link is off: nobody can open it or reply. Turn it back on anytime.",
+    "used": "{{count}} replies through this link",
+    "usedOf": "{{count}} of {{max}} replies through this link",
+    "shareMessage": "You're invited to “{{title}}”! Open the invitation and reply here:",
+    "privacy": "Anyone who gets this link can reply. If it's forwarded to the wrong people, turn it off or replace it with a new one.",
+    "maxPlusOnes": "Plus-ones per person",
+    "maxGuests": "Most people through this link",
+    "noCap": "No limit",
+    "saveLimits": "Save limits",
+    "turnOff": "Turn link off",
+    "turnOn": "Turn link on",
+    "regen": "Replace with a new link",
+    "regenTitle": "Replace the group link?",
+    "regenBody": "The current link stops working right away. People who already replied are kept.",
+    "loadError": "We couldn't load the group link. Reload the page."
+  },
+  "groupInvite": {
+    "eyebrow": "You're invited",
+    "formIntro": "Write your name and let the host know if you're coming.",
+    "name": "Your first and last name",
+    "privacy": "The host will see your name and your reply. Email and phone are optional.",
+    "rateLimited": "Lots of replies at the same time. Wait a minute and try again.",
+    "taken": "There's already a reply with that name. If it's you, open your personal link to change it; if not, add your last name.",
+    "fullTitle": "This link is full",
+    "fullBody": "The host reached the most people allowed for this link. Message them directly if you'd like to come.",
+    "repliedTitle": "Done, you've replied!",
+    "repliedBody": "Keep your personal link: with it you can see the invitation and change your reply anytime.",
+    "personalLabel": "Your personal link",
+    "openPersonal": "See my invitation",
+    "another": "Reply for someone else"
   }
 }

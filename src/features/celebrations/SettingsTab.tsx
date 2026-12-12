@@ -17,6 +17,7 @@ import { celebrationSchema, type CelebrationForm } from "./schema";
 import { PremiumNotice } from "@/features/billing/access";
 import { Confirm } from "./Confirm";
 import { CoverEditor } from "./Cover";
+import { GroupLinkPanel } from "./GroupLinkPanel";
 
 function toForm(c: Celebration): CelebrationForm {
   const { date, time } = utcToZoned(c.starts_at, c.timezone);
@@ -42,6 +43,10 @@ export function SettingsTab({ celebration: c }: { celebration: Celebration }) {
   return (
     <div className="space-y-6">
       <CoverEditor c={c} />
+      <section aria-labelledby="settings-group-link" className="space-y-3 rounded-2xl border border-border bg-card/50 p-5">
+        <h3 id="settings-group-link" className="text-base text-ivory">{t("shareDialog.groupTitle")}</h3>
+        <GroupLinkPanel celebrationId={c.id} title={c.title} />
+      </section>
       <form onSubmit={(e) => void submit(e)} noValidate className="space-y-8 rounded-2xl border border-border bg-card/50 p-5 sm:p-7">
         {[0, 1, 2, 3, 4].map((s) => (
           <section key={s} className="space-y-4">

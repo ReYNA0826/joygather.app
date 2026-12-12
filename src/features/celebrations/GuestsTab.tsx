@@ -60,6 +60,7 @@ export function GuestsTab({ celebration }: { celebration: Celebration }) {
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-3">
                     <div className="min-w-0">
                       <p className="truncate font-semibold text-ivory">{g.name}</p>
+                      {g.source === "open_link" && <p className="mt-0.5 text-xs text-champagne">{t("guests.viaGroup")}</p>}
                       <p className="truncate text-xs text-muted-foreground">{[g.email, g.phone].filter(Boolean).join(" · ") || t("guests.noContact")}</p>
                     </div>
                     <span className={`shrink-0 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${statusCls[status]}`}>{t(`status.${status}`)}</span>

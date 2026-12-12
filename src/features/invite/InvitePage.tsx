@@ -19,7 +19,7 @@ import { InvitationCard } from "@/features/invitations/InvitationCard";
 import { SaveInvitation } from "@/features/my-invitations/SaveInvitation";
 import { ChoiceField, TextAreaField, TextField } from "@/features/celebrations/fields";
 
-interface Invitation {
+export interface InvitationData {
   celebration: {
     title: string; celebration_type: string; starts_at: string; timezone: string; location_kind: string;
     location_text: string | null; location_url: string | null; description: string | null; cover_path: string | null;
@@ -35,7 +35,7 @@ const invitationQuery = (token: string) => ({
   queryFn: async () => {
     const { data, error } = await supabase.rpc("get_invitation_by_token", { _token: token });
     if (error) throw new Error(error.message);
-    return (data as unknown as Invitation | null) ?? null;
+    return (data as unknown as InvitationData | null) ?? null;
   },
   retry: false,
 });
@@ -55,23 +55,10 @@ export function InvitePage({ token }: { token: string }) {
   return <Invitation token={token} inv={q.data} />;
 }
 
-function Invitation({ token, inv }: { token: string; inv: Invitation }) {
-  const { t, i18n } = useTranslation("celebrations");
+function Invitation({ token, inv }: { token: string; inv: InvitationData }) {
+  const { t } = useTranslation("celebrations");
   const c = inv.celebration;
   const [opened, setOpened] = useState(() => { const tpl = inv.design ? normalizeDesign(inv.design).template : null; return tpl !== null && !templateNeedsOpening(tpl); });
-  const virtual = c.location_kind === "virtual";
-  const when = formatInZone(c.starts_at, c.timezone, i18n.language);
-  const upcoming = new Date(c.starts_at).getTime() > Date.now();
-
-  const addToCalendar = () => {
-    const ics = buildIcs({
-      uid: `${c.starts_at}-${c.title}`.replace(/[^a-zA-Z0-9]/g, ""),
-      title: c.title, start: new Date(c.starts_at),
-      location: virtual ? c.location_url : c.location_text,
-      description: c.description, url: virtual ? c.location_url : null,
-    });
-    downloadIcs(`${c.title.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 40) || "celebracion"}.ics`, ics);
-  };
 
   return (
     <main className="surface-night relative overflow-hidden px-4 pb-20 pt-10">
@@ -98,44 +85,7 @@ function Invitation({ token, inv }: { token: string; inv: Invitation }) {
         )}
         {opened && (
           <div className="mt-10 space-y-6">
-            <section className="rounded-2xl border border-border bg-card/60 p-5 backdrop-blur-sm">
-              <p className="text-lg text-ivory first-letter:uppercase">{when}</p>
-              <p className="text-xs text-muted-foreground">{t("invite.timezone", { tz: c.timezone.replace(/_/g, " ") })}</p>
-              {upcoming && <Countdown target={new Date(c.starts_at)} className="mt-4" />}
-              <div className="mt-5 grid gap-2 text-sm text-ivory/85">
-                {(c.location_text || c.location_url) && (
-                  <p className="flex min-w-0 items-start gap-2">
-                    {virtual ? <Video className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden /> : <MapPin className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden />}
-                    <span className="min-w-0 break-words">{c.location_text || t("invite.online")}</span>
-                  </p>
-                )}
-                {c.dress_code && <p className="flex items-start gap-2"><Shirt className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden /> {t("invite.dressCode")}: {c.dress_code}</p>}
-              </div>
-              {c.description && <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{c.description}</p>}
-              <div className="mt-5 grid gap-2 sm:grid-cols-2">
-                <Button variant="outline" onClick={addToCalendar}><CalendarPlus aria-hidden /> {t("invite.addCalendar")}</Button>
-                {virtual && c.location_url ? (
-                  <Button asChild variant="outline"><a href={c.location_url} target="_blank" rel="noopener noreferrer"><Video aria-hidden /> {t("invite.join")}</a></Button>
-                ) : c.location_text ? (
-                  <Button asChild variant="outline"><a href={mapsUrl(c.location_text)} target="_blank" rel="noopener noreferrer"><Navigation aria-hidden /> {t("invite.directions")}</a></Button>
-                ) : null}
-              </div>
-            </section>
-
-            {c.agenda.length > 0 && (
-              <section aria-labelledby="inv-agenda" className="rounded-2xl border border-border bg-card/60 p-5">
-                <h2 id="inv-agenda" className="text-xl text-ivory">{t("detail.tabs.agenda")}</h2>
-                <ol className="mt-3 space-y-3">
-                  {c.agenda.map((a, i) => (
-                    <li key={i} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3">
-                      <span className="text-sm font-semibold text-champagne">{a.starts_at ? formatInZone(a.starts_at, c.timezone, i18n.language, { timeStyle: "short" }) : "—"}</span>
-                      <div className="min-w-0"><p className="break-words text-ivory">{a.title}</p>{a.description && <p className="break-words text-sm text-muted-foreground">{a.description}</p>}</div>
-                    </li>
-                  ))}
-                </ol>
-              </section>
-            )}
-
+            <InvitationDetails c={c} />
             <Rsvp token={token} inv={inv} />
             <SaveInvitation token={token} />
           </div>
@@ -145,7 +95,65 @@ function Invitation({ token, inv }: { token: string; inv: Invitation }) {
   );
 }
 
-function Rsvp({ token, inv }: { token: string; inv: Invitation }) {
+/** Date, place, calendar, directions and agenda — shared by personal and group invitations. */
+export function InvitationDetails({ c }: { c: InvitationData["celebration"] }) {
+  const { t, i18n } = useTranslation("celebrations");
+  const virtual = c.location_kind === "virtual";
+  const when = formatInZone(c.starts_at, c.timezone, i18n.language);
+  const upcoming = new Date(c.starts_at).getTime() > Date.now();
+  const addToCalendar = () => {
+    const ics = buildIcs({
+      uid: `${c.starts_at}-${c.title}`.replace(/[^a-zA-Z0-9]/g, ""),
+      title: c.title, start: new Date(c.starts_at),
+      location: virtual ? c.location_url : c.location_text,
+      description: c.description, url: virtual ? c.location_url : null,
+    });
+    downloadIcs(`${c.title.replace(/[^\p{L}\p{N}]+/gu, "-").slice(0, 40) || "celebracion"}.ics`, ics);
+  };
+  return (
+    <>
+      <section className="rounded-2xl border border-border bg-card/60 p-5 backdrop-blur-sm">
+        <p className="text-lg text-ivory first-letter:uppercase">{when}</p>
+        <p className="text-xs text-muted-foreground">{t("invite.timezone", { tz: c.timezone.replace(/_/g, " ") })}</p>
+        {upcoming && <Countdown target={new Date(c.starts_at)} className="mt-4" />}
+        <div className="mt-5 grid gap-2 text-sm text-ivory/85">
+          {(c.location_text || c.location_url) && (
+            <p className="flex min-w-0 items-start gap-2">
+              {virtual ? <Video className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden /> : <MapPin className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden />}
+              <span className="min-w-0 break-words">{c.location_text || t("invite.online")}</span>
+            </p>
+          )}
+          {c.dress_code && <p className="flex items-start gap-2"><Shirt className="mt-0.5 size-4 shrink-0 text-champagne" aria-hidden /> {t("invite.dressCode")}: {c.dress_code}</p>}
+        </div>
+        {c.description && <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-muted-foreground">{c.description}</p>}
+        <div className="mt-5 grid gap-2 sm:grid-cols-2">
+          <Button variant="outline" onClick={addToCalendar}><CalendarPlus aria-hidden /> {t("invite.addCalendar")}</Button>
+          {virtual && c.location_url ? (
+            <Button asChild variant="outline"><a href={c.location_url} target="_blank" rel="noopener noreferrer"><Video aria-hidden /> {t("invite.join")}</a></Button>
+          ) : c.location_text ? (
+            <Button asChild variant="outline"><a href={mapsUrl(c.location_text)} target="_blank" rel="noopener noreferrer"><Navigation aria-hidden /> {t("invite.directions")}</a></Button>
+          ) : null}
+        </div>
+      </section>
+
+      {c.agenda.length > 0 && (
+        <section aria-labelledby="inv-agenda" className="rounded-2xl border border-border bg-card/60 p-5">
+          <h2 id="inv-agenda" className="text-xl text-ivory">{t("detail.tabs.agenda")}</h2>
+          <ol className="mt-3 space-y-3">
+            {c.agenda.map((a, i) => (
+              <li key={i} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3">
+                <span className="text-sm font-semibold text-champagne">{a.starts_at ? formatInZone(a.starts_at, c.timezone, i18n.language, { timeStyle: "short" }) : "—"}</span>
+                <div className="min-w-0"><p className="break-words text-ivory">{a.title}</p>{a.description && <p className="break-words text-sm text-muted-foreground">{a.description}</p>}</div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </>
+  );
+}
+
+function Rsvp({ token, inv }: { token: string; inv: InvitationData }) {
   const { t } = useTranslation("celebrations");
   const qc = useQueryClient();
   const fire = useConfetti();
@@ -215,7 +223,7 @@ function Rsvp({ token, inv }: { token: string; inv: Invitation }) {
 }
 
 /** Host-published design: envelope or gift opens first, ticket and luxury cards show straight away. */
-function DesignedIntro({ design, inv, opened, onOpen }: { design: InvitationDesign; inv: Invitation; opened: boolean; onOpen: () => void }) {
+function DesignedIntro({ design, inv, opened, onOpen }: { design: InvitationDesign; inv: InvitationData; opened: boolean; onOpen: () => void }) {
   const { t } = useTranslation("celebrations");
   const { t: ts } = useTranslation("studio");
   const name = inv.guest.name;
