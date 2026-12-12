@@ -2179,6 +2179,20 @@ export type Database = {
         Returns: boolean
       }
       ss_group_by_code: { Args: { _code: string }; Returns: Json }
+      ss_guest_join: {
+        Args: { _code: string; _display_name: string }
+        Returns: Json
+      }
+      ss_guest_links: { Args: { _group: string }; Returns: Json }
+      ss_guest_view: { Args: { _token: string }; Returns: Json }
+      ss_guest_wish_add: {
+        Args: { _note: string; _title: string; _token: string; _url: string }
+        Returns: string
+      }
+      ss_guest_wish_delete: {
+        Args: { _token: string; _wish: string }
+        Returns: string
+      }
       ss_i_give_to: { Args: { _receiver: string }; Returns: boolean }
       ss_is_mine: { Args: { _participant: string }; Returns: boolean }
       ss_join: {

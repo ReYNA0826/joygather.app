@@ -42,7 +42,7 @@
   },
   "invite": {
     "title": "Invite participants",
-    "body": "Share this link. Each person joins with their account and picks the name others will see.",
+    "body": "Share this link. Each person joins with just their name, no account needed, and gets a personal link.",
     "label": "Join link",
     "copy": "Copy link",
     "copied": "Link copied",
@@ -156,7 +156,7 @@
     "drawnTitle": "Tell everyone the draw is done",
     "drawnBody": "This message contains only the link — never anyone's name.",
     "drawnSubject": "Secret Santa {{name}}: the draw is done",
-    "drawnMessage": "The Secret Santa “{{name}}” draw is done 🎁 Open JoyGather to discover your Secret Santa."
+    "drawnMessage": "The Secret Santa “{{name}}” draw is done 🎁 Open your personal JoyGather link (the one you got when you joined) to discover your Secret Santa."
   },
   "edit": {
     "open": "Edit group",
@@ -232,6 +232,34 @@
       "not_found": "It no longer exists.",
       "invalid": "Invalid action.",
       "error": "Could not save."
+    }
+  },
+  "guest": {
+    "hello": "Hi, {{name}}",
+    "nameHint": "This is how others will see you. No account needed.",
+    "noAccount": "No account, just your name",
+    "withAccount": "Have an account? Sign in here",
+    "savedHere": "You already joined from this phone.",
+    "openMine": "Open my Secret Santa",
+    "drawnNoLink": "The draw is done. Open your personal link (the one you saved when you joined) or ask the organizer for it.",
+    "linkInvalid": "This link isn't valid",
+    "linkInvalidBody": "You may have been removed from the group. Ask the organizer for your link.",
+    "saveTitleNew": "You're in! Save your personal link",
+    "saveTitle": "Your personal link",
+    "saveBody": "With this link you'll see who you give to once the draw is done. It's just for you: send it to yourself on WhatsApp or save it. If you lose it, ask the organizer.",
+    "saveSubject": "My Secret Santa link for {{name}}",
+    "saveMessage": "My personal link for the Secret Santa “{{name}}” (don't share it):",
+    "wishLimit": "You can have up to 20 wishes.",
+    "copyLink": "Copy link",
+    "copied": "Copied",
+    "noAccountTag": "no account",
+    "errors": {
+      "name": "Enter your name.",
+      "invalid": "This link isn't valid.",
+      "drawn": "The draw is done; no more participants can join.",
+      "closed": "Sign-up is closed.",
+      "full": "The group is full (100 people).",
+      "taken": "Someone in the group already has that name. If it's you and you lost your link, ask the organizer; otherwise add your last name."
     }
   }
 }

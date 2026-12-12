@@ -42,7 +42,7 @@
   },
   "invite": {
     "title": "Invita a los participantes",
-    "body": "Comparte este enlace. Cada persona entra con su cuenta y elige el nombre que verán los demás.",
+    "body": "Comparte este enlace. Cada persona se une solo con su nombre, sin crear cuenta, y recibe su enlace personal.",
     "label": "Enlace para unirse",
     "copy": "Copiar enlace",
     "copied": "Enlace copiado",
@@ -156,7 +156,7 @@
     "drawnTitle": "Avisa que el sorteo está hecho",
     "drawnBody": "Este mensaje solo lleva el enlace, nunca el nombre de nadie.",
     "drawnSubject": "Amigo Secreto {{name}}: el sorteo está hecho",
-    "drawnMessage": "¡El sorteo del Amigo Secreto “{{name}}” ya está hecho! 🎁 Abre JoyGather para descubrir a tu Amigo Secreto."
+    "drawnMessage": "¡El sorteo del Amigo Secreto “{{name}}” ya está hecho! 🎁 Abre tu enlace personal de JoyGather (el que recibiste al unirte) para descubrir a tu Amigo Secreto."
   },
   "edit": {
     "open": "Editar grupo",
@@ -232,6 +232,34 @@
       "not_found": "Ya no existe.",
       "invalid": "Acción no válida.",
       "error": "No se pudo guardar."
+    }
+  },
+  "guest": {
+    "hello": "Hola, {{name}}",
+    "nameHint": "Así te verán los demás. No necesitas crear una cuenta.",
+    "noAccount": "Sin cuenta, solo tu nombre",
+    "withAccount": "¿Ya tienes cuenta? Entra aquí",
+    "savedHere": "Ya te uniste desde este teléfono.",
+    "openMine": "Abrir mi Amigo Secreto",
+    "drawnNoLink": "El sorteo ya se hizo. Abre tu enlace personal (el que guardaste al unirte) o pídeselo a quien organiza.",
+    "linkInvalid": "Este enlace no es válido",
+    "linkInvalidBody": "Puede que te hayan quitado del grupo. Pídele tu enlace a quien organiza.",
+    "saveTitleNew": "¡Listo! Guarda tu enlace personal",
+    "saveTitle": "Tu enlace personal",
+    "saveBody": "Con este enlace verás a quién le regalas cuando se haga el sorteo. Es solo para ti: envíatelo por WhatsApp o guárdalo. Si lo pierdes, pídeselo a quien organiza.",
+    "saveSubject": "Mi enlace del Amigo Secreto {{name}}",
+    "saveMessage": "Mi enlace personal del Amigo Secreto “{{name}}” (no lo compartas):",
+    "wishLimit": "Puedes tener hasta 20 deseos.",
+    "copyLink": "Copiar enlace",
+    "copied": "Copiado",
+    "noAccountTag": "sin cuenta",
+    "errors": {
+      "name": "Escribe tu nombre.",
+      "invalid": "Este enlace no es válido.",
+      "drawn": "El sorteo ya se hizo; no se admiten más participantes.",
+      "closed": "La inscripción ya cerró.",
+      "full": "El grupo está completo (100 personas).",
+      "taken": "Ya hay alguien con ese nombre en el grupo. Si eres tú y perdiste tu enlace, pídeselo a quien organiza; si no, agrega tu apellido."
     }
   }
 }

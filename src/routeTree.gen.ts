@@ -64,6 +64,8 @@ import { Route as BingoPlayGameIdRouteImport } from './routes/bingo/play/$gameId
 import { Route as BingoScreenCodeRouteImport } from './routes/bingo/screen/$code'
 import { Route as PartyPlayGameIdRouteImport } from './routes/party/play/$gameId'
 import { Route as PartyScreenCodeRouteImport } from './routes/party/screen/$code'
+import { Route as SantaJoinCodeRouteImport } from './routes/santa/join/$code'
+import { Route as SantaMeTokenRouteImport } from './routes/santa/me/$token'
 import { Route as TriviaPlayGameIdRouteImport } from './routes/trivia/play/$gameId'
 import { Route as TriviaScreenCodeRouteImport } from './routes/trivia/screen/$code'
 import { Route as WePlayGameIdRouteImport } from './routes/we/play/$gameId'
@@ -347,6 +349,16 @@ const PartyScreenCodeRoute = PartyScreenCodeRouteImport.update({
   path: '/party/screen/$code',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SantaJoinCodeRoute = SantaJoinCodeRouteImport.update({
+  id: '/santa/join/$code',
+  path: '/santa/join/$code',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SantaMeTokenRoute = SantaMeTokenRouteImport.update({
+  id: '/santa/me/$token',
+  path: '/santa/me/$token',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TriviaPlayGameIdRoute = TriviaPlayGameIdRouteImport.update({
   id: '/trivia/play/$gameId',
   path: '/trivia/play/$gameId',
@@ -424,6 +436,8 @@ export interface FileRoutesByFullPath {
   '/bingo/screen/$code': typeof BingoScreenCodeRoute
   '/party/play/$gameId': typeof PartyPlayGameIdRoute
   '/party/screen/$code': typeof PartyScreenCodeRoute
+  '/santa/join/$code': typeof SantaJoinCodeRoute
+  '/santa/me/$token': typeof SantaMeTokenRoute
   '/trivia/play/$gameId': typeof TriviaPlayGameIdRoute
   '/trivia/screen/$code': typeof TriviaScreenCodeRoute
   '/we/play/$gameId': typeof WePlayGameIdRoute
@@ -486,6 +500,8 @@ export interface FileRoutesByTo {
   '/bingo/screen/$code': typeof BingoScreenCodeRoute
   '/party/play/$gameId': typeof PartyPlayGameIdRoute
   '/party/screen/$code': typeof PartyScreenCodeRoute
+  '/santa/join/$code': typeof SantaJoinCodeRoute
+  '/santa/me/$token': typeof SantaMeTokenRoute
   '/trivia/play/$gameId': typeof TriviaPlayGameIdRoute
   '/trivia/screen/$code': typeof TriviaScreenCodeRoute
   '/we/play/$gameId': typeof WePlayGameIdRoute
@@ -550,6 +566,8 @@ export interface FileRoutesById {
   '/bingo/screen/$code': typeof BingoScreenCodeRoute
   '/party/play/$gameId': typeof PartyPlayGameIdRoute
   '/party/screen/$code': typeof PartyScreenCodeRoute
+  '/santa/join/$code': typeof SantaJoinCodeRoute
+  '/santa/me/$token': typeof SantaMeTokenRoute
   '/trivia/play/$gameId': typeof TriviaPlayGameIdRoute
   '/trivia/screen/$code': typeof TriviaScreenCodeRoute
   '/we/play/$gameId': typeof WePlayGameIdRoute
@@ -615,6 +633,8 @@ export interface FileRouteTypes {
     | '/bingo/screen/$code'
     | '/party/play/$gameId'
     | '/party/screen/$code'
+    | '/santa/join/$code'
+    | '/santa/me/$token'
     | '/trivia/play/$gameId'
     | '/trivia/screen/$code'
     | '/we/play/$gameId'
@@ -677,6 +697,8 @@ export interface FileRouteTypes {
     | '/bingo/screen/$code'
     | '/party/play/$gameId'
     | '/party/screen/$code'
+    | '/santa/join/$code'
+    | '/santa/me/$token'
     | '/trivia/play/$gameId'
     | '/trivia/screen/$code'
     | '/we/play/$gameId'
@@ -740,6 +762,8 @@ export interface FileRouteTypes {
     | '/bingo/screen/$code'
     | '/party/play/$gameId'
     | '/party/screen/$code'
+    | '/santa/join/$code'
+    | '/santa/me/$token'
     | '/trivia/play/$gameId'
     | '/trivia/screen/$code'
     | '/we/play/$gameId'
@@ -780,6 +804,8 @@ export interface RootRouteChildren {
   BingoScreenCodeRoute: typeof BingoScreenCodeRoute
   PartyPlayGameIdRoute: typeof PartyPlayGameIdRoute
   PartyScreenCodeRoute: typeof PartyScreenCodeRoute
+  SantaJoinCodeRoute: typeof SantaJoinCodeRoute
+  SantaMeTokenRoute: typeof SantaMeTokenRoute
   TriviaPlayGameIdRoute: typeof TriviaPlayGameIdRoute
   TriviaScreenCodeRoute: typeof TriviaScreenCodeRoute
   WePlayGameIdRoute: typeof WePlayGameIdRoute
@@ -1174,6 +1200,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartyScreenCodeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/santa/join/$code': {
+      id: '/santa/join/$code'
+      path: '/santa/join/$code'
+      fullPath: '/santa/join/$code'
+      preLoaderRoute: typeof SantaJoinCodeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/santa/me/$token': {
+      id: '/santa/me/$token'
+      path: '/santa/me/$token'
+      fullPath: '/santa/me/$token'
+      preLoaderRoute: typeof SantaMeTokenRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/trivia/play/$gameId': {
       id: '/trivia/play/$gameId'
       path: '/trivia/play/$gameId'
@@ -1321,6 +1361,8 @@ const rootRouteChildren: RootRouteChildren = {
   BingoScreenCodeRoute: BingoScreenCodeRoute,
   PartyPlayGameIdRoute: PartyPlayGameIdRoute,
   PartyScreenCodeRoute: PartyScreenCodeRoute,
+  SantaJoinCodeRoute: SantaJoinCodeRoute,
+  SantaMeTokenRoute: SantaMeTokenRoute,
   TriviaPlayGameIdRoute: TriviaPlayGameIdRoute,
   TriviaScreenCodeRoute: TriviaScreenCodeRoute,
   WePlayGameIdRoute: WePlayGameIdRoute,

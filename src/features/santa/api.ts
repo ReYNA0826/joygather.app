@@ -44,6 +44,11 @@ export const wishlistQuery = (participantId: string) => queryOptions({
   retry: false,
   queryFn: async () => check(await supabase.from("ss_wishlist_items").select("*").eq("participant_id", participantId).order("created_at").retry(false)) ?? [],
 });
+/** Organizer only: {participantId: private link token} for participants who joined without an account. */
+export const guestLinksQuery = (id: string) => queryOptions({
+  queryKey: ["santa", id, "guest-links"],
+  queryFn: async () => (check(await supabase.rpc("ss_guest_links", { _group: id })) ?? {}) as Record<string, string>,
+});
 export const summaryQuery = (id: string) => queryOptions({
   queryKey: ["santa", id, "summary"],
   queryFn: async () => check(await supabase.rpc("ss_draw_summary", { _group: id })) as { participants: number; assigned: number } | null,

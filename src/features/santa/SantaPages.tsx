@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Ban, Gift, Loader2, Lock, Plus, ShieldCheck, Shuffle, Trash2, UserMinus, Users } from "lucide-react";
+import { ArrowLeft, Ban, Check, Gift, Link2, Loader2, Lock, Plus, ShieldCheck, Shuffle, Trash2, UserMinus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -19,14 +19,14 @@ import { Confirm } from "@/features/celebrations/Confirm";
 import { GiftReveal } from "@/design-system/3d/GiftReveal";
 import { useConfetti } from "@/design-system/effects/confetti";
 import { browserTimeZone, formatInZone, listTimeZones, utcToZoned } from "@/lib/datetime";
-import { publicUrl } from "@/lib/site";
+import { guestJoinUrl, guestUrl } from "./guest-links";
 import { SharePanel } from "@/features/sharing/SharePanel";
 import { JoinGuide } from "@/features/sharing/JoinGuide";
 import { composeLines } from "@/features/sharing/links";
 import { cn } from "@/lib/utils";
 import { SantaMessages, SantaModerationQueue } from "./Messages.tsx"; // explicit extension: messages.ts sits beside it and macOS ignores case
 import {
-  exclusionsQuery, groupQuery, groupsQuery, myAssignmentQuery, participantsQuery, summaryQuery, wishlistQuery,
+  exclusionsQuery, groupQuery, groupsQuery, guestLinksQuery, myAssignmentQuery, participantsQuery, summaryQuery, wishlistQuery,
   useAddExclusion, useAddWish, useCheckDraw, useCreateGroup, useDeleteGroup, useDeleteWish, useJoin, useRemoveExclusion,
   useRemoveParticipant, useRunDraw, useUpdateGroup, useReopenGroup, type Group, type Participant,
 } from "./api";
@@ -43,7 +43,7 @@ function money(g: Pick<Group, "budget_min" | "budget_max" | "currency">, lang: s
   return null;
 }
 
-function GroupFacts({ g }: { g: Pick<Group, "budget_min" | "budget_max" | "currency" | "exchange_at" | "signup_deadline" | "timezone"> }) {
+export function GroupFacts({ g }: { g: Pick<Group, "budget_min" | "budget_max" | "currency" | "exchange_at" | "signup_deadline" | "timezone"> }) {
   const { t, i18n } = useTranslation("santa");
   const budget = money(g, i18n.language);
   const fmt = (iso: string) => formatInZone(iso, g.timezone, i18n.language, { dateStyle: "medium", timeStyle: "short" });
@@ -208,10 +208,11 @@ function OrganizerPanel({ g, participants, meJoined }: { g: Group; participants:
   const remove = useRemoveParticipant(g.id);
   const del = useDeleteGroup(g.id);
   const summary = useQuery({ ...summaryQuery(g.id), enabled: g.status === "drawn" });
-  const joinUrl = publicUrl(`/app/secret-santa/join/${g.join_code}`);
+  const joinUrl = guestJoinUrl(g.join_code);
+  const guestLinks = useQuery({ ...guestLinksQuery(g.id) });
   const open = g.status === "open";
   const [editing, setEditing] = useState(false);
-  const groupUrl = publicUrl(`/app/secret-santa/${g.id}`);
+  const groupUrl = joinUrl;
   const fmt = (iso: string) => formatInZone(iso, g.timezone, i18n.language, { dateStyle: "medium", timeStyle: "short" });
   const budget = money(g, i18n.language);
   // Public group facts only — never participants, assignments or wishlists.
@@ -251,15 +252,18 @@ function OrganizerPanel({ g, participants, meJoined }: { g: Group; participants:
         <h2 className="text-lg text-ivory">{t("participants.title", { count: participants.length })}</h2>
         {participants.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">{t("participants.empty")}</p> : (
           <ul className="mt-3 space-y-2">
-            {participants.map((p) => (
+            {participants.map((p) => { const guestToken = guestLinks.data?.[p.id]; return (
               <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-background/40 px-3 py-2">
-                <span className="truncate text-ivory">{p.display_name}</span>
+                <span className="truncate text-ivory">{p.display_name}{guestToken && <span className="ml-2 text-xs text-muted-foreground">{t("guest.noAccountTag")}</span>}</span>
+                <span className="flex items-center gap-1">
+                {guestToken && <CopyGuestLink url={guestUrl(guestToken)} name={p.display_name} />}
                 {open && (
                   <Confirm title={t("participants.removeTitle")} body={t("participants.removeBody", { name: p.display_name })} action={t("participants.remove")} onConfirm={() => remove.mutate(p.id)}
                     trigger={<Button size="sm" variant="ghost" aria-label={`${t("participants.remove")} ${p.display_name}`}><Trash2 aria-hidden /></Button>} />
                 )}
+                </span>
               </li>
-            ))}
+            ); })}
           </ul>
         )}
         {remove.isError && <p role="alert" className={cn(errCls, "mt-2")}>{t("errors.save")}</p>}
@@ -274,6 +278,19 @@ function OrganizerPanel({ g, participants, meJoined }: { g: Group; participants:
         onConfirm={() => del.mutate(undefined, { onSuccess: () => void navigate({ to: "/app/secret-santa" }) })}
         trigger={<Button variant="ghost" className="text-ivory/70"><Trash2 aria-hidden /> {t("delete.action")}</Button>} />
     </>
+  );
+}
+
+function CopyGuestLink({ url, name }: { url: string; name: string }) {
+  const { t } = useTranslation("santa");
+  const [copied, setCopied] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { window.prompt(t("guest.copyLink"), url); }
+  };
+  return (
+    <Button size="sm" variant="ghost" onClick={() => void copy()} aria-label={`${t("guest.copyLink")} ${name}`}>
+      {copied ? <Check aria-hidden /> : <Link2 aria-hidden />} <span className="hidden sm:inline">{t(copied ? "guest.copied" : "guest.copyLink")}</span>
+    </Button>
   );
 }
 
@@ -391,7 +408,7 @@ function RecipientWishlist({ participantId, name }: { participantId: string; nam
   );
 }
 
-function WishList({ items, onDelete, deletePending = false }: { deletePending?: boolean; items: { id: string; title: string; url: string | null; note: string | null }[]; onDelete?: (id: string) => void }) {
+export function WishList({ items, onDelete, deletePending = false }: { deletePending?: boolean; items: { id: string; title: string; url: string | null; note: string | null }[]; onDelete?: (id: string) => void }) {
   const { t } = useTranslation("santa");
   return (
     <ul className="mt-3 space-y-2">
