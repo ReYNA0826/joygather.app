@@ -1,20 +1,12 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
-import { supabase } from "@/integrations/supabase/client";
-import { isFullAccount } from "@/lib/auth";
-import { nextSearch, rememberNextPath } from "@/lib/next-path";
+import { createFileRoute } from "@tanstack/react-router";
+import { requireSantaVipWeb } from "@/features/santa-vip/guard";
 import { SantaTvPage } from "@/features/santa-vip/SantaTvPage";
 
-// The Santa VIP big screen. Same sign-in as the app; the data itself is admin-only (RLS).
+// The Santa VIP big screen. Web only (never in the store apps); same sign-in as the app;
+// the data itself is admin-only (RLS).
 export const Route = createFileRoute("/santa-tv")({
   ssr: false,
-  beforeLoad: async ({ location }) => {
-    const { data } = await supabase.auth.getUser();
-    if (!data.user || !isFullAccount(data.user)) {
-      rememberNextPath(location.href);
-      throw redirect({ to: "/auth/login", search: nextSearch(location.href) });
-    }
-    return { ownerId: data.user.id };
-  },
+  beforeLoad: ({ location }) => requireSantaVipWeb(location.href),
   head: () => ({
     meta: [
       { title: "Pantalla de Santa · JoyGather" },

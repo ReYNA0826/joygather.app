@@ -14,6 +14,7 @@ import { Route as AppRouteRouteImport } from './routes/app/route'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as SantaTvRouteImport } from './routes/santa-tv'
+import { Route as SantaVipRouteRouteImport } from './routes/santa-vip/route'
 import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AppAdminRouteImport } from './routes/app/admin'
 import { Route as AppAdventRouteImport } from './routes/app/advent'
@@ -38,6 +39,8 @@ import { Route as ITokenRouteImport } from './routes/i/$token'
 import { Route as LegalPrivacyRouteImport } from './routes/legal/privacy'
 import { Route as LegalTermsRouteImport } from './routes/legal/terms'
 import { Route as PartyJoinRouteImport } from './routes/party/join'
+import { Route as SantaVipIndexRouteImport } from './routes/santa-vip/index'
+import { Route as SantaVipControlRouteImport } from './routes/santa-vip/control'
 import { Route as TriviaJoinRouteImport } from './routes/trivia/join'
 import { Route as WeJoinRouteImport } from './routes/we/join'
 import { Route as ApiPublicRevenuecatWebhookRouteImport } from './routes/api/public/revenuecat-webhook'
@@ -97,6 +100,11 @@ const JoinRoute = JoinRouteImport.update({
 const SantaTvRoute = SantaTvRouteImport.update({
   id: '/santa-tv',
   path: '/santa-tv',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SantaVipRouteRoute = SantaVipRouteRouteImport.update({
+  id: '/santa-vip',
+  path: '/santa-vip',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AppIndexRoute = AppIndexRouteImport.update({
@@ -218,6 +226,16 @@ const PartyJoinRoute = PartyJoinRouteImport.update({
   id: '/party/join',
   path: '/party/join',
   getParentRoute: () => rootRouteImport,
+} as any)
+const SantaVipIndexRoute = SantaVipIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => SantaVipRouteRoute,
+} as any)
+const SantaVipControlRoute = SantaVipControlRouteImport.update({
+  id: '/control',
+  path: '/control',
+  getParentRoute: () => SantaVipRouteRoute,
 } as any)
 const TriviaJoinRoute = TriviaJoinRouteImport.update({
   id: '/trivia/join',
@@ -399,6 +417,7 @@ const AppSecretSantaJoinCodeRoute = AppSecretSantaJoinCodeRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteRouteWithChildren
+  '/santa-vip': typeof SantaVipRouteRouteWithChildren
   '/design': typeof DesignRoute
   '/join': typeof JoinRoute
   '/santa-tv': typeof SantaTvRoute
@@ -425,9 +444,11 @@ export interface FileRoutesByFullPath {
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
   '/party/join': typeof PartyJoinRoute
+  '/santa-vip/control': typeof SantaVipControlRoute
   '/trivia/join': typeof TriviaJoinRoute
   '/we/join': typeof WeJoinRoute
   '/app/': typeof AppIndexRoute
+  '/santa-vip/': typeof SantaVipIndexRoute
   '/api/public/revenuecat-webhook': typeof ApiPublicRevenuecatWebhookRoute
   '/app/bingo/$id': typeof AppBingoIdRoute
   '/app/cards/$id': typeof AppCardsIdRoute
@@ -490,9 +511,11 @@ export interface FileRoutesByTo {
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
   '/party/join': typeof PartyJoinRoute
+  '/santa-vip/control': typeof SantaVipControlRoute
   '/trivia/join': typeof TriviaJoinRoute
   '/we/join': typeof WeJoinRoute
   '/app': typeof AppIndexRoute
+  '/santa-vip': typeof SantaVipIndexRoute
   '/api/public/revenuecat-webhook': typeof ApiPublicRevenuecatWebhookRoute
   '/app/bingo/$id': typeof AppBingoIdRoute
   '/app/cards/$id': typeof AppCardsIdRoute
@@ -531,6 +554,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/app': typeof AppRouteRouteWithChildren
+  '/santa-vip': typeof SantaVipRouteRouteWithChildren
   '/design': typeof DesignRoute
   '/join': typeof JoinRoute
   '/santa-tv': typeof SantaTvRoute
@@ -557,9 +581,11 @@ export interface FileRoutesById {
   '/legal/privacy': typeof LegalPrivacyRoute
   '/legal/terms': typeof LegalTermsRoute
   '/party/join': typeof PartyJoinRoute
+  '/santa-vip/control': typeof SantaVipControlRoute
   '/trivia/join': typeof TriviaJoinRoute
   '/we/join': typeof WeJoinRoute
   '/app/': typeof AppIndexRoute
+  '/santa-vip/': typeof SantaVipIndexRoute
   '/api/public/revenuecat-webhook': typeof ApiPublicRevenuecatWebhookRoute
   '/app/bingo/$id': typeof AppBingoIdRoute
   '/app/cards/$id': typeof AppCardsIdRoute
@@ -599,6 +625,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/app'
+    | '/santa-vip'
     | '/design'
     | '/join'
     | '/santa-tv'
@@ -625,9 +652,11 @@ export interface FileRouteTypes {
     | '/legal/privacy'
     | '/legal/terms'
     | '/party/join'
+    | '/santa-vip/control'
     | '/trivia/join'
     | '/we/join'
     | '/app/'
+    | '/santa-vip/'
     | '/api/public/revenuecat-webhook'
     | '/app/bingo/$id'
     | '/app/cards/$id'
@@ -690,9 +719,11 @@ export interface FileRouteTypes {
     | '/legal/privacy'
     | '/legal/terms'
     | '/party/join'
+    | '/santa-vip/control'
     | '/trivia/join'
     | '/we/join'
     | '/app'
+    | '/santa-vip'
     | '/api/public/revenuecat-webhook'
     | '/app/bingo/$id'
     | '/app/cards/$id'
@@ -730,6 +761,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/app'
+    | '/santa-vip'
     | '/design'
     | '/join'
     | '/santa-tv'
@@ -756,9 +788,11 @@ export interface FileRouteTypes {
     | '/legal/privacy'
     | '/legal/terms'
     | '/party/join'
+    | '/santa-vip/control'
     | '/trivia/join'
     | '/we/join'
     | '/app/'
+    | '/santa-vip/'
     | '/api/public/revenuecat-webhook'
     | '/app/bingo/$id'
     | '/app/cards/$id'
@@ -797,6 +831,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRouteRoute: typeof AppRouteRouteWithChildren
+  SantaVipRouteRoute: typeof SantaVipRouteRouteWithChildren
   DesignRoute: typeof DesignRoute
   JoinRoute: typeof JoinRoute
   SantaTvRoute: typeof SantaTvRoute
@@ -861,6 +896,13 @@ declare module '@tanstack/react-router' {
       path: '/santa-tv'
       fullPath: '/santa-tv'
       preLoaderRoute: typeof SantaTvRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/santa-vip': {
+      id: '/santa-vip'
+      path: '/santa-vip'
+      fullPath: '/santa-vip'
+      preLoaderRoute: typeof SantaVipRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/app/': {
@@ -1030,6 +1072,20 @@ declare module '@tanstack/react-router' {
       fullPath: '/party/join'
       preLoaderRoute: typeof PartyJoinRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/santa-vip/': {
+      id: '/santa-vip/'
+      path: '/'
+      fullPath: '/santa-vip/'
+      preLoaderRoute: typeof SantaVipIndexRouteImport
+      parentRoute: typeof SantaVipRouteRoute
+    }
+    '/santa-vip/control': {
+      id: '/santa-vip/control'
+      path: '/control'
+      fullPath: '/santa-vip/control'
+      preLoaderRoute: typeof SantaVipControlRouteImport
+      parentRoute: typeof SantaVipRouteRoute
     }
     '/trivia/join': {
       id: '/trivia/join'
@@ -1359,9 +1415,24 @@ const AppRouteRouteWithChildren = AppRouteRoute._addFileChildren(
   AppRouteRouteChildren,
 )
 
+interface SantaVipRouteRouteChildren {
+  SantaVipControlRoute: typeof SantaVipControlRoute
+  SantaVipIndexRoute: typeof SantaVipIndexRoute
+}
+
+const SantaVipRouteRouteChildren: SantaVipRouteRouteChildren = {
+  SantaVipControlRoute: SantaVipControlRoute,
+  SantaVipIndexRoute: SantaVipIndexRoute,
+}
+
+const SantaVipRouteRouteWithChildren = SantaVipRouteRoute._addFileChildren(
+  SantaVipRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
+  SantaVipRouteRoute: SantaVipRouteRouteWithChildren,
   DesignRoute: DesignRoute,
   JoinRoute: JoinRoute,
   SantaTvRoute: SantaTvRoute,

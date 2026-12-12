@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Outlet } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Bell, Bot, Camera, CalendarHeart, Gift, Heart, Home, Mail, LogOut, Plus, Settings, ShieldCheck, Sparkles, Trophy, User, TreePine, Hourglass, CalendarDays } from "lucide-react";
+import { Bell, Bot, Camera, CalendarHeart, Heart, Home, Mail, LogOut, Plus, Settings, ShieldCheck, Sparkles, Trophy, User, TreePine, Hourglass, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Wordmark } from "@/app/layouts/SiteHeader";
 import { LanguageSelector } from "@/app/layouts/HeaderControls";
@@ -130,11 +130,6 @@ function AppShellContent() {
               <ShieldCheck className="size-4" aria-hidden /> {ta("title")}
             </Link>
           )}
-          {isAdmin && (
-            <Link to="/app/santa-vip" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}>
-              <Gift className="size-4" aria-hidden /> Santa VIP
-            </Link>
-          )}
         </nav>
         <div className="mt-auto space-y-3">
           <LanguageSelector className="w-fit" />
@@ -150,11 +145,6 @@ function AppShellContent() {
           <Link to="/" aria-label="JoyGather" className="min-w-0"><Wordmark /></Link>
           <div className="flex shrink-0 items-center gap-1">
             <LanguageSelector />
-            {isAdmin && (
-              <Button asChild variant="ghost" size="icon" className="min-h-11 min-w-11 rounded-full text-champagne">
-                <Link to="/app/santa-vip" aria-label="Santa VIP"><Gift /></Link>
-              </Button>
-            )}
             <Button asChild variant="ghost" size="icon" className="min-h-11 min-w-11 rounded-full">
               <Link to="/app/welcome" aria-label={t("nav.jolly")}><Bot /></Link>
             </Button>

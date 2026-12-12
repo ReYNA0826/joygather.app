@@ -21,7 +21,6 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { useAppUser } from "@/features/app/use-app-user";
 import { adminRoleQuery } from "@/features/admin/api";
 import {
   giftsQuery,
@@ -41,9 +40,8 @@ import { sceneLabel, type Moment, type Program, type Scene } from "./program";
 
 const panel = "rounded-2xl border border-border bg-card/50 p-4 sm:p-5";
 
-export function SantaVipControlRoom() {
-  const { user } = useAppUser();
-  const role = useQuery(adminRoleQuery(user.id));
+export function SantaVipControlRoom({ userId }: { userId: string }) {
+  const role = useQuery(adminRoleQuery(userId));
   if (role.isPending)
     return (
       <p role="status" className="text-muted-foreground">
@@ -61,7 +59,7 @@ export function SantaVipControlRoom() {
       </section>
     );
   }
-  return <Room ownerId={user.id} />;
+  return <Room ownerId={userId} />;
 }
 
 function Room({ ownerId }: { ownerId: string }) {
@@ -113,6 +111,7 @@ function Room({ ownerId }: { ownerId: string }) {
       )}
 
       <section
+        id="santa-en-vivo"
         className={cn(
           panel,
           "flex flex-wrap items-center justify-between gap-3 border-champagne/40",
@@ -124,8 +123,8 @@ function Room({ ownerId }: { ownerId: string }) {
           </h2>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
             Santa conversa en la tele con quien se acerque (usa el micrófono de la computadora de la
-            tele). Gasta unos 2 créditos de LiveAvatar por minuto: termínalo cuando acabe la
-            plática.
+            tele). Gasta 1 crédito de LiveAvatar por minuto (Santa de ElevenLabs); cada sesión dura
+            hasta 30 minutos.
           </p>
         </div>
         <div className="flex gap-2">
@@ -630,9 +629,9 @@ function GiftsPanel({
         </>
       )}
       <p className="text-xs text-muted-foreground">
-        ¿Volver a la app?{" "}
-        <Link to="/app" className="underline">
-          Inicio
+        ¿Volver?{" "}
+        <Link to="/santa-vip" className="underline">
+          Inicio de Santa VIP
         </Link>
       </p>
     </article>

@@ -1,12 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { SantaVipControlRoom } from "@/features/santa-vip/ControlRoomPage";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
+// Old address: Santa VIP moved to its own web area (/santa-vip), outside the app menu.
 export const Route = createFileRoute("/app/santa-vip")({
-  head: () => ({
-    meta: [
-      { title: "Santa VIP · Cuarto de control · JoyGather" },
-      { name: "robots", content: "noindex, nofollow" },
-    ],
-  }),
-  component: SantaVipControlRoom,
+  beforeLoad: () => {
+    throw redirect({ to: "/santa-vip/control" });
+  },
 });
