@@ -4,17 +4,26 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 /**
- * Santa en vivo (LiveAvatar by HeyGen, FULL mode: their speech recognition, LLM and voice).
+ * Santa en vivo (LiveAvatar by HeyGen).
  * The API key (LIVEAVATAR_API_KEY) never leaves the server: the TV only gets a one-session token.
- * Avatar, voice and persona are looked up by name in the host's LiveAvatar account, so nothing
- * account-specific is hardcoded: avatar «Santa…» (custom, ACTIVE), voice «Santa», context «Santa VIP…».
- * FULL mode costs 2 credits a minute; each session is capped at 30 minutes.
+ *
+ * 1) Preferred: the ElevenLabs voice agent imported in LiveAvatar («Santa Claus — Fiesta EVLT 19 dic»,
+ *    ElevenLabs agent agent_4301m9mvnkz9e0hba6epk6mp3pdf) on the Santa avatar. Its prompt, voice
+ *    (Jerry B. Santa), languages and the private awards knowledge base live in ElevenLabs.
+ *    LiveAvatar turns this into a LITE session (1 credit a minute). Per-session language or
+ *    persona overrides are rejected for ElevenLabs agents, so none are sent.
+ * 2) Fallback (if that voice agent is missing): FULL mode with LiveAvatar's own LLM and voice,
+ *    looked up by name: avatar «Santa…» (custom, ACTIVE), voice «Santa», context «Santa VIP…».
+ * Each session is capped at 30 minutes.
  */
 
 const API = "https://api.liveavatar.com";
 const MAX_SESSION_SECONDS = 30 * 60;
+const SANTA_AVATAR_ID = "c5f8220e-ffad-4899-bb8b-74c20d822d14";
+const SANTA_ELEVENLABS_AGENT_ID = "agent_4301m9mvnkz9e0hba6epk6mp3pdf";
 
 type Item = { id: string; name?: string | null; status?: string; type?: string; language?: string };
+type TokenResponse = { data?: { session_id: string; session_token: string } };
 
 async function call<T>(key: string, path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API}${path}`, {
@@ -42,6 +51,44 @@ async function listAll(key: string, path: string): Promise<Item[]> {
 
 const isSanta = (s?: string | null) => /santa/i.test(s ?? "");
 
+/** Every object in a JSON body (the voice agent list shape is not pinned down, so search it all). */
+function objectsIn(node: unknown, out: Record<string, unknown>[] = []): Record<string, unknown>[] {
+  if (Array.isArray(node)) node.forEach((n) => objectsIn(n, out));
+  else if (node && typeof node === "object") {
+    out.push(node as Record<string, unknown>);
+    Object.values(node).forEach((v) => objectsIn(v, out));
+  }
+  return out;
+}
+
+/** The imported ElevenLabs voice agent for Santa, or null. */
+async function findSantaVoiceAgent(key: string): Promise<string | null> {
+  const body = await call<unknown>(key, "/v1/voice_agents");
+  const agents = objectsIn(body).filter((o) => typeof o["id"] === "string");
+  const hit =
+    agents.find((o) => JSON.stringify(o).includes(SANTA_ELEVENLABS_AGENT_ID)) ??
+    agents.find((o) => isSanta(typeof o["name"] === "string" ? o["name"] : null));
+  return hit ? (hit["id"] as string) : null;
+}
+
+async function voiceAgentToken(key: string, voiceAgentId: string): Promise<TokenResponse | null> {
+  const request = (extra: Record<string, unknown>) =>
+    call<TokenResponse>(key, "/v1/sessions/token", {
+      method: "POST",
+      body: JSON.stringify({
+        mode: "FULL",
+        avatar_id: SANTA_AVATAR_ID,
+        voice_agent: { id: voiceAgentId },
+        ...extra,
+      }),
+    });
+  // Try with the 30-minute cap first; if LiveAvatar rejects the extra field, ask without it.
+  const capped = await request({ max_session_duration: MAX_SESSION_SECONDS }).catch(() => null);
+  if (capped?.data?.session_token) return capped;
+  const plain = await request({}).catch(() => null);
+  return plain?.data?.session_token ? plain : null;
+}
+
 async function isAdmin(supabase: { from: (t: string) => unknown }, userId: string) {
   const q = supabase.from("user_roles") as {
     select: (c: string) => {
@@ -65,6 +112,20 @@ export const startSantaLive = createServerFn({ method: "POST" })
     const key = process.env["LIVEAVATAR_API_KEY"];
     if (!key) return { ok: false, error: "not_configured" };
     try {
+      // 1) ElevenLabs Santa (preferred).
+      const voiceAgentId = await findSantaVoiceAgent(key).catch((e) => {
+        console.warn("[santa-live] voice agents", e instanceof Error ? e.message : "unknown");
+        return null;
+      });
+      if (voiceAgentId) {
+        const token = await voiceAgentToken(key, voiceAgentId);
+        if (token?.data?.session_token) {
+          return { ok: true, token: token.data.session_token, sessionId: token.data.session_id };
+        }
+        console.warn("[santa-live] voice agent token failed, falling back to LiveAvatar persona");
+      }
+
+      // 2) Fallback: LiveAvatar's own persona.
       const [avatars, voices, contexts, languages] = await Promise.all([
         listAll(key, "/v1/avatars"),
         listAll(key, "/v1/voices?voice_type=public"),
@@ -81,24 +142,20 @@ export const startSantaLive = createServerFn({ method: "POST" })
       const codes = (languages.data ?? []).map((l) => l.code);
       const language = codes.find((c) => c === "es") ?? codes.find((c) => /^es/i.test(c)) ?? "es";
 
-      const token = await call<{ data?: { session_id: string; session_token: string } }>(
-        key,
-        "/v1/sessions/token",
-        {
-          method: "POST",
-          body: JSON.stringify({
-            mode: "FULL",
-            avatar_id: avatar.id,
-            video_settings: { quality: "high" },
-            max_session_duration: MAX_SESSION_SECONDS,
-            avatar_persona: {
-              ...(voice ? { voice_id: voice.id } : {}),
-              ...(persona ? { context_id: persona.id } : {}),
-              language,
-            },
-          }),
-        },
-      );
+      const token = await call<TokenResponse>(key, "/v1/sessions/token", {
+        method: "POST",
+        body: JSON.stringify({
+          mode: "FULL",
+          avatar_id: avatar.id,
+          video_settings: { quality: "high" },
+          max_session_duration: MAX_SESSION_SECONDS,
+          avatar_persona: {
+            ...(voice ? { voice_id: voice.id } : {}),
+            ...(persona ? { context_id: persona.id } : {}),
+            language,
+          },
+        }),
+      });
       if (!token.data?.session_token) return { ok: false, error: "unavailable" };
       return { ok: true, token: token.data.session_token, sessionId: token.data.session_id };
     } catch (e) {
