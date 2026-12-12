@@ -14,11 +14,12 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
  *    persona overrides are rejected for ElevenLabs agents, so none are sent.
  * 2) Fallback (if that voice agent is missing): FULL mode with LiveAvatar's own LLM and voice,
  *    looked up by name: avatar «Santa…» (custom, ACTIVE), voice «Santa», context «Santa VIP…».
- * Each session is capped at 30 minutes.
+ * Each session is capped at 20 minutes (the plan limit).
  */
 
 const API = "https://api.liveavatar.com";
-const MAX_SESSION_SECONDS = 30 * 60;
+// LiveAvatar caps a session at 1200 s on this plan.
+const MAX_SESSION_SECONDS = 20 * 60;
 const SANTA_AVATAR_ID = "c5f8220e-ffad-4899-bb8b-74c20d822d14";
 const SANTA_ELEVENLABS_AGENT_ID = "agent_4301m9mvnkz9e0hba6epk6mp3pdf";
 
@@ -81,13 +82,13 @@ async function voiceAgentToken(key: string, voiceAgentId: string): Promise<Token
     call<TokenResponse>(key, "/v1/sessions/token", {
       method: "POST",
       body: JSON.stringify({
-        mode: "FULL",
+        // No mode: LiveAvatar derives it from the voice agent (an ElevenLabs agent rejects FULL).
         avatar_id: SANTA_AVATAR_ID,
         voice_agent: { id: voiceAgentId },
         ...extra,
       }),
     });
-  // Try with the 30-minute cap first; if LiveAvatar rejects the extra field, ask without it.
+  // Try with the 20-minute cap first; if LiveAvatar rejects the extra field, ask without it.
   const capped = await request({ max_session_duration: MAX_SESSION_SECONDS }).catch(() => null);
   if (capped?.data?.session_token) return capped;
   const plain = await request({}).catch(() => null);
