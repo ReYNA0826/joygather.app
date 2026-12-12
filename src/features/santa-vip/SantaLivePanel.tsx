@@ -142,9 +142,6 @@ export function SantaLivePanel() {
             <Mic aria-hidden /> Hablar con Santa
           </Button>
         )}
-        <p className="text-sm text-ivory/60">
-          1 crédito de LiveAvatar por minuto · máximo 20 minutos por sesión.
-        </p>
       </div>
       {message && (
         <p

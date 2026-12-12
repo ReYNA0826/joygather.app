@@ -123,8 +123,7 @@ function Room({ ownerId }: { ownerId: string }) {
           </h2>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
             Santa conversa en la tele con quien se acerque (usa el micrófono de la computadora de la
-            tele). Gasta 1 crédito de LiveAvatar por minuto (Santa de ElevenLabs); cada sesión dura
-            hasta 20 minutos.
+            tele).
           </p>
         </div>
         <div className="flex gap-2">
