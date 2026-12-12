@@ -12,6 +12,7 @@ import { isEffectsLevel } from "@/design-system/effects/effects-prefs";
 import { isLanguage } from "@/lib/i18n";
 import { useSignOut } from "@/features/auth/AuthListener";
 import { adminRoleQuery } from "@/features/admin/api";
+import { SantaVipNavButton, SantaVipTopBarButton } from "@/features/santa-vip/SantaVipShortcut";
 import { notificationsQuery, unreadCount } from "@/features/notifications/api";
 import { useAppUser } from "./use-app-user";
 import { languageSyncAction } from "./preference-sync";
@@ -97,6 +98,7 @@ function AppShellContent() {
       <aside className="app-sidebar sticky top-0 hidden h-screen flex-col border-r border-border px-4 py-6 lg:flex">
         <Link to="/" aria-label="JoyGather" className="px-3"><Wordmark /></Link>
         <CreateMagicButton className="mt-8" />
+        <SantaVipNavButton isAdmin={isAdmin} className="mt-3" />
         <nav aria-label={t("shell.nav")} className="mt-8 flex min-h-0 flex-col gap-1 overflow-y-auto">
           {NAV.map(({ to, key, icon: Icon, exact }) => (
             <Link key={to} to={to} activeOptions={{ exact }} className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}>
@@ -144,6 +146,7 @@ function AppShellContent() {
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-2 border-b border-border bg-background/85 px-4 backdrop-blur-md lg:hidden">
           <Link to="/" aria-label="JoyGather" className="min-w-0"><Wordmark /></Link>
           <div className="flex shrink-0 items-center gap-1">
+            <SantaVipTopBarButton isAdmin={isAdmin} />
             <LanguageSelector />
             <Button asChild variant="ghost" size="icon" className="min-h-11 min-w-11 rounded-full">
               <Link to="/app/welcome" aria-label={t("nav.jolly")}><Bot /></Link>

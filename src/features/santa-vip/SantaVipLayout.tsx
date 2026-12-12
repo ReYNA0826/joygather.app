@@ -32,6 +32,13 @@ export function SantaVipLayout() {
               Inicio
             </Link>
             <Link
+              to="/santa-vip/live"
+              className={tab}
+              activeProps={{ className: tabActive, "aria-current": "page" }}
+            >
+              Santa en vivo
+            </Link>
+            <Link
               to="/santa-vip/control"
               className={tab}
               activeProps={{ className: tabActive, "aria-current": "page" }}

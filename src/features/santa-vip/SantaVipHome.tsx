@@ -69,12 +69,12 @@ function Home({ ownerId }: { ownerId: string }) {
             pantalla» una vez.
           </p>
         </a>
-        <Link to="/santa-vip/control" hash="santa-en-vivo" className={card}>
+        <Link to="/santa-vip/live" className={card}>
           <Mic className="size-8 text-champagne" aria-hidden />
           <h2 className="font-display text-2xl text-ivory">Santa en vivo</h2>
           <p className="text-sm text-ivory/70">
-            Santa conversa con el equipo con la voz de Jerry B. Santa (agente de ElevenLabs). Se
-            inicia y se termina desde el Cuarto de control.
+            Ve y habla con el avatar en vivo de Santa aquí mismo, con la voz de Jerry B. Santa. Para
+            la tele, inícialo desde el Cuarto de control.
           </p>
         </Link>
       </div>
