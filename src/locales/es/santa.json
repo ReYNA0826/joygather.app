@@ -180,7 +180,7 @@
     "title": "Invitar y empezar: cuentas y QR",
     "santa": "Amigo Secreto: el organizador crea el grupo, define presupuesto, fechas y plazo, y comparte el enlace por WhatsApp o QR. Cada participante necesita su cuenta JoyGather para ver su asignación privada y su lista de deseos. El organizador configura exclusiones y hace el sorteo cuando están todos (mínimo 3).",
     "elephant": "Elefante Blanco: el anfitrión crea la partida con su cuenta y pulsa Empezar cuando los invitados están dentro. Los invitados entran por QR con su nombre, sin crear cuenta JoyGather. Cada teléfono conserva su plaza; varias pestañas del mismo navegador no son participantes distintos.",
-    "public": "El enlace público para invitados es https://joygather.app/we/join?code= seguido del código de la partida. No requiere iniciar sesión en Lovable; un QR de vista previa privada no es el enlace para enviar al equipo.",
+    "public": "El enlace público para invitados es https://www.joygather.app/we/join?code= seguido del código de la partida. No requiere iniciar sesión en Lovable; un QR de vista previa privada no es el enlace para enviar al equipo.",
     "draft": "Los datos de este borrador están separados de tu app y no se publican al aceptarlo. No envíes QR de partidas de ejemplo como invitaciones reales."
   },
   "messages": {

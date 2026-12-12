@@ -1,5 +1,5 @@
-/** Production domain — chosen, not yet connected. */
-export const SITE_URL = "https://joygather.app";
+/** Production domain. www is the main address; joygather.app (no www) redirects to it. */
+export const SITE_URL = "https://www.joygather.app";
 
 /**
  * Hosts Lovable serves previews and drafts from (the editor's embedded preview uses
@@ -31,7 +31,7 @@ export function isTestDeployHost(hostname: string): boolean {
 
 /**
  * Absolute URL for shareable links (invites, QR codes), canonical and og:url.
- * Always joygather.app, also from Lovable previews: previews are private and ask guests to sign in to
+ * Always www.joygather.app, also from Lovable previews: previews are private and ask guests to sign in to
  * Lovable, while every surface shares one backend, so the production link opens the same game/data.
  * Only localhost and Vercel test deployments (*.vercel.app) keep their own origin.
  */

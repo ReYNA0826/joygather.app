@@ -63,16 +63,16 @@ import { publicUrl, SITE_URL } from "@/lib/site";
 
 describe("public links", () => {
   it("use joygather.app from Lovable previews and keep only localhost local", () => {
-    expect(publicUrl("/join", { hostname: "id-preview--x.lovable.app", origin: "https://id-preview--x.lovable.app" })).toBe("https://joygather.app/join");
+    expect(publicUrl("/join", { hostname: "id-preview--x.lovable.app", origin: "https://id-preview--x.lovable.app" })).toBe("https://www.joygather.app/join");
     expect(publicUrl("/join", { hostname: "localhost", origin: "http://localhost:8080" })).toBe("http://localhost:8080/join");
   });
   it("keep Vercel test deployments on their own origin, without trusting look-alike hosts", () => {
     expect(publicUrl("/join", { hostname: "joygather-test.vercel.app", origin: "https://joygather-test.vercel.app" })).toBe("https://joygather-test.vercel.app/join");
-    expect(publicUrl("/join", { hostname: "vercel.app.evil.com", origin: "https://vercel.app.evil.com" })).toBe("https://joygather.app/join");
-    expect(publicUrl("/join", { hostname: "evilvercel.app", origin: "https://evilvercel.app" })).toBe("https://joygather.app/join");
+    expect(publicUrl("/join", { hostname: "vercel.app.evil.com", origin: "https://vercel.app.evil.com" })).toBe("https://www.joygather.app/join");
+    expect(publicUrl("/join", { hostname: "evilvercel.app", origin: "https://evilvercel.app" })).toBe("https://www.joygather.app/join");
   });
   it("use joygather.app elsewhere and on the server", () => {
-    expect(publicUrl("/join", { hostname: "joygather.app", origin: "https://joygather.app" })).toBe("https://joygather.app/join");
+    expect(publicUrl("/join", { hostname: "www.joygather.app", origin: "https://www.joygather.app" })).toBe("https://www.joygather.app/join");
     expect(publicUrl("/join", null)).toBe(`${SITE_URL}/join`);
   });
 });

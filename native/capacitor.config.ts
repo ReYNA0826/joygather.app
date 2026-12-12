@@ -9,9 +9,9 @@ const config: CapacitorConfig = {
   webDir: 'www',
   backgroundColor: '#103B30',
   server: {
-    url: 'https://joygather.app',
+    url: 'https://www.joygather.app',
     errorPath: 'offline.html',
-    // Sin esto, la redirección entre joygather.app y www.joygather.app abriría el navegador del teléfono.
+    // www es la dirección principal. Se permite también joygather.app para que un enlace sin www no abra el navegador del teléfono.
     allowNavigation: ['joygather.app', 'www.joygather.app'],
   },
   ios: { contentInset: 'always' },

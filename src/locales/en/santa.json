@@ -180,7 +180,7 @@
     "title": "Invite and start: accounts and QR",
     "santa": "Secret Santa: the organizer creates the group, sets budget, dates and deadline, then shares the link through WhatsApp or QR. Each participant needs a JoyGather account for their private assignment and wishlist. The organizer sets exclusions and runs the draw when everyone is in (at least 3).",
     "elephant": "White Elephant: the host creates the game with their account and presses Start when guests are in. Guests join through QR with their name, without a JoyGather account. Each phone keeps its seat; multiple tabs in the same browser are not separate participants.",
-    "public": "The public guest link is https://joygather.app/we/join?code= followed by the game code. It does not require a Lovable login; a private preview QR is not the link to send your team.",
+    "public": "The public guest link is https://www.joygather.app/we/join?code= followed by the game code. It does not require a Lovable login; a private preview QR is not the link to send your team.",
     "draft": "This draft’s data is separate from your app and is not published when accepted. Do not send example-game QR codes as real invitations."
   },
   "messages": {

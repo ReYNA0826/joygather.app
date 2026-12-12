@@ -8,7 +8,7 @@ describe("guest QR destination", () => {
     const url = new URL(
       publicUrl("/we/join?code=ABC123", { origin, hostname: new URL(origin).hostname }),
     );
-    expect(url.origin).toBe("https://joygather.app");
+    expect(url.origin).toBe("https://www.joygather.app");
     expect(url.pathname).toBe("/we/join");
     expect(url.searchParams.get("code")).toBe("ABC123");
   });
