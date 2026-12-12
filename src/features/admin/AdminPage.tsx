@@ -5,6 +5,7 @@ import { CalendarHeart, CreditCard, Dices, Gift, Loader2, Mail, RefreshCw, Shiel
 import { Button } from "@/components/ui/button";
 import { useLocalizedMeta } from "@/app/language";
 import { useAppUser } from "@/features/app/use-app-user";
+import { SantaVipShortcut } from "@/features/santa-vip/SantaVipShortcut";
 import { adminOverviewQuery, adminRoleQuery, type AdminOverview } from "./api";
 
 const panel = "rounded-2xl border border-border bg-card/50 p-5 sm:p-6";
@@ -42,6 +43,8 @@ export function AdminPage() {
           <RefreshCw className={overview.isFetching ? "animate-spin" : undefined} aria-hidden /> {t("refresh")}
         </Button>
       </header>
+
+      <SantaVipShortcut />
 
       {overview.isPending && <p role="status" className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" aria-hidden /> {t("loading")}</p>}
       {overview.isError && <p role="alert" className="text-destructive">{t("error")}</p>}
