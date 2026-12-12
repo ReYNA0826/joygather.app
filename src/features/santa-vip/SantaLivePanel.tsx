@@ -34,7 +34,6 @@ export function SantaLivePanel() {
   const sessionIdRef = useRef<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
-  const [caption, setCaption] = useState<string>("");
 
   const cleanup = () => {
     const s = sessionRef.current;
@@ -51,7 +50,6 @@ export function SantaLivePanel() {
     if (status === "connecting" || status === "live") return;
     setStatus("connecting");
     setMessage(null);
-    setCaption("");
     const res = await startSantaLive().catch(() => null);
     if (!res || !res.ok) {
       setMessage(ERRORS[res && !res.ok ? res.error : "unavailable"] ?? ERRORS["unavailable"]!);
@@ -68,10 +66,6 @@ export function SantaLivePanel() {
       session.on("session.stream_ready", () => {
         if (videoRef.current) session.attach(videoRef.current);
         setStatus("live");
-      });
-      session.on("avatar.transcription", (e) => {
-        const text = (e as { text?: string } | undefined)?.text;
-        if (text) setCaption(text);
       });
       session.on("session.disconnected", () => {
         if (sessionRef.current !== session) return;
@@ -121,14 +115,6 @@ export function SantaLivePanel() {
               </>
             )}
           </div>
-        )}
-        {status === "live" && caption && (
-          <p
-            aria-live="polite"
-            className="absolute inset-x-4 bottom-4 mx-auto max-w-3xl rounded-xl bg-black/60 px-4 py-2 text-center text-base text-ivory backdrop-blur sm:text-lg"
-          >
-            {caption}
-          </p>
         )}
       </div>
 
