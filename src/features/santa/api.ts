@@ -1,7 +1,7 @@
 import { queryOptions, useMutation, useQueryClient } from "@tanstack/react-query";
 import { supabase } from "@/integrations/supabase/client";
 import type { Database } from "@/integrations/supabase/types";
-import { toUtc, type GroupForm, type WishForm, type DrawResult } from "./schema";
+import { isAmount, toUtc, type GroupForm, type WishForm, type DrawResult } from "./schema";
 
 export type Group = Database["public"]["Tables"]["ss_groups"]["Row"];
 export type Participant = Database["public"]["Tables"]["ss_participants"]["Row"];
@@ -59,7 +59,8 @@ export function groupRow(v: GroupForm) {
     name: v.name,
     celebration_id: v.celebration_id || null,
     budget_min: v.budget_min ? Number(v.budget_min) : null,
-    budget_max: v.budget_max ? Number(v.budget_max) : null,
+    budget_max: isAmount(v.budget_max) ? Number(v.budget_max) : null,
+    budget_max_note: v.budget_max.trim() && !isAmount(v.budget_max) ? v.budget_max.trim() : null,
     currency: v.currency,
     exchange_at: toUtc(v.exchange_date, v.exchange_time, v.timezone, "12:00")?.toISOString() ?? null,
     signup_deadline: toUtc(v.deadline_date, v.deadline_time, v.timezone, "23:59")?.toISOString() ?? null,

@@ -9,7 +9,7 @@ export function groupFormValues(group: Group): GroupForm {
   return {
     name: group.name, celebration_id: group.celebration_id ?? '',
     budget_min: group.budget_min == null ? '' : String(group.budget_min),
-    budget_max: group.budget_max == null ? '' : String(group.budget_max), currency: group.currency,
+    budget_max: group.budget_max_note ?? (group.budget_max == null ? '' : String(group.budget_max)), currency: group.currency,
     timezone: group.timezone, exchange_date: exchange?.date ?? '', exchange_time: exchange?.time ?? '',
     deadline_date: deadline?.date ?? '', deadline_time: deadline?.time ?? '',
   };

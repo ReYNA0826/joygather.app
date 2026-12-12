@@ -35,15 +35,16 @@ import { groupSchema, wishSchema, JOIN_ERRORS, type DrawResult, type GroupForm, 
 const errCls = "text-sm text-[hsl(0_85%_75%)]";
 const card = "rounded-2xl border border-border bg-card/50 p-5";
 
-function money(g: Pick<Group, "budget_min" | "budget_max" | "currency">, lang: string) {
+function money(g: Pick<Group, "budget_min" | "budget_max" | "currency"> & { budget_max_note?: string | null }, lang: string) {
   const f = (n: number) => new Intl.NumberFormat(lang, { style: "currency", currency: g.currency, maximumFractionDigits: 2 }).format(n);
+  if (g.budget_max_note) return g.budget_min != null ? `${f(g.budget_min)} – ${g.budget_max_note}` : g.budget_max_note;
   if (g.budget_min != null && g.budget_max != null) return `${f(g.budget_min)} – ${f(g.budget_max)}`;
   if (g.budget_max != null) return `≤ ${f(g.budget_max)}`;
   if (g.budget_min != null) return `≥ ${f(g.budget_min)}`;
   return null;
 }
 
-export function GroupFacts({ g }: { g: Pick<Group, "budget_min" | "budget_max" | "currency" | "exchange_at" | "signup_deadline" | "timezone"> }) {
+export function GroupFacts({ g }: { g: Pick<Group, "budget_min" | "budget_max" | "currency" | "exchange_at" | "signup_deadline" | "timezone"> & { budget_max_note?: string | null } }) {
   const { t, i18n } = useTranslation("santa");
   const budget = money(g, i18n.language);
   const fmt = (iso: string) => formatInZone(iso, g.timezone, i18n.language, { dateStyle: "medium", timeStyle: "short" });
@@ -129,7 +130,7 @@ function CreateGroup({ ownerId, onCancel, group }: { ownerId: string; onCancel: 
         options={[{ value: "", label: t("create.noCelebration") }, ...(celebrations.data ?? (group?.celebration_id ? [{ id: group.celebration_id, title: t("edit.linkedCelebration") }] : [])).map((c) => ({ value: c.id, label: c.title }))]} />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <TextField form={form} name="budget_min" inputMode="decimal" label={t("create.budgetMin")} />
-        <TextField form={form} name="budget_max" inputMode="decimal" label={t("create.budgetMax")} />
+        <TextField form={form} name="budget_max" label={t("create.budgetMax")} hint={t("create.budgetMaxHint")} autoComplete="off" />
         <SelectField form={form} name="currency" label={t("create.currency")} options={["USD", "EUR", "MXN", "COP", "ARS", "GBP"].map((c) => ({ value: c, label: c }))} />
       </div>
       <div className="grid grid-cols-2 gap-3">
@@ -462,7 +463,7 @@ export function SantaJoinPage({ code }: { code: string }) {
     queryFn: async () => {
       const { data, error } = await supabase.rpc("ss_group_by_code", { _code: code });
       if (error) throw new Error(error.message);
-      return data as unknown as (Pick<Group, "id" | "name" | "status" | "signup_deadline" | "exchange_at" | "timezone" | "budget_min" | "budget_max" | "currency"> & { joined: boolean }) | null;
+      return data as unknown as (Pick<Group, "id" | "name" | "status" | "signup_deadline" | "exchange_at" | "timezone" | "budget_min" | "budget_max" | "budget_max_note" | "currency"> & { joined: boolean }) | null;
     },
     retry: false,
   });
@@ -516,7 +517,7 @@ export function SantaJoinPage({ code }: { code: string }) {
 function toGroupForm(g: Group): GroupForm {
   const ex = g.exchange_at ? utcToZoned(g.exchange_at, g.timezone) : null;
   const dl = g.signup_deadline ? utcToZoned(g.signup_deadline, g.timezone) : null;
-  return { name: g.name, celebration_id: g.celebration_id ?? "", budget_min: g.budget_min != null ? String(g.budget_min) : "", budget_max: g.budget_max != null ? String(g.budget_max) : "",
+  return { name: g.name, celebration_id: g.celebration_id ?? "", budget_min: g.budget_min != null ? String(g.budget_min) : "", budget_max: g.budget_max_note ?? (g.budget_max != null ? String(g.budget_max) : ""),
     currency: g.currency, exchange_date: ex?.date ?? "", exchange_time: ex?.time ?? "", deadline_date: dl?.date ?? "", deadline_time: dl?.time ?? "", timezone: g.timezone };
 }
 
@@ -543,7 +544,7 @@ function EditGroup({ g }: { g: Group }) {
         options={[{ value: "", label: t("create.noCelebration") }, ...(celebrations.data ?? []).map((c) => ({ value: c.id, label: c.title }))]} />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <TextField form={form} name="budget_min" inputMode="decimal" label={t("create.budgetMin")} />
-        <TextField form={form} name="budget_max" inputMode="decimal" label={t("create.budgetMax")} />
+        <TextField form={form} name="budget_max" label={t("create.budgetMax")} hint={t("create.budgetMaxHint")} autoComplete="off" />
         <SelectField form={form} name="currency" label={t("create.currency")} options={["USD", "EUR", "MXN", "COP", "ARS", "GBP"].map((c) => ({ value: c, label: c }))} />
       </div>
       <div className="grid grid-cols-2 gap-3">

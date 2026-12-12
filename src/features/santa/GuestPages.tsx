@@ -33,6 +33,7 @@ type GroupFactsData = Pick<
   | "status"
   | "budget_min"
   | "budget_max"
+  | "budget_max_note"
   | "currency"
   | "exchange_at"
   | "signup_deadline"

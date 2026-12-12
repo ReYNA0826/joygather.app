@@ -10,7 +10,8 @@ export const groupSchema = z
     name: z.string().trim().min(1, "required").max(100, "tooLong"),
     celebration_id: z.string(),
     budget_min: money,
-    budget_max: money,
+    // A number, or free text such as "Sin límite".
+    budget_max: z.string().trim().max(60, "tooLong").refine((v) => !/[\u0000-\u001f\u007f]/.test(v), "tooLong"),
     currency: z.string().regex(/^[A-Z]{3}$/),
     exchange_date: optDate,
     exchange_time: optTime,
@@ -27,11 +28,16 @@ export type GroupForm = z.infer<typeof groupSchema>;
 /** Budget min ≤ max, and the sign-up deadline must come before the exchange. */
 export function groupRuleProblem(v: Pick<GroupForm, "budget_min" | "budget_max" | "exchange_date" | "exchange_time" | "deadline_date" | "deadline_time" | "timezone">):
   { field: keyof GroupForm; message: string } | null {
-  if (v.budget_min && v.budget_max && Number(v.budget_min) > Number(v.budget_max)) return { field: "budget_max", message: "budgetOrder" };
+  if (v.budget_min && isAmount(v.budget_max) && Number(v.budget_min) > Number(v.budget_max)) return { field: "budget_max", message: "budgetOrder" };
   const ex = toUtc(v.exchange_date, v.exchange_time, v.timezone, "12:00");
   const dl = toUtc(v.deadline_date, v.deadline_time, v.timezone, "23:59");
   if (ex && dl && dl.getTime() >= ex.getTime()) return { field: "deadline_date", message: "deadlineOrder" };
   return null;
+}
+
+/** True when the max budget field holds a plain amount rather than free text. */
+export function isAmount(v: string): boolean {
+  return /^\d+(\.\d{1,2})?$/.test(v.trim()) && Number(v) <= 1_000_000;
 }
 
 export function toUtc(date: string, time: string, tz: string, fallbackTime: string): Date | null {

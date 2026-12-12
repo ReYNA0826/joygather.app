@@ -26,7 +26,7 @@ vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: (table: str
 
 const group: Group = {
   id: 'group-1', owner_id: 'owner', name: 'Winter exchange', status: 'open', celebration_id: null,
-  budget_min: 0, budget_max: 25, currency: 'USD', timezone: 'America/New_York',
+  budget_min: 0, budget_max: 25, budget_max_note: null, currency: 'USD', timezone: 'America/New_York',
   exchange_at: '2026-12-25T17:00:00+00:00', signup_deadline: '2026-12-20T23:00:00+00:00',
   join_code: 'EXAMPLE', drawn_at: null, created_at: '2026-12-01T00:00:00Z', updated_at: '2026-12-01T00:00:00Z',
 };

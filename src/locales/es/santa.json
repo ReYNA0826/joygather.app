@@ -38,7 +38,8 @@
     "deadlineDate": "Inscripción hasta",
     "deadlineTime": "Hora límite",
     "timezone": "Zona horaria",
-    "submit": "Crear grupo"
+    "submit": "Crear grupo",
+    "budgetMaxHint": "Un monto o un texto, por ejemplo «Sin límite»."
   },
   "invite": {
     "title": "Invita a los participantes",

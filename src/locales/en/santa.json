@@ -38,7 +38,8 @@
     "deadlineDate": "Sign up by",
     "deadlineTime": "Deadline time",
     "timezone": "Time zone",
-    "submit": "Create group"
+    "submit": "Create group",
+    "budgetMaxHint": "An amount or text, e.g. “No limit”."
   },
   "invite": {
     "title": "Invite participants",

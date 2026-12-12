@@ -1290,6 +1290,7 @@ export type Database = {
       ss_groups: {
         Row: {
           budget_max: number | null
+          budget_max_note: string | null
           budget_min: number | null
           celebration_id: string | null
           created_at: string
@@ -1308,6 +1309,7 @@ export type Database = {
         ComputedFields: never
         Insert: {
           budget_max?: number | null
+          budget_max_note?: string | null
           budget_min?: number | null
           celebration_id?: string | null
           created_at?: string
@@ -1325,6 +1327,7 @@ export type Database = {
         }
         Update: {
           budget_max?: number | null
+          budget_max_note?: string | null
           budget_min?: number | null
           celebration_id?: string | null
           created_at?: string

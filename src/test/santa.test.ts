@@ -12,3 +12,19 @@ describe("Secret Santa group rules", () => {
     expect(groupRuleProblem({ ...base, exchange_date: "2027-12-24", deadline_date: "2027-12-20" })).toBeNull();
   });
 });
+
+describe("max budget as free text", () => {
+  it("accepts text and skips the min ≤ max rule for it", async () => {
+    const { isAmount, groupRuleProblem: rule } = await import("@/features/santa/schema");
+    const { groupRow } = await import("@/features/santa/api");
+    expect(isAmount("150")).toBe(true);
+    expect(isAmount("Sin límite")).toBe(false);
+    expect(rule({ ...base, budget_min: "100", budget_max: "Sin límite" })).toBeNull();
+    const row = groupRow({ ...base, name: "x", celebration_id: "", currency: "USD", budget_min: "100", budget_max: "Sin límite" });
+    expect(row.budget_max).toBeNull();
+    expect(row.budget_max_note).toBe("Sin límite");
+    const numeric = groupRow({ ...base, name: "x", celebration_id: "", currency: "USD", budget_min: "", budget_max: "150" });
+    expect(numeric.budget_max).toBe(150);
+    expect(numeric.budget_max_note).toBeNull();
+  });
+});
