@@ -31,7 +31,12 @@ async function call<T>(key: string, path: string, init?: RequestInit): Promise<T
     headers: { "X-API-KEY": key, "Content-Type": "application/json", ...(init?.headers ?? {}) },
     signal: AbortSignal.timeout(10000),
   });
-  if (!res.ok) throw new Error(`liveavatar_${res.status}`);
+  if (!res.ok) {
+    // Log LiveAvatar's own reason (never the key) so a failed start can be diagnosed.
+    const detail = await res.text().catch(() => "");
+    console.warn("[santa-live]", init?.method ?? "GET", path, res.status, detail.slice(0, 500));
+    throw new Error(`liveavatar_${res.status}`);
+  }
   return (await res.json()) as T;
 }
 
