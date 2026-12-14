@@ -57,6 +57,23 @@ function rememberGuestToken(code: string, token: string) {
     /* storage blocked */
   }
 }
+/** "This link is mine" on this device: set when joining here or after answering the identity question. */
+const mineKey = (token: string) => `jg-santa-mine:${token}`;
+function markMine(code: string, token: string) {
+  rememberGuestToken(code, token);
+  try {
+    localStorage.setItem(mineKey(token), "1");
+  } catch {
+    /* storage blocked: the question is simply asked again next time */
+  }
+}
+function isMine(token: string): boolean {
+  try {
+    return localStorage.getItem(mineKey(token)) === "1";
+  } catch {
+    return false;
+  }
+}
 function storedGuestToken(code: string): string | null {
   try {
     const v = localStorage.getItem(storeKey(code));
@@ -156,7 +173,7 @@ export function SantaGuestJoinPage({ code }: { code: string }) {
     join.mutate(n, {
       onSuccess: (r) => {
         if (r.token) {
-          rememberGuestToken(code, r.token);
+          markMine(code, r.token);
           void navigate({
             to: "/santa/me/$token",
             params: { token: r.token },
@@ -253,9 +270,11 @@ export function SantaGuestPage({ token, isNew }: { token: string; isNew: boolean
   const { t } = useTranslation("santa");
   useLocalizedMeta(`${t("title")} · JoyGather`, t("intro"));
   const q = useQuery(guestViewQuery(token));
+  // A link forwarded to the wrong person must not reveal someone else's draw, nor be remembered as theirs.
+  const [answer, setAnswer] = useState<"yes" | "no" | null>(() => (isMine(token) ? "yes" : null));
   useEffect(() => {
-    if (q.data) rememberGuestToken(q.data.group.join_code, token);
-  }, [q.data, token]);
+    setAnswer(isMine(token) ? "yes" : null);
+  }, [token]);
   if (q.isPending)
     return (
       <div className={page}>
@@ -279,6 +298,27 @@ export function SantaGuestPage({ token, isNew }: { token: string; isNew: boolean
     );
   const v = q.data;
   const drawn = v.group.status === "drawn";
+  if (answer !== "yes")
+    return (
+      <div className={page}>
+        <header className="space-y-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-champagne">
+            {t(`status.${v.group.status}`)}
+          </p>
+          <h1 className="break-words text-3xl text-ivory">{v.group.name}</h1>
+        </header>
+        <IdentityCheck
+          name={v.me}
+          denied={answer === "no"}
+          onYes={() => {
+            markMine(v.group.join_code, token);
+            setAnswer("yes");
+          }}
+          onNo={() => setAnswer("no")}
+          onBack={() => setAnswer(null)}
+        />
+      </div>
+    );
   return (
     <div className={page}>
       <header className="space-y-2">
@@ -322,6 +362,53 @@ export function SantaGuestPage({ token, isNew }: { token: string; isNew: boolean
       <GuestWishlist token={token} items={v.wishlist} />
       {!isNew && drawn && <SaveLink token={token} groupName={v.group.name} highlight={false} />}
     </div>
+  );
+}
+
+/** "Are you <name>?" — shown before anything personal when this device has not confirmed the link yet. */
+function IdentityCheck({
+  name,
+  denied,
+  onYes,
+  onNo,
+  onBack,
+}: {
+  name: string;
+  denied: boolean;
+  onYes: () => void;
+  onNo: () => void;
+  onBack: () => void;
+}) {
+  const { t } = useTranslation("santa");
+  if (denied)
+    return (
+      <section className={cn(card, "space-y-3 text-center")} role="alert">
+        <h2 className="text-2xl text-ivory">{t("guest.notYoursTitle")}</h2>
+        <p className="text-sm text-ivory/85">{t("guest.notYoursBody", { name })}</p>
+        <Button variant="ghost" onClick={onBack}>
+          {t("guest.notYoursBack", { name })}
+        </Button>
+      </section>
+    );
+  return (
+    <section
+      className={cn(card, "glow-warm space-y-4 border-champagne/60 text-center")}
+      aria-labelledby="guest-identity-h"
+    >
+      <p className="text-sm text-muted-foreground">{t("guest.identityEyebrow")}</p>
+      <h2 id="guest-identity-h" className="break-words font-display text-3xl text-champagne">
+        {t("guest.identityTitle", { name })}
+      </h2>
+      <p className="text-sm text-ivory/85">{t("guest.identityBody", { name })}</p>
+      <div className="grid gap-2">
+        <Button className="min-h-11 w-full whitespace-normal" onClick={onYes}>
+          {t("guest.identityYes", { name })}
+        </Button>
+        <Button variant="outline" className="min-h-11 w-full bg-transparent" onClick={onNo}>
+          {t("guest.identityNo")}
+        </Button>
+      </div>
+    </section>
   );
 }
 

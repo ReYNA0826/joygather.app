@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { ArrowLeft, Ban, Check, Gift, Link2, Loader2, Lock, Plus, ShieldCheck, Shuffle, Trash2, UserMinus, Users } from "lucide-react";
+import { ArrowLeft, Ban, Check, Copy, Gift, Loader2, Lock, MessageCircle, MessageSquare, Plus, Send, ShieldCheck, Shuffle, Trash2, UserMinus, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -22,7 +22,7 @@ import { browserTimeZone, formatInZone, listTimeZones, utcToZoned } from "@/lib/
 import { guestJoinUrl, guestUrl } from "./guest-links";
 import { SharePanel } from "@/features/sharing/SharePanel";
 import { JoinGuide } from "@/features/sharing/JoinGuide";
-import { composeLines } from "@/features/sharing/links";
+import { composeLines, smsHref, whatsappHref, withLink } from "@/features/sharing/links";
 import { cn } from "@/lib/utils";
 import { SantaMessages, SantaModerationQueue } from "./Messages.tsx"; // explicit extension: messages.ts sits beside it and macOS ignores case
 import {
@@ -213,6 +213,7 @@ function OrganizerPanel({ g, participants, meJoined }: { g: Group; participants:
   const guestLinks = useQuery({ ...guestLinksQuery(g.id) });
   const open = g.status === "open";
   const [editing, setEditing] = useState(false);
+  const [sendFor, setSendFor] = useState<string | null>(null);
   const groupUrl = joinUrl;
   const fmt = (iso: string) => formatInZone(iso, g.timezone, i18n.language, { dateStyle: "medium", timeStyle: "short" });
   const budget = money(g, i18n.language);
@@ -257,12 +258,17 @@ function OrganizerPanel({ g, participants, meJoined }: { g: Group; participants:
               <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-background/40 px-3 py-2">
                 <span className="truncate text-ivory">{p.display_name}{guestToken && <span className="ml-2 text-xs text-muted-foreground">{t("guest.noAccountTag")}</span>}</span>
                 <span className="flex items-center gap-1">
-                {guestToken && <CopyGuestLink url={guestUrl(guestToken)} name={p.display_name} />}
+                {guestToken && (
+                  <Button size="sm" variant="ghost" aria-expanded={sendFor === p.id} aria-label={`${t("guest.sendLink")} ${p.display_name}`} onClick={() => setSendFor(sendFor === p.id ? null : p.id)}>
+                    <Send aria-hidden /> {t("guest.send")}
+                  </Button>
+                )}
                 {open && (
                   <Confirm title={t("participants.removeTitle")} body={t("participants.removeBody", { name: p.display_name })} action={t("participants.remove")} onConfirm={() => remove.mutate(p.id)}
                     trigger={<Button size="sm" variant="ghost" aria-label={`${t("participants.remove")} ${p.display_name}`}><Trash2 aria-hidden /></Button>} />
                 )}
                 </span>
+                {guestToken && sendFor === p.id && <GuestLinkSender url={guestUrl(guestToken)} name={p.display_name} groupName={g.name} />}
               </li>
             ); })}
           </ul>
@@ -282,16 +288,30 @@ function OrganizerPanel({ g, participants, meJoined }: { g: Group; participants:
   );
 }
 
-function CopyGuestLink({ url, name }: { url: string; name: string }) {
+/** One guest's private link, sent with a message that names its owner so links don't get crossed. */
+function GuestLinkSender({ url, name, groupName }: { url: string; name: string; groupName: string }) {
   const { t } = useTranslation("santa");
+  const { t: tc } = useTranslation("common");
   const [copied, setCopied] = useState(false);
+  const message = t("guest.sendMessage", { name, group: groupName });
+  const content = { url, message, subject: t("guest.sendSubject", { name, group: groupName }) };
   const copy = async () => {
-    try { await navigator.clipboard.writeText(url); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { window.prompt(t("guest.copyLink"), url); }
+    const text = withLink(message, url);
+    try { await navigator.clipboard.writeText(text); setCopied(true); setTimeout(() => setCopied(false), 2500); } catch { window.prompt(t("guest.copyMessage"), text); }
   };
+  const link = "inline-flex min-h-11 items-center justify-center gap-2 rounded-md border border-border bg-background/40 px-3 text-sm text-ivory transition-colors hover:border-champagne/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne";
   return (
-    <Button size="sm" variant="ghost" onClick={() => void copy()} aria-label={`${t("guest.copyLink")} ${name}`}>
-      {copied ? <Check aria-hidden /> : <Link2 aria-hidden />} <span className="hidden sm:inline">{t(copied ? "guest.copied" : "guest.copyLink")}</span>
-    </Button>
+    <div className="col-span-2 space-y-3 border-t border-border pt-3" role="group" aria-label={`${t("guest.sendLink")} ${name}`}>
+      <p className="text-sm text-ivory">{t("guest.sendTitle", { name })}</p>
+      <p className="whitespace-pre-line break-words rounded-lg border border-border bg-background/40 p-3 text-xs text-ivory/85">{withLink(message, url)}</p>
+      <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <a className={link} href={whatsappHref(content)} target="_blank" rel="noopener noreferrer"><MessageCircle className="size-4" aria-hidden /> {tc("share.whatsapp")}</a>
+        <a className={link} href={smsHref(content)}><MessageSquare className="size-4" aria-hidden /> {tc("share.sms")}</a>
+        <Button type="button" className="col-span-2 min-h-11 sm:col-span-1" onClick={() => void copy()}>{copied ? <Check aria-hidden /> : <Copy aria-hidden />} {t(copied ? "guest.copied" : "guest.copyMessage")}</Button>
+      </div>
+      <p className="text-xs text-muted-foreground">{t("guest.sendHint", { name })}</p>
+      <p className="sr-only" aria-live="polite">{copied ? t("guest.copied") : ""}</p>
+    </div>
   );
 }
 
