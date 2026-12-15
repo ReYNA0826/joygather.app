@@ -129,6 +129,17 @@ function PreferencesCards() {
   );
 }
 
+/** The way into Plans. Shown in Profile (bottom tab) and Settings (gear) so nobody has to hunt for it. */
+function PlansCard() {
+  const { t: tb } = useTranslation("billing");
+  return (
+    <Card title={tb("title")}>
+      <p className="text-sm text-muted-foreground">{tb("settingsBody")}</p>
+      <Button asChild variant="outline" className="mt-4 bg-transparent"><Link to="/app/plans"><Crown aria-hidden /> {tb("title")}</Link></Button>
+    </Card>
+  );
+}
+
 export function ProfilePage() {
   const { t } = useTranslation("app");
   const { user } = useAppUser();
@@ -140,6 +151,7 @@ export function ProfilePage() {
         <p className="mt-2 break-all text-sm text-muted-foreground">{user.email}</p>
       </header>
       <Card title={t("account.yourName")}><NameForm /></Card>
+      <PlansCard />
       <PreferencesCards />
       <SignOutCard />
     </div>
@@ -149,7 +161,6 @@ export function ProfilePage() {
 export function SettingsPage() {
   const { t } = useTranslation("app");
   const { t: ta } = useTranslation("admin");
-  const { t: tb } = useTranslation("billing");
   const { user } = useAppUser();
   const adminRole = useQuery(adminRoleQuery(user.id));
   useLocalizedMeta(`${t("nav.settings")} · JoyGather`, t("account.settingsSubtitle"));
@@ -158,10 +169,7 @@ export function SettingsPage() {
       <h1 className="text-3xl text-ivory sm:text-4xl">{t("nav.settings")}</h1>
       <Card title={t("account.yourName")}><NameForm /></Card>
       <PreferencesCards />
-      <Card title={tb("title")}>
-        <p className="text-sm text-muted-foreground">{tb("settingsBody")}</p>
-        <Button asChild variant="outline" className="mt-4 bg-transparent"><Link to="/app/plans"><Crown aria-hidden /> {tb("title")}</Link></Button>
-      </Card>
+      <PlansCard />
       {adminRole.data === true && (
         <Card title={ta("title")}>
           <p className="text-sm text-muted-foreground">{ta("intro")}</p>
