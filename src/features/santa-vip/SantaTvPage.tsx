@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
-import { Gift, Sparkles, Star, Tv } from "lucide-react";
+import { Gift, MicOff, Sparkles, Star, Tv } from "lucide-react";
 import { programQuery, showQuery, signedVideoUrl } from "./api";
 import { startSantaLive, stopSantaLive } from "./live.functions";
 import type { Scene } from "./program";
@@ -31,7 +31,11 @@ const HEYGEN_TITLES: [RegExp, string][] = [
 ];
 
 export function slotOf(fileName: string) {
-  const base = fileName.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\.(mp4|webm|mov)$/, "");
+  const base = fileName
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/\.(mp4|webm|mov)$/, "");
   if (/^(welcome|farewell|exc26-\d{2})$/.test(base)) return base;
   return HEYGEN_TITLES.find(([re]) => re.test(base))?.[1] ?? base;
 }
@@ -174,7 +178,8 @@ export function SceneView({
   ownerId: string;
 }) {
   if (scene.kind === "black") return <Stage dark>{null}</Stage>;
-  if (scene.kind === "live") return <LiveScene event={event} ownerId={ownerId} />;
+  if (scene.kind === "live")
+    return <LiveScene event={event} ownerId={ownerId} muted={scene.muted === true} />;
   if (scene.kind === "video")
     return <VideoScene ownerId={ownerId} slot={scene.slot} event={event} />;
   if (scene.kind === "gift") {
@@ -305,6 +310,7 @@ type LiveSession = {
   stop(): Promise<void>;
   attach(el: HTMLMediaElement): void;
   on(event: string, cb: (...args: unknown[]) => void): void;
+  voiceChat: { mute(): Promise<void>; unmute(): Promise<void> };
 };
 type LiveSdk = {
   LiveAvatarSession: new (token: string, opts: Record<string, unknown>) => LiveSession;
@@ -318,8 +324,16 @@ const LIVE_ERRORS: Record<string, string> = {
   unavailable: "Santa no pudo conectarse. Prueba otra vez en un momento.",
 };
 
-function LiveScene({ event }: { event: typeof DEFAULT_EVENT; ownerId: string }) {
+function LiveScene({
+  event,
+  muted,
+}: {
+  event: typeof DEFAULT_EVENT;
+  ownerId: string;
+  muted: boolean;
+}) {
   const ref = useRef<HTMLVideoElement>(null);
+  const sessionRef = useRef<LiveSession | null>(null);
   const [status, setStatus] = useState<"connecting" | "live" | "error">("connecting");
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {
@@ -342,6 +356,7 @@ function LiveScene({ event }: { event: typeof DEFAULT_EVENT; ownerId: string }) 
           /* @vite-ignore */ LIVE_SDK_URL
         ) as Promise<LiveSdk>);
         session = new LiveAvatarSession(res.token, { voiceChat: {}, autoKeepAlive: true });
+        sessionRef.current = session;
         session.on("session.stream_ready", () => {
           if (ref.current && session) session.attach(ref.current);
           if (alive) setStatus("live");
@@ -364,10 +379,17 @@ function LiveScene({ event }: { event: typeof DEFAULT_EVENT; ownerId: string }) 
     })();
     return () => {
       alive = false;
+      sessionRef.current = null;
       if (session) void session.stop().catch(() => undefined);
       else if (sessionId) void stopSantaLive({ data: { sessionId } }).catch(() => undefined);
     };
   }, []);
+  // The control room pauses or resumes Santa's hearing; applied once he is live and on every change.
+  useEffect(() => {
+    const s = sessionRef.current;
+    if (status !== "live" || !s) return;
+    void (muted ? s.voiceChat.mute() : s.voiceChat.unmute()).catch(() => undefined);
+  }, [muted, status]);
   if (status === "error") {
     return (
       <Stage>
@@ -380,6 +402,15 @@ function LiveScene({ event }: { event: typeof DEFAULT_EVENT; ownerId: string }) 
   return (
     <main className="fixed inset-0 z-[1000] bg-black">
       <video ref={ref} autoPlay playsInline className="h-full w-full object-cover" />
+      {status === "live" && muted && (
+        <span
+          role="img"
+          aria-label="Micrófono en pausa"
+          className="absolute bottom-6 right-6 rounded-full bg-black/55 p-3 text-ivory/80"
+        >
+          <MicOff className="size-7" aria-hidden />
+        </span>
+      )}
       {status === "connecting" && (
         <div className="absolute inset-0">
           <Stage>

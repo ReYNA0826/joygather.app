@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Loader2, Mic, PhoneOff, Sparkles } from "lucide-react";
+import { Loader2, Mic, MicOff, PhoneOff, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { startSantaLive, stopSantaLive } from "./live.functions";
 
@@ -13,6 +13,7 @@ type LiveSession = {
   stop(): Promise<void>;
   attach(el: HTMLMediaElement): void;
   on(event: string, cb: (...args: unknown[]) => void): void;
+  voiceChat: { mute(): Promise<void>; unmute(): Promise<void> };
 };
 type LiveSdk = {
   LiveAvatarSession: new (token: string, opts: Record<string, unknown>) => LiveSession;
@@ -34,6 +35,7 @@ export function SantaLivePanel() {
   const sessionIdRef = useRef<string | null>(null);
   const [status, setStatus] = useState<Status>("idle");
   const [message, setMessage] = useState<string | null>(null);
+  const [muted, setMuted] = useState(false);
 
   const cleanup = () => {
     const s = sessionRef.current;
@@ -50,6 +52,7 @@ export function SantaLivePanel() {
     if (status === "connecting" || status === "live") return;
     setStatus("connecting");
     setMessage(null);
+    setMuted(false);
     const res = await startSantaLive().catch(() => null);
     if (!res || !res.ok) {
       setMessage(ERRORS[res && !res.ok ? res.error : "unavailable"] ?? ERRORS["unavailable"]!);
@@ -80,6 +83,15 @@ export function SantaLivePanel() {
       setMessage(ERRORS["unavailable"]!);
       setStatus("error");
     }
+  };
+
+  // Pause Santa's hearing while the room is noisy; he keeps showing and can finish talking.
+  const toggleMute = () => {
+    const s = sessionRef.current;
+    if (!s) return;
+    const next = !muted;
+    setMuted(next);
+    void (next ? s.voiceChat.mute() : s.voiceChat.unmute()).catch(() => setMuted(!next));
   };
 
   const stop = () => {
@@ -119,6 +131,24 @@ export function SantaLivePanel() {
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
+        {status === "live" && (
+          <Button
+            size="lg"
+            variant={muted ? "default" : "outline"}
+            aria-pressed={muted}
+            onClick={toggleMute}
+          >
+            {muted ? (
+              <>
+                <Mic aria-hidden /> Activar micrófono
+              </>
+            ) : (
+              <>
+                <MicOff aria-hidden /> Silenciar micrófono
+              </>
+            )}
+          </Button>
+        )}
         {status === "live" || status === "connecting" ? (
           <Button size="lg" variant="outline" onClick={stop}>
             <PhoneOff aria-hidden /> Despedir a Santa

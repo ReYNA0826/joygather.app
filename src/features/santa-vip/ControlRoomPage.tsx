@@ -8,6 +8,7 @@ import {
   Loader2,
   Lock,
   Mic,
+  MicOff,
   MonitorPlay,
   MoonStar,
   Play,
@@ -123,10 +124,40 @@ function Room({ ownerId }: { ownerId: string }) {
           </h2>
           <p className="mt-1 max-w-xl text-sm text-muted-foreground">
             Santa conversa en la tele con quien se acerque (usa el micrófono de la computadora de la
-            tele).
+            tele). Con mucho ruido, pon el micrófono en pausa y actívalo solo cuando alguien le
+            hable.
           </p>
+          {scene.kind === "live" && (
+            <p
+              role="status"
+              className={cn(
+                "mt-2 text-sm font-semibold",
+                scene.muted ? "text-[hsl(0_85%_75%)]" : "text-champagne",
+              )}
+            >
+              {scene.muted ? "Micrófono en pausa: Santa no escucha." : "Santa está escuchando."}
+            </p>
+          )}
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          {scene.kind === "live" && (
+            <Button
+              size="lg"
+              variant={scene.muted ? "default" : "outline"}
+              aria-pressed={scene.muted === true}
+              onClick={() => put({ kind: "live", nonce: scene.nonce, muted: !scene.muted })}
+            >
+              {scene.muted ? (
+                <>
+                  <Mic aria-hidden /> Activar micrófono
+                </>
+              ) : (
+                <>
+                  <MicOff aria-hidden /> Silenciar micrófono
+                </>
+              )}
+            </Button>
+          )}
           <Button onClick={() => put({ kind: "live", nonce: Date.now() })}>
             <Mic aria-hidden /> Iniciar
           </Button>

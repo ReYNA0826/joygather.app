@@ -80,7 +80,8 @@ export const sceneSchema = z.discriminatedUnion("kind", [
     label: z.string().max(160),
     nonce: z.number(),
   }),
-  z.object({ kind: z.literal("live"), nonce: z.number() }),
+  // `muted`: the host paused Santa's microphone from the control room (he keeps talking, but hears nothing).
+  z.object({ kind: z.literal("live"), nonce: z.number(), muted: z.boolean().optional() }),
   z.object({
     kind: z.literal("gift"),
     number: z.number().int(),
@@ -114,7 +115,7 @@ export function sceneLabel(scene: Scene): string {
     case "gift":
       return `Regalo n.º ${scene.number}`;
     case "live":
-      return "Santa en vivo";
+      return scene.muted ? "Santa en vivo (micrófono en pausa)" : "Santa en vivo";
   }
 }
 
