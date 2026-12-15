@@ -10,6 +10,7 @@
   "notConfigured": "Los pagos aún no están configurados. Próximamente.",
   "loadError": "No pudimos cargar los planes en este momento.",
   "retry": "Reintentar",
+  "supportDetail": "Detalle para soporte: {{detail}}",
   "free": {
     "name": "Gratis",
     "price": "$0",

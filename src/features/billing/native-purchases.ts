@@ -19,6 +19,11 @@ export async function configureNative(apiKey: string, userId: string): Promise<v
   configuredFor = userId;
 }
 
+/** Asks RevenueCat for this customer, which also registers an account it has never seen. */
+export function nativeCustomerInfo(): Promise<unknown> {
+  return callNative("Purchases", "getCustomerInfo");
+}
+
 export async function nativeOfferings(): Promise<NativePackage[]> {
   const offerings = await callNative<Offerings>("Purchases", "getOfferings");
   return offerings.all?.["default"]?.availablePackages ?? [];

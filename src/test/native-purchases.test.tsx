@@ -73,6 +73,56 @@ describe("store purchases inside the iOS / Android app", () => {
     await waitFor(() => expect(screen.getByRole("button", { name: es.subscribe })).not.toBeDisabled());
     expect(screen.queryByText(es.purchaseError)).toBeNull();
   });
+  it("registers a brand-new account with the store before asking the server to verify", async () => {
+    installApp();
+    const order: string[] = [];
+    nativePromise.mockImplementation(async (_plugin: string, method: string) => {
+      order.push(method);
+      return method === "getOfferings" ? { all: { default: { availablePackages: [monthly] } } } : {};
+    });
+    mocks.config.mockResolvedValue({ apiKey: null, sandboxAllowed: false, nativeKeys: { ios: "appl_key", android: null }, nativePurchases: true });
+    mocks.verify.mockImplementation(async () => { order.push("verify"); return { verified: true, premium: false, expiresAt: null, managementUrl: null }; });
+    await mount();
+    await screen.findByText("$4.99");
+    expect(order.indexOf("configure")).toBe(0);
+    expect(order.indexOf("getCustomerInfo")).toBeGreaterThan(0);
+    expect(order.indexOf("getCustomerInfo")).toBeLessThan(order.indexOf("verify"));
+  });
+  it("still shows the store prices when the server check fails, with buying held until a retry", async () => {
+    installApp();
+    mocks.config.mockResolvedValue({ apiKey: null, sandboxAllowed: false, nativeKeys: { ios: "appl_key", android: null }, nativePurchases: true });
+    mocks.verify.mockRejectedValue(new Error("server down"));
+    await mount();
+    expect(await screen.findByText("$39.99")).toBeVisible();
+    expect(screen.getByText(es.verificationError)).toBeVisible();
+    for (const button of screen.getAllByRole("button", { name: es.subscribe })) expect(button).toBeDisabled();
+  });
+  it("when the store does not hand over the plans, says so with the reason and offers a retry", async () => {
+    installApp();
+    nativePromise.mockImplementation(async (_plugin: string, method: string) => {
+      if (method === "getOfferings") throw Object.assign(new Error("None of the products registered could be fetched"), { code: "23" });
+      return {};
+    });
+    mocks.config.mockResolvedValue({ apiKey: null, sandboxAllowed: false, nativeKeys: { ios: "appl_key", android: null }, nativePurchases: true });
+    mocks.verify.mockResolvedValue({ verified: true, premium: false, expiresAt: null, managementUrl: null });
+    await mount();
+    expect(await screen.findByText(es.loadError)).toBeVisible();
+    expect(screen.getByText(/offerings · 23 · None of the products/)).toBeVisible();
+    expect(screen.getByRole("button", { name: es.retry })).toBeVisible();
+  });
+  it("a store call that never answers ends in the retry screen instead of loading forever", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      installApp();
+      nativePromise.mockImplementation(() => new Promise(() => undefined));
+      mocks.config.mockResolvedValue({ apiKey: null, sandboxAllowed: false, nativeKeys: { ios: "appl_key", android: null }, nativePurchases: true });
+      await mount();
+      await waitFor(() => expect(nativePromise).toHaveBeenCalledWith("Purchases", "configure", { apiKey: "appl_key", appUserID: "fixture-user" }));
+      await vi.advanceTimersByTimeAsync(10_500);
+      expect(await screen.findByText(es.loadError)).toBeVisible();
+      expect(screen.getByText(/configure · timeout/)).toBeVisible();
+    } finally { vi.useRealTimers(); }
+  });
   it("without a store key the app says payments are not set up, and never falls back to the web checkout", async () => {
     installApp();
     mocks.config.mockResolvedValue({ apiKey: "rcb_web", sandboxAllowed: false, nativeKeys: { ios: null, android: null }, nativePurchases: true });

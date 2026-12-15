@@ -13,13 +13,14 @@ import { nativePlatform } from "@/lib/native";
 import type { NativePackage } from "./native-purchases";
 import { getBillingConfig, refreshBilling } from "@/lib/billing.functions";
 import { canPurchaseSandbox, sortPackages } from "./constants";
+import { storeStep, supportDetail } from "./store-step";
 import { safeManagementUrl } from "./verification";
 
 type State =
   | { kind: "loading" }
   | { kind: "notConfigured" }
-  | { kind: "error" }
-  | { kind: "ready"; packages: Plan[]; premium: boolean; expires: string | null; sandbox: boolean };
+  | { kind: "error"; detail?: string }
+  | { kind: "ready"; packages: Plan[]; premium: boolean; expires: string | null; sandbox: boolean; detail?: string };
 
 /** One purchasable plan, from the web checkout or from the phone's store. */
 type Plan = { identifier: string; title: string; price: string; web?: Package; native?: NativePackage };
@@ -52,17 +53,25 @@ export function PlansPage() {
     try {
       if (nativePlatform()) {
         const store = await import("./native-purchases");
-        await store.configureNative(apiKey, user.id);
-        const [packages, info] = await Promise.all([store.nativeOfferings(), verify({ data: { force: true } })]);
+        await storeStep("configure", 10_000, store.configureNative(apiKey, user.id));
+        const offerings = storeStep("offerings", 20_000, store.nativeOfferings());
+        offerings.catch(() => undefined); // settled below; never an unhandled rejection meanwhile
+        // Registers this account with RevenueCat before the server check: a never-seen customer answers 404 there.
+        await storeStep("customer", 12_000, store.nativeCustomerInfo()).catch(() => undefined);
+        const [offered, checked] = await Promise.allSettled([offerings, verify({ data: { force: true } })]);
+        const info = checked.status === "fulfilled" ? checked.value : { verified: false as const, premium: false, expiresAt: null, managementUrl: null };
         setVerified(info.verified);
         if (!info.verified) setNotice("reason" in info && info.reason === "environmentMismatch" ? "environmentMismatch" : "verificationError");
         setManagementUrl(safeManagementUrl(info.managementUrl));
+        // The store did not hand over the plans: say so with the reason instead of an empty page.
+        if (offered.status === "rejected") { setState({ kind: "error", detail: supportDetail(offered.reason) }); return; }
         setState({
           kind: "ready",
-          packages: sortPackages(packages).map((pkg) => ({ identifier: pkg.identifier, title: pkg.product.title, price: pkg.product.priceString, native: pkg })),
+          packages: sortPackages(offered.value).map((pkg) => ({ identifier: pkg.identifier, title: pkg.product.title, price: pkg.product.priceString, native: pkg })),
           premium: info.verified && info.premium,
           expires: info.expiresAt,
           sandbox: false,
+          ...(offered.value.length === 0 ? { detail: "offerings · empty" } : {}),
         });
         return;
       }
@@ -82,8 +91,7 @@ export function PlansPage() {
         sandbox: p.isSandbox(),
       });
     } catch (e) {
-      void e;
-      setState({ kind: "error" });
+      setState({ kind: "error", detail: supportDetail(e) });
     }
   }, [user.id, verify]);
 
@@ -179,6 +187,7 @@ export function PlansPage() {
       {state.kind === "error" && (
         <div role={notice ? undefined : "alert"} className="rounded-lg border border-border bg-card/50 p-4">
           <p className="text-ivory">{t("loadError")}</p>
+          {state.detail && <p className="mt-2 break-words text-xs text-muted-foreground">{t("supportDetail", { detail: state.detail })}</p>}
           <Button variant="outline" className="mt-3 bg-transparent" onClick={() => { const k = activeKey; if (k) { setState({ kind: "loading" }); void load(k); } }}>{t("retry")}</Button>
         </div>
       )}
@@ -221,6 +230,7 @@ export function PlansPage() {
         })}
       </div>
       {state.kind === "ready" && state.packages.length === 0 && <p className="text-muted-foreground">{t("noPackages")}</p>}
+      {state.kind === "ready" && state.detail && <p className="break-words text-xs text-muted-foreground">{t("supportDetail", { detail: state.detail })}</p>}
       <p className="text-xs text-muted-foreground">{t(platform ? "storeFineprint" : "fineprint")}</p>
       <p className="flex flex-wrap gap-x-5 gap-y-1 text-xs"><Link to="/legal/terms" className="underline underline-offset-4">{t("termsLink")}</Link><Link to="/legal/privacy" className="underline underline-offset-4">{t("privacyLink")}</Link></p>
     </div>
