@@ -43,6 +43,9 @@ export function PlansPage() {
   const [refreshing, setRefreshing] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
   const restoreInFlight = useRef(false);
+  // The plan buttons sit far below the notice: bring it on screen, or a finished purchase looks like nothing happened.
+  const noticeRef = useRef<HTMLParagraphElement>(null);
+  useEffect(() => { if (notice) noticeRef.current?.scrollIntoView?.({ block: "center", behavior: "smooth" }); }, [notice]);
 
   // Inside the store app purchases go through App Store / Google Play, never the web checkout.
   const platform = nativePlatform();
@@ -180,7 +183,7 @@ export function PlansPage() {
 
       {state.kind === "ready" && !platform && <p className="text-sm text-muted-foreground">{t(state.sandbox ? "sandboxNotice" : "sandboxOnly")}</p>}
       {state.kind === "ready" && platform && !nativeBuyable && <p className="text-sm text-muted-foreground">{t("storePaused")}</p>}
-      {notice && <p role={errorNotices.includes(notice) ? "alert" : "status"} className="rounded-lg border border-border bg-card/60 p-4 text-ivory">{t(notice)}</p>}
+      {notice && <p ref={noticeRef} role={errorNotices.includes(notice) ? "alert" : "status"} className="rounded-lg border border-border bg-card/60 p-4 text-ivory">{t(notice)}</p>}
 
       {state.kind === "loading" && !notice && <p role="status" className="flex items-center gap-2 text-muted-foreground"><Loader2 className="size-4 animate-spin" aria-hidden /> {t("loading")}</p>}
       {state.kind === "notConfigured" && <p className="rounded-lg border border-border bg-card/50 p-4 text-muted-foreground">{t("notConfigured")}</p>}

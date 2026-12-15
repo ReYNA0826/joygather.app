@@ -58,6 +58,21 @@ describe("store purchases inside the iOS / Android app", () => {
     expect(await screen.findByText(es.activeTitle)).toBeVisible();
     expect(mocks.verify.mock.calls.length).toBeGreaterThanOrEqual(2);
   });
+  it("after a purchase the result is brought on screen, so the buyer is not left looking at the same buttons", async () => {
+    installApp();
+    const scrollIntoView = vi.fn();
+    Element.prototype.scrollIntoView = scrollIntoView;
+    mocks.config.mockResolvedValue({ apiKey: null, sandboxAllowed: false, nativeKeys: { ios: "appl_key", android: null }, nativePurchases: true });
+    mocks.verify.mockResolvedValue({ verified: true, premium: false, expiresAt: null, managementUrl: null });
+    await mount();
+    await screen.findByText("$39.99");
+    expect(scrollIntoView).not.toHaveBeenCalled();
+    fireEvent.click(screen.getAllByRole("button", { name: es.subscribe })[0] as HTMLElement);
+    const notice = await screen.findByText(es.pendingVerification);
+    await waitFor(() => expect(scrollIntoView).toHaveBeenCalled());
+    expect(scrollIntoView.mock.contexts[0]).toBe(notice);
+    delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+  });
   it("a cancelled store purchase shows no error", async () => {
     installApp();
     nativePromise.mockImplementation(async (_plugin: string, method: string) => {
