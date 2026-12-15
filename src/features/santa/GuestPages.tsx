@@ -333,7 +333,7 @@ export function SantaGuestPage({ token, isNew }: { token: string; isNew: boolean
       {(isNew || !drawn) && <SaveLink token={token} groupName={v.group.name} highlight={isNew} />}
       {drawn ? (
         v.receiver ? (
-          <GuestReveal receiver={v.receiver} />
+          <GuestReveal receiver={v.receiver} token={token} />
         ) : (
           <p role="alert" className={errCls}>
             {t("errors.assignment")}
@@ -445,7 +445,7 @@ function SaveLink({
   );
 }
 
-function GuestReveal({ receiver }: { receiver: { name: string; wishlist: WishItem[] } }) {
+function GuestReveal({ receiver, token }: { receiver: { name: string; wishlist: WishItem[] }; token: string }) {
   const { t } = useTranslation("santa");
   const confetti = useConfetti();
   const [opened, setOpened] = useState(false);
@@ -469,6 +469,11 @@ function GuestReveal({ receiver }: { receiver: { name: string; wishlist: WishIte
         onOpen={() => {
           setOpened(true);
           confetti();
+          // Lets the organizer see this link was opened; a failure must never block the reveal.
+          void supabase.rpc("ss_guest_mark_seen", { _token: token }).then(
+            () => undefined,
+            () => undefined,
+          );
         }}
       />
       {opened && (

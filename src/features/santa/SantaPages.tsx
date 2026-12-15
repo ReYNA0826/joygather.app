@@ -26,7 +26,7 @@ import { composeLines, smsHref, whatsappHref, withLink } from "@/features/sharin
 import { cn } from "@/lib/utils";
 import { SantaMessages, SantaModerationQueue } from "./Messages.tsx"; // explicit extension: messages.ts sits beside it and macOS ignores case
 import {
-  exclusionsQuery, groupQuery, groupsQuery, guestLinksQuery, myAssignmentQuery, participantsQuery, summaryQuery, wishlistQuery,
+  exclusionsQuery, groupQuery, groupsQuery, guestLinksQuery, markSeen, myAssignmentQuery, participantsQuery, seenQuery, summaryQuery, wishlistQuery,
   useAddExclusion, useAddWish, useCheckDraw, useCreateGroup, useDeleteGroup, useDeleteWish, useJoin, useRemoveExclusion,
   useRemoveParticipant, useRunDraw, useUpdateGroup, useReopenGroup, type Group, type Participant,
 } from "./api";
@@ -212,6 +212,7 @@ function OrganizerPanel({ g, participants, meJoined }: { g: Group; participants:
   const joinUrl = guestJoinUrl(g.join_code);
   const guestLinks = useQuery({ ...guestLinksQuery(g.id) });
   const open = g.status === "open";
+  const seen = useQuery({ ...seenQuery(g.id), enabled: !open, refetchInterval: 30_000 });
   const [editing, setEditing] = useState(false);
   const [sendFor, setSendFor] = useState<string | null>(null);
   const groupUrl = joinUrl;
@@ -252,11 +253,17 @@ function OrganizerPanel({ g, participants, meJoined }: { g: Group; participants:
 
       <section className={card}>
         <h2 className="text-lg text-ivory">{t("participants.title", { count: participants.length })}</h2>
+        {!open && seen.data && participants.length > 0 && <p className="mt-1 text-sm text-muted-foreground" aria-live="polite">{t("seen.summary", { seen: participants.filter((p) => seen.data[p.id]).length, total: participants.length })}</p>}
         {participants.length === 0 ? <p className="mt-2 text-sm text-muted-foreground">{t("participants.empty")}</p> : (
           <ul className="mt-3 space-y-2">
-            {participants.map((p) => { const guestToken = guestLinks.data?.[p.id]; return (
+            {participants.map((p) => { const guestToken = guestLinks.data?.[p.id]; const seenAt = seen.data?.[p.id]; return (
               <li key={p.id} className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-border bg-background/40 px-3 py-2">
-                <span className="truncate text-ivory">{p.display_name}{guestToken && <span className="ml-2 text-xs text-muted-foreground">{t("guest.noAccountTag")}</span>}</span>
+                <span className="min-w-0">
+                  <span className="block truncate text-ivory">{p.display_name}{guestToken && <span className="ml-2 text-xs text-muted-foreground">{t("guest.noAccountTag")}</span>}</span>
+                  {!open && seen.data && (seenAt
+                    ? <span className="block text-xs text-champagne">{t("seen.yes", { when: fmt(seenAt) })}</span>
+                    : <span className="block text-xs text-muted-foreground">{t("seen.no")}</span>)}
+                </span>
                 <span className="flex items-center gap-1">
                 {guestToken && (
                   <Button size="sm" variant="ghost" aria-expanded={sendFor === p.id} aria-label={`${t("guest.sendLink")} ${p.display_name}`} onClick={() => setSendFor(sendFor === p.id ? null : p.id)}>
@@ -403,7 +410,7 @@ function Reveal({ groupId }: { groupId: string }) {
       <p className="mt-1 text-sm text-muted-foreground">{opened ? t("reveal.secret") : t("reveal.tap")}</p>
       <GiftReveal className="mt-4" labels={{ ariaLabel: t("reveal.open") }}
         fallbackContent={<span className="font-display text-2xl text-champagne">{receiverName}</span>}
-        onOpen={() => { setOpened(true); confetti(); }} />
+        onOpen={() => { setOpened(true); confetti(); markSeen(groupId); }} />
       {opened && (
         <div className="mt-6 text-left">
           <p className="text-center text-ivory" aria-live="polite">{t("reveal.youGive", { name: receiverName })}</p>

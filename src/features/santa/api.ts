@@ -49,6 +49,15 @@ export const guestLinksQuery = (id: string) => queryOptions({
   queryKey: ["santa", id, "guest-links"],
   queryFn: async () => (check(await supabase.rpc("ss_guest_links", { _group: id })) ?? {}) as Record<string, string>,
 });
+/** Organizer only: {participantId: when they first opened the current draw}. Says who has looked, never whom they got. */
+export const seenQuery = (id: string) => queryOptions({
+  queryKey: ["santa", id, "seen"],
+  queryFn: async () => (check(await supabase.rpc("ss_seen_status", { _group: id })) ?? {}) as Record<string, string>,
+});
+/** Records that the signed-in participant opened their own draw; a failure must never block the reveal. */
+export function markSeen(groupId: string) {
+  void supabase.rpc("ss_mark_seen", { _group: groupId }).then(() => undefined, () => undefined);
+}
 export const summaryQuery = (id: string) => queryOptions({
   queryKey: ["santa", id, "summary"],
   queryFn: async () => check(await supabase.rpc("ss_draw_summary", { _group: id })) as { participants: number; assigned: number } | null,

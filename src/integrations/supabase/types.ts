@@ -2241,6 +2241,7 @@ export type Database = {
         Returns: Json
       }
       ss_guest_links: { Args: { _group: string }; Returns: Json }
+      ss_guest_mark_seen: { Args: { _token: string }; Returns: undefined }
       ss_guest_view: { Args: { _token: string }; Returns: Json }
       ss_guest_wish_add: {
         Args: { _note: string; _title: string; _token: string; _url: string }
@@ -2282,8 +2283,10 @@ export type Database = {
       ss_msg_sent: { Args: { _group: string }; Returns: Json }
       ss_notify: { Args: { _group: string; _kind: string }; Returns: undefined }
       ss_participant_user: { Args: { _participant: string }; Returns: string }
+      ss_mark_seen: { Args: { _group: string }; Returns: undefined }
       ss_reopen: { Args: { _group: string }; Returns: string }
       ss_run_draw: { Args: { _group: string }; Returns: string }
+      ss_seen_status: { Args: { _group: string }; Returns: Json }
       submit_group_rsvp: {
         Args: {
           _bringing: string

@@ -276,5 +276,10 @@
       "full": "The group is full (100 people).",
       "taken": "Someone in the group already has that name. If it's you and you lost your link, ask the organizer; otherwise add your last name."
     }
+  },
+  "seen": {
+    "summary": "{{seen}} of {{total}} have opened their Secret Santa.",
+    "yes": "Seen · {{when}}",
+    "no": "Not opened yet"
   }
 }

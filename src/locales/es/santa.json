@@ -276,5 +276,10 @@
       "full": "El grupo está completo (100 personas).",
       "taken": "Ya hay alguien con ese nombre en el grupo. Si eres tú y perdiste tu enlace, pídeselo a quien organiza; si no, agrega tu apellido."
     }
+  },
+  "seen": {
+    "summary": "{{seen}} de {{total}} ya abrieron su amigo secreto.",
+    "yes": "Visto · {{when}}",
+    "no": "Todavía no lo ha abierto"
   }
 }
