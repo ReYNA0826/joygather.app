@@ -17,6 +17,8 @@ import {
   PartyPopper,
   Play,
   RotateCcw,
+  Volume2,
+  VolumeX,
   TreePine,
   Trophy,
   Tv,
@@ -30,6 +32,7 @@ import { useAppUser } from "@/features/app/use-app-user";
 import { markTourDone, markWelcomed } from "./welcome-gate";
 import { useJollyVoice, type JollyVoiceStatus } from "./use-jolly-voice";
 import { isEnabled } from "@/lib/flags";
+import { narrationUrl, type NarrationLang } from "./tour-narration";
 
 /** Everything Jolly can take the user to. Keys match app.json → welcome.features. */
 export const WELCOME_FEATURES = [
@@ -70,16 +73,72 @@ export function JollyWelcomePage() {
   const [step, setStep] = useState(-1);
   const [playing, setPlaying] = useState(true);
   const touring = playing && !chosen && !hovered && !talking && step < LAST;
+  // Spoken tour: "trying" until the first clip starts; phones may block sound until the user taps once.
+  const lang: NarrationLang = i18n.language.startsWith("en") ? "en" : "es";
+  const audio = useRef<HTMLAudioElement>(null);
+  const [sound, setSound] = useState<Sound>("trying");
+  const [clipDone, setClipDone] = useState(false);
+  const voiced = sound === "on" || sound === "trying";
+  const stepKey = step < 0 ? "intro" : step >= LAST ? "outro" : WELCOME_FEATURES[step]!.key;
 
   useEffect(() => {
     markWelcomed(user.id);
   }, [user.id]);
   // The tour walks through every feature by itself; it waits while the user hovers, talks or picks something.
+  // With the voice on, each step waits for its clip to finish; without it, a fixed time per step.
   useEffect(() => {
-    if (!touring) return;
+    if (!touring || voiced) return;
     const id = window.setTimeout(() => setStep((s) => s + 1), step < 0 ? INTRO_MS : STEP_MS);
     return () => window.clearTimeout(id);
-  }, [touring, step]);
+  }, [touring, voiced, step]);
+  useEffect(() => {
+    if (!touring || sound !== "on" || !clipDone) return;
+    const id = window.setTimeout(() => setStep((s) => s + 1), 700);
+    return () => window.clearTimeout(id);
+  }, [touring, sound, clipDone]);
+  // Plays the current step's clip; stops while the user talks with the helper or has picked a feature.
+  useEffect(() => {
+    const a = audio.current;
+    if (!a) return;
+    if (!voiced || chosen || talking) {
+      a.pause();
+      return;
+    }
+    const url = narrationUrl(lang, stepKey);
+    if (!url) return;
+    if (!a.src.endsWith(url)) {
+      setClipDone(false);
+      a.src = url;
+    }
+    startClip(a, setSound);
+  }, [voiced, chosen, talking, lang, stepKey]);
+  // Moves the robot's mouth while a clip plays.
+  useEffect(() => {
+    const a = audio.current;
+    if (!a || sound !== "on") return;
+    let raf = 0;
+    const tick = () => {
+      if (!a.paused) jolly.current?.setLevel(0.25 + 0.5 * Math.abs(Math.sin(a.currentTime * 9)));
+      raf = window.requestAnimationFrame(tick);
+    };
+    raf = window.requestAnimationFrame(tick);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      jolly.current?.setLevel(0);
+    };
+  }, [sound]);
+  const turnSoundOn = () => {
+    const a = audio.current;
+    if (!a) return;
+    setSound("on");
+    setClipDone(false);
+    a.currentTime = 0;
+    startClip(a, setSound); // inside the tap, so phones allow the sound
+  };
+  const turnSoundOff = () => {
+    audio.current?.pause();
+    setSound("off");
+  };
   useEffect(() => {
     if (step >= LAST) markTourDone(user.id);
   }, [step, user.id]);
@@ -187,7 +246,11 @@ export function JollyWelcomePage() {
             ) : (
               <TourButton
                 label={t(playing ? "welcome.tour.pause" : "welcome.tour.play")}
-                onClick={() => setPlaying((p) => !p)}
+                onClick={() => {
+                  if (playing) audio.current?.pause();
+                  else if (sound === "on") startClip(audio.current, setSound);
+                  setPlaying(!playing);
+                }}
               >
                 {playing ? (
                   <Pause aria-hidden className="size-4" />
@@ -213,6 +276,35 @@ export function JollyWelcomePage() {
               })}
             </span>
           </div>
+        )}
+        <audio
+          ref={audio}
+          preload="auto"
+          onEnded={() => setClipDone(true)}
+          onError={() => setSound((s) => (s === "off" ? s : "unavailable"))}
+          className="hidden"
+        />
+        {!chosen && (sound === "blocked" || sound === "off") && (
+          <p className="mt-3 text-center">
+            <button
+              type="button"
+              onClick={turnSoundOn}
+              className="btn-ruby inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <Volume2 aria-hidden className="size-4" /> {t("welcome.tour.listen")}
+            </button>
+          </p>
+        )}
+        {!chosen && sound === "on" && (
+          <p className="mt-2 text-center">
+            <button
+              type="button"
+              onClick={turnSoundOff}
+              className="inline-flex items-center gap-1.5 text-xs text-ivory/70 underline-offset-4 hover:underline"
+            >
+              <VolumeX aria-hidden className="size-3.5" /> {t("welcome.tour.mute")}
+            </button>
+          </p>
         )}
         {current && !chosen && (
           <p className="mt-3 text-center">
@@ -329,6 +421,31 @@ function TourButton({
     >
       {children}
     </button>
+  );
+}
+
+type Sound = "trying" | "on" | "blocked" | "off" | "unavailable";
+
+/** Starts (or resumes) a clip. A browser that refuses sound without a tap makes the tour offer a "listen" button. */
+function startClip(a: HTMLAudioElement | null, setSound: (f: (s: Sound) => Sound) => void) {
+  if (!a) return;
+  let p: Promise<void> | undefined;
+  try {
+    p = a.play() as Promise<void> | undefined;
+  } catch {
+    p = undefined;
+  }
+  if (!p || typeof p.then !== "function") {
+    setSound((s) => (s === "trying" ? "blocked" : s));
+    return;
+  }
+  p.then(
+    () => setSound((s) => (s === "trying" || s === "blocked" ? "on" : s)),
+    (e: unknown) => {
+      const blocked = e instanceof DOMException && e.name === "NotAllowedError";
+      if (blocked) setSound((s) => (s === "off" ? s : "blocked"));
+      // AbortError: a newer clip replaced this one; nothing to do.
+    },
   );
 }
 

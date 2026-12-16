@@ -77,6 +77,7 @@ import { Route as WePlayGameIdRouteImport } from './routes/we/play/$gameId'
 import { Route as WeRejoinTokenRouteImport } from './routes/we/rejoin/$token'
 import { Route as WeScreenCodeRouteImport } from './routes/we/screen/$code'
 import { Route as AppSecretSantaJoinCodeRouteImport } from './routes/app/secret-santa/join/$code'
+import { Route as ApiPublicTourVoiceLangStepRouteImport } from './routes/api/public/tour-voice.$lang.$step'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -419,6 +420,12 @@ const AppSecretSantaJoinCodeRoute = AppSecretSantaJoinCodeRouteImport.update({
   path: '/secret-santa/join/$code',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const ApiPublicTourVoiceLangStepRoute =
+  ApiPublicTourVoiceLangStepRouteImport.update({
+    id: '/api/public/tour-voice/$lang/$step',
+    path: '/api/public/tour-voice/$lang/$step',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -489,6 +496,7 @@ export interface FileRoutesByFullPath {
   '/app/voting/': typeof AppVotingIndexRoute
   '/app/white-elephant/': typeof AppWhiteElephantIndexRoute
   '/app/secret-santa/join/$code': typeof AppSecretSantaJoinCodeRoute
+  '/api/public/tour-voice/$lang/$step': typeof ApiPublicTourVoiceLangStepRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -557,6 +565,7 @@ export interface FileRoutesByTo {
   '/app/voting': typeof AppVotingIndexRoute
   '/app/white-elephant': typeof AppWhiteElephantIndexRoute
   '/app/secret-santa/join/$code': typeof AppSecretSantaJoinCodeRoute
+  '/api/public/tour-voice/$lang/$step': typeof ApiPublicTourVoiceLangStepRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -628,6 +637,7 @@ export interface FileRoutesById {
   '/app/voting/': typeof AppVotingIndexRoute
   '/app/white-elephant/': typeof AppWhiteElephantIndexRoute
   '/app/secret-santa/join/$code': typeof AppSecretSantaJoinCodeRoute
+  '/api/public/tour-voice/$lang/$step': typeof ApiPublicTourVoiceLangStepRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -700,6 +710,7 @@ export interface FileRouteTypes {
     | '/app/voting/'
     | '/app/white-elephant/'
     | '/app/secret-santa/join/$code'
+    | '/api/public/tour-voice/$lang/$step'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -768,6 +779,7 @@ export interface FileRouteTypes {
     | '/app/voting'
     | '/app/white-elephant'
     | '/app/secret-santa/join/$code'
+    | '/api/public/tour-voice/$lang/$step'
   id:
     | '__root__'
     | '/'
@@ -838,6 +850,7 @@ export interface FileRouteTypes {
     | '/app/voting/'
     | '/app/white-elephant/'
     | '/app/secret-santa/join/$code'
+    | '/api/public/tour-voice/$lang/$step'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -871,6 +884,7 @@ export interface RootRouteChildren {
   WePlayGameIdRoute: typeof WePlayGameIdRoute
   WeRejoinTokenRoute: typeof WeRejoinTokenRoute
   WeScreenCodeRoute: typeof WeScreenCodeRoute
+  ApiPublicTourVoiceLangStepRoute: typeof ApiPublicTourVoiceLangStepRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -1351,6 +1365,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSecretSantaJoinCodeRouteImport
       parentRoute: typeof AppRouteRoute
     }
+    '/api/public/tour-voice/$lang/$step': {
+      id: '/api/public/tour-voice/$lang/$step'
+      path: '/api/public/tour-voice/$lang/$step'
+      fullPath: '/api/public/tour-voice/$lang/$step'
+      preLoaderRoute: typeof ApiPublicTourVoiceLangStepRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1481,6 +1502,7 @@ const rootRouteChildren: RootRouteChildren = {
   WePlayGameIdRoute: WePlayGameIdRoute,
   WeRejoinTokenRoute: WeRejoinTokenRoute,
   WeScreenCodeRoute: WeScreenCodeRoute,
+  ApiPublicTourVoiceLangStepRoute: ApiPublicTourVoiceLangStepRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

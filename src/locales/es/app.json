@@ -259,7 +259,9 @@
       "play": "Continuar",
       "replay": "Ver de nuevo",
       "go": "Ir a «{{feature}}»",
-      "never": "No volver a mostrar"
+      "never": "No volver a mostrar",
+      "listen": "Escuchar a JoyGather",
+      "mute": "Silenciar la voz"
     }
   }
 }

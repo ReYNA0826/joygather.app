@@ -36,6 +36,9 @@ describe("Jolly welcome page", () => {
     voice.start.mockClear();
     voice.stop.mockClear();
     vi.useFakeTimers();
+    // jsdom has no audio: play() gives no promise, like a browser that blocks sound until a tap.
+    vi.spyOn(HTMLMediaElement.prototype, "play").mockImplementation(() => undefined as never);
+    vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => undefined);
   });
   afterEach(() => vi.useRealTimers());
 
@@ -107,6 +110,24 @@ describe("Jolly welcome page", () => {
     fireEvent.click(screen.getByRole("button", { name: "Ir a «Mis celebraciones»" }));
     act(() => void vi.advanceTimersByTime(1700));
     expect(navigate).toHaveBeenCalledWith({ to: "/app/celebrations" });
+  });
+
+  it("narrates each step aloud once sound is allowed and moves on when the clip ends", async () => {
+    render(<JollyWelcomePage />);
+    // sound blocked at first: the tour offers a listen button and keeps going on its own timer
+    const listen = screen.getByRole("button", { name: /Escuchar a JoyGather/ });
+    const play = vi.mocked(HTMLMediaElement.prototype.play);
+    play.mockImplementation(() => Promise.resolve());
+    await act(async () => void fireEvent.click(listen));
+    const audio = document.querySelector("audio")!;
+    expect(audio.getAttribute("src") ?? audio.src).toContain("/api/public/tour-voice/es/intro");
+    expect(screen.getByRole("button", { name: /Silenciar la voz/ })).toBeTruthy();
+    act(() => void vi.advanceTimersByTime(20000)); // with the voice on, the step waits for the clip
+    expect(screen.getByRole("status").textContent).toContain("Soy JoyGather");
+    await act(async () => void fireEvent(audio, new Event("ended")));
+    act(() => void vi.advanceTimersByTime(800));
+    expect(screen.getByRole("status").textContent).toContain("Crear una celebración");
+    expect(audio.src).toContain("/api/public/tour-voice/es/celebration");
   });
 
   it("explains when today's voice time is used up", () => {
