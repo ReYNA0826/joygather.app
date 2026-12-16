@@ -77,6 +77,7 @@ export function JollyWelcomePage() {
   const lang: NarrationLang = i18n.language.startsWith("en") ? "en" : "es";
   const audio = useRef<HTMLAudioElement>(null);
   const [sound, setSound] = useState<Sound>("trying");
+  const [askConsent, setAskConsent] = useState(false);
   const [clipDone, setClipDone] = useState(false);
   const voiced = sound === "on" || sound === "trying";
   const stepKey = step < 0 ? "intro" : step >= LAST ? "outro" : WELCOME_FEATURES[step]!.key;
@@ -321,7 +322,11 @@ export function JollyWelcomePage() {
           <p className="mt-4 text-center">
             <button
               type="button"
-              onClick={() => void (talking ? voice.stop() : voice.start())}
+              onClick={() => {
+                if (talking) void voice.stop();
+                else if (hasVoiceConsent()) void voice.start();
+                else setAskConsent(true);
+              }}
               disabled={voice.status === "connecting"}
               aria-pressed={talking}
               className={cn(
@@ -338,6 +343,35 @@ export function JollyWelcomePage() {
               {t(talking ? "welcome.voice.stop" : "welcome.voice.start")}
             </button>
           </p>
+        )}
+        {askConsent && !talking && !chosen && (
+          <div
+            role="group"
+            aria-label={t("welcome.voice.consentLabel")}
+            className="mx-auto mt-2 max-w-xs text-center text-[11px] leading-snug text-ivory/70"
+          >
+            <p>{t("welcome.voice.consent")}</p>
+            <p className="mt-1.5 flex justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => {
+                  saveVoiceConsent();
+                  setAskConsent(false);
+                  void voice.start(); // still inside the tap, so the microphone prompt can appear
+                }}
+                className="font-semibold text-champagne underline underline-offset-2"
+              >
+                {t("welcome.voice.consentAccept")}
+              </button>
+              <button
+                type="button"
+                onClick={() => setAskConsent(false)}
+                className="underline underline-offset-2"
+              >
+                {t("welcome.voice.consentLater")}
+              </button>
+            </p>
+          </div>
         )}
         <p className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-center">
           <Link to="/app" className="text-sm text-champagne underline-offset-4 hover:underline">
@@ -422,6 +456,26 @@ function TourButton({
       {children}
     </button>
   );
+}
+
+/**
+ * Apple 5.1.2(i): the voice chat sends the user's voice and first name to ElevenLabs (third-party AI),
+ * so the first time we ask for explicit permission, in small print, and remember the answer on this device.
+ */
+const CONSENT_KEY = "jg-voice-consent";
+function hasVoiceConsent(): boolean {
+  try {
+    return localStorage.getItem(CONSENT_KEY) === "1";
+  } catch {
+    return false;
+  }
+}
+function saveVoiceConsent() {
+  try {
+    localStorage.setItem(CONSENT_KEY, "1");
+  } catch {
+    /* storage blocked: we will simply ask again next time */
+  }
 }
 
 type Sound = "trying" | "on" | "blocked" | "off" | "unavailable";

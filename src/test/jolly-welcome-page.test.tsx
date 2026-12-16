@@ -71,8 +71,13 @@ describe("Jolly welcome page", () => {
 
   it("starts a voice chat and lets Jolly listen and speak", () => {
     const { rerender } = render(<JollyWelcomePage />);
+    // first time: small-print permission before anything is sent to the voice provider
     fireEvent.click(screen.getByRole("button", { name: "Hablar con JoyGather" }));
+    expect(voice.start).not.toHaveBeenCalled();
+    expect(screen.getByText(/se envían a ElevenLabs/)).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Aceptar y hablar" }));
     expect(voice.start).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem("jg-voice-consent")).toBe("1");
     voice.status = "listening";
     rerender(<JollyWelcomePage />);
     expect(screen.getByTestId("jolly").getAttribute("data-state")).toBe("listening");
@@ -128,6 +133,16 @@ describe("Jolly welcome page", () => {
     act(() => void vi.advanceTimersByTime(800));
     expect(screen.getByRole("status").textContent).toContain("Crear una celebración");
     expect(audio.src).toContain("/api/public/tour-voice/es/celebration");
+  });
+
+  it("does not ask for voice permission again once accepted, and 'Ahora no' sends nothing", () => {
+    render(<JollyWelcomePage />);
+    fireEvent.click(screen.getByRole("button", { name: "Hablar con JoyGather" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ahora no" }));
+    expect(voice.start).not.toHaveBeenCalled();
+    localStorage.setItem("jg-voice-consent", "1");
+    fireEvent.click(screen.getByRole("button", { name: "Hablar con JoyGather" }));
+    expect(voice.start).toHaveBeenCalledTimes(1);
   });
 
   it("explains when today's voice time is used up", () => {

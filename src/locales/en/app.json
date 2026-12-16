@@ -247,7 +247,11 @@
       "noMinutes": "We've chatted all we can for today. Come back tomorrow and we'll keep going!",
       "notReady": "My voice is still getting ready. Meanwhile, pick what you'd like to do below.",
       "micDenied": "To talk with me I need permission to use your microphone.",
-      "error": "Oops, I couldn't connect. Please try again in a moment."
+      "error": "Oops, I couldn't connect. Please try again in a moment.",
+      "consentLabel": "Voice permission",
+      "consent": "To talk with you, your voice and first name are sent to ElevenLabs, our AI voice provider, only during the conversation. We don't keep the conversation.",
+      "consentAccept": "Accept and talk",
+      "consentLater": "Not now"
     },
     "outro": "That's it! Now you know JoyGather. Pick where you'd like to start. Whenever you need me, tap my little face at the top.",
     "tour": {

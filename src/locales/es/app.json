@@ -247,7 +247,11 @@
       "noMinutes": "Por hoy ya platicamos todo lo que se podía. ¡Vuelve mañana y seguimos!",
       "notReady": "Mi voz todavía se está preparando. Mientras, elige abajo qué quieres hacer.",
       "micDenied": "Para hablar conmigo necesito permiso para usar tu micrófono.",
-      "error": "Ups, no pude conectarme. Inténtalo de nuevo en un momento."
+      "error": "Ups, no pude conectarme. Inténtalo de nuevo en un momento.",
+      "consentLabel": "Permiso para la voz",
+      "consent": "Para conversar contigo, tu voz y tu primer nombre se envían a ElevenLabs, nuestro proveedor de voz con IA, solo durante la conversación. No guardamos la conversación.",
+      "consentAccept": "Aceptar y hablar",
+      "consentLater": "Ahora no"
     },
     "outro": "¡Eso es todo! Ya conoces JoyGather. Elige por dónde quieres empezar. Cuando me necesites, toca mi carita arriba.",
     "tour": {

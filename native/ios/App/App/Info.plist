@@ -69,7 +69,7 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>JoyGather usa el micrófono solo cuando eliges hablar con Jolly, el asistente de voz. / The microphone is used only when you choose to talk to Jolly, the voice assistant.</string>
+	<string>JoyGather usa el micrófono solo cuando eliges hablar con JoyGather, el asistente de voz. / The microphone is used only when you choose to talk to JoyGather, the voice assistant.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>JoyGather usa la cámara solo cuando eliges tomar una foto para el álbum de tu celebración. / The camera is used only when you choose to take a photo for your celebration album.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
