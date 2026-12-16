@@ -11,7 +11,7 @@ android {
     namespace = "com.dreameducation.joygather"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "com.dreameducation.joygather"
+        applicationId "joygather.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode 1
