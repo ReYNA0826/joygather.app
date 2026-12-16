@@ -112,7 +112,7 @@
       "ready": "Game center ready"
     },
     "jollyAi": {
-      "ariaLabel": "Jolly, the JoyGather helper robot"
+      "ariaLabel": "JoyGather, the app's helper robot"
     },
     "jolly": {
       "ariaLabel": "Jolly the elephant",

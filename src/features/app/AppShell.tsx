@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Link, Outlet } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
-import { Bell, Bot, Camera, CalendarHeart, Heart, Home, Mail, LogOut, Plus, Settings, ShieldCheck, Sparkles, Trophy, User, TreePine, Hourglass, CalendarDays } from "lucide-react";
+import { Bell, Camera, CalendarHeart, Heart, Home, Mail, LogOut, Plus, Settings, ShieldCheck, Sparkles, Trophy, User, TreePine, Hourglass, CalendarDays } from "lucide-react";
+import { JoyGatherBotIcon } from "@/design-system/JoyGatherBotIcon";
 import { Button } from "@/components/ui/button";
 import { Wordmark } from "@/app/layouts/SiteHeader";
 import { LanguageSelector } from "@/app/layouts/HeaderControls";
@@ -106,7 +107,7 @@ function AppShellContent() {
             </Link>
           ))}
           <Link to="/app/welcome" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}>
-            <Bot className="size-4" aria-hidden /> {t("nav.jolly")}
+            <JoyGatherBotIcon className="size-5" /> {t("nav.jolly")}
           </Link>
           <Link to="/app/invitations" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}>
             <Mail className="size-4" aria-hidden /> {ti("title")}
@@ -118,7 +119,7 @@ function AppShellContent() {
           <Link to="/app/capsules" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}><Hourglass className="size-4" aria-hidden /> {tt("capsules.title")}</Link>
           <Link to="/app/advent" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}><CalendarDays className="size-4" aria-hidden /> {tt("advent.title")}</Link>
           <Link to="/app/notifications" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}>
-            <Bell className="size-4" aria-hidden /> {tn("title")}
+            <Bell className="size-4 text-red-500" fill="currentColor" aria-hidden /> {tn("title")}
             {unread > 0 && <span className="ml-auto rounded-full bg-champagne px-1.5 text-xs font-semibold text-emerald-deep" aria-label={tn("bell", { count: unread })}>{unread}</span>}
           </Link>
           <Link to="/app/cards" className={linkCls} activeProps={{ className: activeCls, "aria-current": "page" }}>
@@ -149,11 +150,11 @@ function AppShellContent() {
             <SantaVipTopBarButton isAdmin={isAdmin} />
             <LanguageSelector />
             <Button asChild variant="ghost" size="icon" className="min-h-11 min-w-11 rounded-full">
-              <Link to="/app/welcome" aria-label={t("nav.jolly")}><Bot /></Link>
+              <Link to="/app/welcome" aria-label={t("nav.jolly")}><JoyGatherBotIcon className="size-8" /></Link>
             </Button>
             <Button asChild variant="ghost" size="icon" className="relative min-h-11 min-w-11 rounded-full">
               <Link to="/app/notifications" aria-label={tn("bell", { count: unread })}>
-                <Bell />
+                <Bell className="size-6 text-red-500" fill="currentColor" />
                 {unread > 0 && <span aria-hidden className="absolute right-0.5 top-0.5 min-w-4 rounded-full bg-champagne px-1 text-[10px] font-semibold leading-4 text-emerald-deep">{unread > 9 ? "9+" : unread}</span>}
               </Link>
             </Button>

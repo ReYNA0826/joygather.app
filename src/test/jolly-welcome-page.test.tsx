@@ -30,6 +30,7 @@ import { shouldWelcome } from "@/features/welcome/welcome-gate";
 describe("Jolly welcome page", () => {
   beforeEach(() => {
     localStorage.clear();
+    sessionStorage.clear();
     navigate.mockClear();
     voice.status = "idle";
     voice.start.mockClear();
@@ -41,10 +42,9 @@ describe("Jolly welcome page", () => {
   it("greets by name, lists every feature and marks the welcome as seen", () => {
     render(<JollyWelcomePage />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Ana");
-    // every feature plus the "Talk to Jolly" button
-    expect(screen.getAllByRole("button")).toHaveLength(WELCOME_FEATURES.length + 1);
+    expect(screen.getByRole("status").textContent).toContain("Soy JoyGather");
     expect(shouldWelcome("u1")).toBe(false);
-    expect(screen.getByTestId("jolly").getAttribute("data-state")).toBe("idle");
+    expect(screen.getByTestId("jolly").getAttribute("data-state")).toBe("speaking");
   });
 
   it("explains a feature on hover and takes the user to the one they pick", () => {
@@ -68,7 +68,7 @@ describe("Jolly welcome page", () => {
 
   it("starts a voice chat and lets Jolly listen and speak", () => {
     const { rerender } = render(<JollyWelcomePage />);
-    fireEvent.click(screen.getByRole("button", { name: "Hablar con Jolly" }));
+    fireEvent.click(screen.getByRole("button", { name: "Hablar con JoyGather" }));
     expect(voice.start).toHaveBeenCalledTimes(1);
     voice.status = "listening";
     rerender(<JollyWelcomePage />);
@@ -79,6 +79,34 @@ describe("Jolly welcome page", () => {
     expect(screen.getByTestId("jolly").getAttribute("data-state")).toBe("speaking");
     fireEvent.click(screen.getByRole("button", { name: "Terminar" }));
     expect(voice.stop).toHaveBeenCalledTimes(1);
+  });
+
+  it("walks through every feature by itself and remembers when the tour is done", () => {
+    render(<JollyWelcomePage />);
+    act(() => void vi.advanceTimersByTime(6000));
+    expect(screen.getByRole("status").textContent).toContain("Crear una celebración");
+    expect(screen.getByText(`1 de ${WELCOME_FEATURES.length}`)).toBeTruthy();
+    expect(
+      screen
+        .getByRole("button", { name: /^Crear una celebración Empieza/ })
+        .getAttribute("aria-current"),
+    ).toBe("step");
+    for (let i = 0; i < WELCOME_FEATURES.length; i++) act(() => void vi.advanceTimersByTime(4500));
+    expect(screen.getByRole("status").textContent).toContain("¡Eso es todo!");
+    sessionStorage.clear();
+    expect(shouldWelcome("u1")).toBe(false);
+  });
+
+  it("can pause, step and jump straight to the feature being shown", () => {
+    render(<JollyWelcomePage />);
+    fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+    fireEvent.click(screen.getByRole("button", { name: "Siguiente" }));
+    expect(screen.getByRole("status").textContent).toContain("Mis celebraciones");
+    act(() => void vi.advanceTimersByTime(20000)); // stepping by hand pauses the tour
+    expect(screen.getByRole("status").textContent).toContain("Mis celebraciones");
+    fireEvent.click(screen.getByRole("button", { name: "Ir a «Mis celebraciones»" }));
+    act(() => void vi.advanceTimersByTime(1700));
+    expect(navigate).toHaveBeenCalledWith({ to: "/app/celebrations" });
   });
 
   it("explains when today's voice time is used up", () => {

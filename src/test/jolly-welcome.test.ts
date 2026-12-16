@@ -1,20 +1,35 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import { markWelcomed, resetWelcome, shouldWelcome } from "@/features/welcome/welcome-gate";
+import {
+  markTourDone,
+  markWelcomed,
+  resetWelcome,
+  shouldWelcome,
+} from "@/features/welcome/welcome-gate";
 import { WELCOME_FEATURES } from "@/features/welcome/JollyWelcomePage";
 import es from "@/locales/es/app.json";
 import en from "@/locales/en/app.json";
 import { safeNextPath } from "@/lib/next-path";
 
 describe("Jolly welcome", () => {
-  beforeEach(() => localStorage.clear());
+  beforeEach(() => {
+    localStorage.clear();
+    sessionStorage.clear();
+  });
 
-  it("shows once per sign-in and again after signing out", () => {
+  it("opens once per app session until the tour is finished", () => {
     expect(shouldWelcome("u1")).toBe(true);
     markWelcomed("u1");
     expect(shouldWelcome("u1")).toBe(false);
     expect(shouldWelcome("u2")).toBe(true); // another account on the same device
-    resetWelcome();
+    sessionStorage.clear(); // the app is opened again later
     expect(shouldWelcome("u1")).toBe(true);
+    markWelcomed("u1");
+    resetWelcome(); // signing out greets again on the next sign-in
+    expect(shouldWelcome("u1")).toBe(true);
+    markTourDone("u1");
+    sessionStorage.clear();
+    expect(shouldWelcome("u1")).toBe(false);
+    expect(shouldWelcome("u2")).toBe(true);
   });
 
   it("every option has texts in both languages and a private destination", () => {

@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { useTranslation } from "react-i18next";
 import {
@@ -9,9 +9,14 @@ import {
   Heart,
   Hourglass,
   Mail,
+  ChevronLeft,
+  ChevronRight,
   Mic,
   MicOff,
+  Pause,
   PartyPopper,
+  Play,
+  RotateCcw,
   TreePine,
   Trophy,
   Tv,
@@ -22,7 +27,7 @@ import { useEffects } from "@/design-system/effects/effects-provider";
 import { JollyAiScene, type JollyAiHandle } from "@/design-system/3d/JollyAiScene";
 import type { JollyAiIncoming, JollyAiState } from "@/design-system/3d/jolly-ai-protocol";
 import { useAppUser } from "@/features/app/use-app-user";
-import { markWelcomed } from "./welcome-gate";
+import { markTourDone, markWelcomed } from "./welcome-gate";
 import { useJollyVoice, type JollyVoiceStatus } from "./use-jolly-voice";
 import { isEnabled } from "@/lib/flags";
 
@@ -42,8 +47,12 @@ export const WELCOME_FEATURES = [
 ] as const satisfies readonly { key: string; tone: string; to: string; icon: LucideIcon }[];
 type Feature = (typeof WELCOME_FEATURES)[number];
 
-/** Time Jolly gets to say "I'll take you there" before the page changes. */
+/** Time the helper gets to say "I'll take you there" before the page changes. */
 const GUIDE_MS = 1600;
+/** Guided tour: how long the intro and each feature stay on screen before moving on by themselves. */
+const INTRO_MS = 6000;
+const STEP_MS = 4500;
+const LAST = WELCOME_FEATURES.length; // tour steps: -1 intro, 0..LAST-1 features, LAST closing words
 
 export function JollyWelcomePage() {
   const { t, i18n } = useTranslation("app");
@@ -58,10 +67,22 @@ export function JollyWelcomePage() {
     jolly.current?.setLevel(v),
   );
   const talking = LIVE.includes(voice.status);
+  const [step, setStep] = useState(-1);
+  const [playing, setPlaying] = useState(true);
+  const touring = playing && !chosen && !hovered && !talking && step < LAST;
 
   useEffect(() => {
     markWelcomed(user.id);
   }, [user.id]);
+  // The tour walks through every feature by itself; it waits while the user hovers, talks or picks something.
+  useEffect(() => {
+    if (!touring) return;
+    const id = window.setTimeout(() => setStep((s) => s + 1), step < 0 ? INTRO_MS : STEP_MS);
+    return () => window.clearTimeout(id);
+  }, [touring, step]);
+  useEffect(() => {
+    if (step >= LAST) markTourDone(user.id);
+  }, [step, user.id]);
   useEffect(
     () => () => {
       if (timer.current !== null) window.clearTimeout(timer.current);
@@ -84,6 +105,8 @@ export function JollyWelcomePage() {
     );
   };
 
+  const current = step >= 0 && step < LAST ? WELCOME_FEATURES[step] : null;
+  const shown = hovered ?? current;
   const name = profile.data?.display_name?.trim();
   const mood: JollyAiState = chosen
     ? "helping"
@@ -93,7 +116,7 @@ export function JollyWelcomePage() {
         ? "listening"
         : voice.status === "connecting"
           ? "thinking"
-          : hovered
+          : shown || touring
             ? "speaking"
             : "idle";
   const voiceNote = VOICE_NOTES[voice.status];
@@ -102,9 +125,7 @@ export function JollyWelcomePage() {
       ? t(`welcome.voice.${voiceNote}`)
       : chosen
         ? t("welcome.going", { feature: t(`welcome.features.${chosen.key}.title`) })
-        : hovered
-          ? t(`welcome.features.${hovered.key}.body`)
-          : t("welcome.intro");
+        : null;
 
   return (
     <div className="grid gap-8 lg:grid-cols-[minmax(0,20rem)_minmax(0,1fr)] lg:items-start">
@@ -123,8 +144,87 @@ export function JollyWelcomePage() {
           aria-live="polite"
           className="mx-auto mt-4 min-h-[5.5rem] max-w-sm rounded-2xl border border-champagne/40 bg-card/80 px-4 py-3 text-center text-sm leading-relaxed text-ivory/90"
         >
-          {bubble}
+          {bubble ??
+            (shown ? (
+              <>
+                <strong className="block font-display text-base text-champagne">
+                  {t(`welcome.features.${shown.key}.title`)}
+                </strong>
+                {t(`welcome.features.${shown.key}.body`)}
+              </>
+            ) : step >= LAST ? (
+              t("welcome.outro")
+            ) : (
+              t("welcome.intro")
+            ))}
         </p>
+        {!chosen && (
+          <div
+            className="mx-auto mt-3 flex max-w-sm items-center justify-center gap-2"
+            aria-label={t("welcome.tour.label")}
+            role="group"
+          >
+            <TourButton
+              label={t("welcome.tour.prev")}
+              disabled={step < 0}
+              onClick={() => {
+                setPlaying(false);
+                setStep((s) => Math.max(s - 1, -1));
+              }}
+            >
+              <ChevronLeft aria-hidden className="size-4" />
+            </TourButton>
+            {step >= LAST ? (
+              <TourButton
+                label={t("welcome.tour.replay")}
+                onClick={() => {
+                  setStep(-1);
+                  setPlaying(true);
+                }}
+              >
+                <RotateCcw aria-hidden className="size-4" />
+              </TourButton>
+            ) : (
+              <TourButton
+                label={t(playing ? "welcome.tour.pause" : "welcome.tour.play")}
+                onClick={() => setPlaying((p) => !p)}
+              >
+                {playing ? (
+                  <Pause aria-hidden className="size-4" />
+                ) : (
+                  <Play aria-hidden className="size-4" />
+                )}
+              </TourButton>
+            )}
+            <TourButton
+              label={t("welcome.tour.next")}
+              disabled={step >= LAST}
+              onClick={() => {
+                setPlaying(false);
+                setStep((s) => Math.min(s + 1, LAST));
+              }}
+            >
+              <ChevronRight aria-hidden className="size-4" />
+            </TourButton>
+            <span className="ml-1 min-w-12 text-xs tabular-nums text-ivory/70">
+              {t("welcome.tour.step", {
+                current: Math.min(Math.max(step + 1, 0), LAST),
+                total: LAST,
+              })}
+            </span>
+          </div>
+        )}
+        {current && !chosen && (
+          <p className="mt-3 text-center">
+            <button
+              type="button"
+              onClick={() => choose(current)}
+              className="btn-gold inline-flex items-center gap-2 rounded-full px-5 py-2 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              {t("welcome.tour.go", { feature: t(`welcome.features.${current.key}.title`) })}
+            </button>
+          </p>
+        )}
         {isEnabled("jolly_voice") && !chosen && (
           <p className="mt-4 text-center">
             <button
@@ -147,10 +247,19 @@ export function JollyWelcomePage() {
             </button>
           </p>
         )}
-        <p className="mt-4 text-center">
+        <p className="mt-4 flex flex-wrap justify-center gap-x-4 gap-y-2 text-center">
           <Link to="/app" className="text-sm text-champagne underline-offset-4 hover:underline">
             {t("welcome.skip")}
           </Link>
+          {step < LAST && (
+            <Link
+              to="/app"
+              onClick={() => markTourDone(user.id)}
+              className="text-sm text-ivory/70 underline-offset-4 hover:underline"
+            >
+              {t("welcome.tour.never")}
+            </Link>
+          )}
         </p>
       </section>
 
@@ -162,12 +271,14 @@ export function JollyWelcomePage() {
           {WELCOME_FEATURES.map((f) => {
             const Icon = f.icon;
             const active = chosen?.key === f.key;
+            const spotlight = !chosen && current?.key === f.key;
             return (
               <li key={f.key}>
                 <button
                   type="button"
                   disabled={chosen !== null && !active}
                   aria-pressed={active}
+                  aria-current={spotlight ? "step" : undefined}
                   onClick={() => choose(f)}
                   onMouseEnter={() => setHovered(f)}
                   onMouseLeave={() => setHovered(null)}
@@ -178,7 +289,9 @@ export function JollyWelcomePage() {
                     f.tone,
                     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-background",
                     "disabled:cursor-default disabled:opacity-40",
-                    active && "ring-2 ring-champagne ring-offset-2 ring-offset-background",
+                    (active || spotlight) &&
+                      "ring-2 ring-champagne ring-offset-2 ring-offset-background",
+                    spotlight && "scale-[1.03] transition-transform",
                   )}
                 >
                   <Icon aria-hidden />
@@ -191,6 +304,31 @@ export function JollyWelcomePage() {
         </ul>
       </section>
     </div>
+  );
+}
+
+function TourButton({
+  label,
+  disabled,
+  onClick,
+  children,
+}: {
+  label: string;
+  disabled?: boolean;
+  onClick: () => void;
+  children: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      disabled={disabled}
+      onClick={onClick}
+      className="inline-flex size-9 items-center justify-center rounded-full border border-champagne/40 text-champagne hover:bg-champagne/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne disabled:opacity-40"
+    >
+      {children}
+    </button>
   );
 }
 

@@ -9,7 +9,7 @@
     "games": "Juegos",
     "profile": "Perfil",
     "settings": "Ajustes",
-    "jolly": "Hablar con Jolly"
+    "jolly": "Hablar con JoyGather"
   },
   "shell": {
     "create": "Crear algo mágico",
@@ -188,7 +188,7 @@
   "welcome": {
     "hello": "¡Hola, {{name}}!",
     "helloAnon": "¡Hola!",
-    "intro": "¡Jo, jo, jo! Soy Jolly, tu ayudante en JoyGather. Aquí tienes todo lo que podemos hacer juntos. Elige lo que quieras y yo te llevo.",
+    "intro": "¡Jo, jo, jo! Soy JoyGather, tu ayudante. En un minuto te enseño todo lo que puedes hacer en la app. Cuando algo te guste, toca «Ir» y yo te llevo.",
     "pick": "¿Qué quieres hacer hoy?",
     "going": "¡Perfecto! Te llevo a «{{feature}}»…",
     "skip": "Ahora no, ir a mi inicio",
@@ -239,15 +239,27 @@
       }
     },
     "voice": {
-      "start": "Hablar con Jolly",
+      "start": "Hablar con JoyGather",
       "stop": "Terminar",
-      "connecting": "Un momento… Jolly se está preparando.",
+      "connecting": "Un momento… JoyGather se está preparando.",
       "listening": "Te escucho. ¡Cuéntame qué quieres celebrar!",
       "ended": "¡Gracias por platicar conmigo! Elige abajo a dónde quieres ir.",
       "noMinutes": "Por hoy ya platicamos todo lo que se podía. ¡Vuelve mañana y seguimos!",
       "notReady": "Mi voz todavía se está preparando. Mientras, elige abajo qué quieres hacer.",
       "micDenied": "Para hablar conmigo necesito permiso para usar tu micrófono.",
       "error": "Ups, no pude conectarme. Inténtalo de nuevo en un momento."
+    },
+    "outro": "¡Eso es todo! Ya conoces JoyGather. Elige por dónde quieres empezar. Cuando me necesites, toca mi carita arriba.",
+    "tour": {
+      "label": "Recorrido guiado",
+      "step": "{{current}} de {{total}}",
+      "prev": "Anterior",
+      "next": "Siguiente",
+      "pause": "Pausar",
+      "play": "Continuar",
+      "replay": "Ver de nuevo",
+      "go": "Ir a «{{feature}}»",
+      "never": "No volver a mostrar"
     }
   }
 }
