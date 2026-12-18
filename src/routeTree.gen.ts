@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AppRouteRouteImport } from './routes/app/route'
+import { Route as DescargarRouteImport } from './routes/descargar'
 import { Route as DesignRouteImport } from './routes/design'
 import { Route as JoinRouteImport } from './routes/join'
 import { Route as SantaTvRouteImport } from './routes/santa-tv'
@@ -87,6 +88,11 @@ const IndexRoute = IndexRouteImport.update({
 const AppRouteRoute = AppRouteRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DescargarRoute = DescargarRouteImport.update({
+  id: '/descargar',
+  path: '/descargar',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DesignRoute = DesignRouteImport.update({
@@ -431,6 +437,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/app': typeof AppRouteRouteWithChildren
   '/santa-vip': typeof SantaVipRouteRouteWithChildren
+  '/descargar': typeof DescargarRoute
   '/design': typeof DesignRoute
   '/join': typeof JoinRoute
   '/santa-tv': typeof SantaTvRoute
@@ -500,6 +507,7 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/descargar': typeof DescargarRoute
   '/design': typeof DesignRoute
   '/join': typeof JoinRoute
   '/santa-tv': typeof SantaTvRoute
@@ -572,6 +580,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/app': typeof AppRouteRouteWithChildren
   '/santa-vip': typeof SantaVipRouteRouteWithChildren
+  '/descargar': typeof DescargarRoute
   '/design': typeof DesignRoute
   '/join': typeof JoinRoute
   '/santa-tv': typeof SantaTvRoute
@@ -645,6 +654,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/santa-vip'
+    | '/descargar'
     | '/design'
     | '/join'
     | '/santa-tv'
@@ -714,6 +724,7 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/descargar'
     | '/design'
     | '/join'
     | '/santa-tv'
@@ -785,6 +796,7 @@ export interface FileRouteTypes {
     | '/'
     | '/app'
     | '/santa-vip'
+    | '/descargar'
     | '/design'
     | '/join'
     | '/santa-tv'
@@ -857,6 +869,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AppRouteRoute: typeof AppRouteRouteWithChildren
   SantaVipRouteRoute: typeof SantaVipRouteRouteWithChildren
+  DescargarRoute: typeof DescargarRoute
   DesignRoute: typeof DesignRoute
   JoinRoute: typeof JoinRoute
   SantaTvRoute: typeof SantaTvRoute
@@ -901,6 +914,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/descargar': {
+      id: '/descargar'
+      path: '/descargar'
+      fullPath: '/descargar'
+      preLoaderRoute: typeof DescargarRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/design': {
@@ -1475,6 +1495,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AppRouteRoute: AppRouteRouteWithChildren,
   SantaVipRouteRoute: SantaVipRouteRouteWithChildren,
+  DescargarRoute: DescargarRoute,
   DesignRoute: DesignRoute,
   JoinRoute: JoinRoute,
   SantaTvRoute: SantaTvRoute,

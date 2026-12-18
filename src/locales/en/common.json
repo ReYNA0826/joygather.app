@@ -174,5 +174,14 @@
       "paused": "Paused",
       "finished": "Finished · returning players can rejoin"
     }
+  },
+  "download": {
+    "title": "Get JoyGather",
+    "intro": "Invitations, Secret Santa, party games and Party TV for your celebrations. Free.",
+    "redirecting": "Opening the App Store…",
+    "appStore": "Download on the App Store",
+    "googlePlay": "Get it on Google Play",
+    "playSoon": "Coming soon to Google Play. Meanwhile, use it in your browser.",
+    "web": "Use JoyGather in your browser"
   }
 }

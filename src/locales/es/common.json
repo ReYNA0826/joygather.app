@@ -174,5 +174,14 @@
       "paused": "En pausa",
       "finished": "Terminada · puedes volver si ya participaste"
     }
+  },
+  "download": {
+    "title": "Descarga JoyGather",
+    "intro": "Invitaciones, Amigo Secreto, juegos y Party TV para tus celebraciones. Gratis.",
+    "redirecting": "Abriendo la App Store…",
+    "appStore": "Descargar en la App Store",
+    "googlePlay": "Descargar en Google Play",
+    "playSoon": "Muy pronto en Google Play. Mientras tanto, úsala en tu navegador.",
+    "web": "Usar JoyGather en el navegador"
   }
 }
