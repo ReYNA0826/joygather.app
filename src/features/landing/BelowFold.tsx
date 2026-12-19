@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { ComingSoonBadge, DemoBadge } from "@/design-system/components/Badges";
 import { cn } from "@/lib/utils";
+import { useIsNativeApp } from "@/lib/platform";
 import { GoldDivider } from "@/design-system/components/Festive";
 import { Crown } from "lucide-react";
 import {
@@ -83,7 +84,9 @@ function Experiences() {
 
 function Pricing() {
   const { t } = useTranslation("landing");
+  const native = useIsNativeApp();
   const features = t("pricing.features", { returnObjects: true }) as string[];
+  if (native) return null;
   return (
     <section aria-labelledby="pricing-title" className="festive-bg px-4 py-20 sm:px-6 sm:py-28">
       <SectionHeading id="pricing-title" eyebrow={t("pricing.eyebrow")} title={t("pricing.title")} />
