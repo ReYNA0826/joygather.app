@@ -55,6 +55,7 @@
   "environmentMismatch": "RevenueCat devuelve una suscripción de prueba, pero no confirma Premium de producción. No se ha concedido acceso Premium ni cambiado tu suscripción.",
   "managementUnavailable": "Si ya tienes una suscripción, abre el enlace de gestión del correo original de RevenueCat. Aquí solo mostraremos un enlace cuando RevenueCat lo proporcione. Actualizar el estado no cancela la suscripción.",
   "checkoutPaused": "Las compras están pausadas: Sandbox necesita un entorno de prueba separado y autorizado. No se harán cobros desde esta pantalla.",
+  "nativeUnavailable": "Esta opción aún no está disponible en la app.",
   "storePaused": "Las compras dentro de la app aún no están activadas. No se hará ningún cobro.",
   "restorePurchases": "Restaurar compras",
   "storeManage": "Si ya tienes una suscripción, adminístrala o cancélala desde los ajustes de suscripciones de tu tienda (App Store o Google Play).",

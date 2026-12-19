@@ -10,6 +10,7 @@ import { useAppUser } from "./use-app-user";
 import { celebrationsQuery } from "@/features/celebrations/api";
 import { CelebrationCard } from "@/features/celebrations/CelebrationsListPage";
 import { formatInZone } from "@/lib/datetime";
+import { isNativeApp } from "@/lib/platform";
 
 const ACTIONS = [
   { key: "invitations", art: "invitation", to: "/app/invitations", tone: "paper" },
@@ -59,7 +60,7 @@ export function DashboardPage() {
         <Link to="/app/white-elephant" className="quick-tile quick-night"><PartyPopper aria-hidden /><strong>{t("dashboard.explore.elephant")}</strong></Link>
         <Link to="/app/party-tv" className="quick-tile quick-gold"><Tv aria-hidden /><strong>{t("dashboard.explore.tv")}</strong></Link>
       </div>
-      <Link to="/app/plans" className="plus-banner mt-4"><Crown className="size-7 shrink-0 text-gold-light" aria-hidden /><span className="min-w-0"><strong className="block font-heading text-lg">{t("dashboard.plus.title")}</strong><span className="block text-sm text-ivory/85">{t("dashboard.plus.body")}</span></span><span className="plus-go"><ArrowRight className="size-5" aria-hidden /></span></Link>
+      {!isNativeApp() && <Link to="/app/plans" className="plus-banner mt-4"><Crown className="size-7 shrink-0 text-gold-light" aria-hidden /><span className="min-w-0"><strong className="block font-heading text-lg">{t("dashboard.plus.title")}</strong><span className="block text-sm text-ivory/85">{t("dashboard.plus.body")}</span></span><span className="plus-go"><ArrowRight className="size-5" aria-hidden /></span></Link>}
     </section>
     <section aria-labelledby="create-h">
       <h2 id="create-h" className="mb-4 text-2xl text-ivory">{t("editorial.create")}</h2>

@@ -6,6 +6,7 @@ import { Crown, RefreshCw } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { refreshBilling } from "@/lib/billing.functions";
 import { useAppUser } from "@/features/app/use-app-user";
+import { isNativeApp } from "@/lib/platform";
 
 export function useBillingAccess() {
   const { user } = useAppUser();
@@ -14,6 +15,8 @@ export function useBillingAccess() {
 }
 export function PremiumNotice({ unavailable = false }: { unavailable?: boolean }) {
   const { t } = useTranslation("billing");
+  // Store apps: no Plans link and no Premium sales copy, only a neutral "not available here".
+  if (isNativeApp()) return <p role="status" className="border-y border-border py-5 text-muted-foreground">{t("nativeUnavailable")}</p>;
   return <section className="space-y-3 border-y border-border py-5">
     <p role="status" className="text-muted-foreground">{t(unavailable ? "verificationError" : "premiumRequired")}</p>
     <Button asChild variant="outline"><Link to="/app/plans"><Crown aria-hidden />{t("title")}</Link></Button>

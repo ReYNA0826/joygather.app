@@ -18,6 +18,7 @@ import { adminRoleQuery } from "@/features/admin/api";
 import { useUpdateProfile } from "./profile";
 import { useAppUser } from "./use-app-user";
 import { cn } from "@/lib/utils";
+import { isNativeApp } from "@/lib/platform";
 
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -132,6 +133,7 @@ function PreferencesCards() {
 /** The way into Plans. Shown in Profile (bottom tab) and Settings (gear) so nobody has to hunt for it. */
 function PlansCard() {
   const { t: tb } = useTranslation("billing");
+  if (isNativeApp()) return null;
   return (
     <Card title={tb("title")}>
       <p className="text-sm text-muted-foreground">{tb("settingsBody")}</p>

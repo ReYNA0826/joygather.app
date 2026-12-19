@@ -7,6 +7,7 @@ import { useBillingAccess } from "@/features/billing/access";
 import { setMode, twist } from "./api";
 import { WE_MODES, type WeGame, type WeMode, type WeTwist } from "./rules";
 import { cn } from "@/lib/utils";
+import { isNativeApp } from "@/lib/platform";
 import { VariantDisplay } from "./VariantDisplay";
 
 const card = "host-surface rounded-lg border border-border p-5";
@@ -17,6 +18,8 @@ export function ModePicker({ g }: { g: WeGame }) {
   const qc = useQueryClient();
   const access = useBillingAccess();
   const premium = access.data?.premium === true;
+  // Store apps: Premium-only modes are left out instead of shown locked with a "Premium" tag.
+  const modes = isNativeApp() && !premium ? WE_MODES.filter((m) => m === "classic" || m === g.mode) : WE_MODES;
   const [err, setErr] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const pick = async (m: WeMode) => {
@@ -28,7 +31,7 @@ export function ModePicker({ g }: { g: WeGame }) {
     <section className={cn(card, "space-y-3")}>
       <h2 className="text-lg text-ivory">{t("modes.title")}</h2>
       <div role="radiogroup" aria-label={t("modes.title")} className="grid gap-2 sm:grid-cols-2">
-        {WE_MODES.map((m) => {
+        {modes.map((m) => {
           const locked = m !== "classic" && !premium;
           return (
             <Button key={m} type="button" variant="outline" role="radio" aria-checked={g.mode === m} disabled={busy || locked} onClick={() => void pick(m)}
